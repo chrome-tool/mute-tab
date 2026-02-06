@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "default_locale": "en",
   "description": "__MSG_extensionDescription__",
   "icons": {
@@ -9,29 +9,21 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "background": {
+    "service_worker": "assets/js/background.js"
+  },
   "action": {
-    "default_icon": {
-      "128": "icons/unmute_icon.png"
-    },
     "default_title": "__MSG_extensionName__",
     "default_popup": "popup.html"
   },
-  "background": {
-    "service_worker": "assets/js/background-wrapper.js"
-  },
   "commands": {
-    "_execute_action": {
-      "suggested_key": {
-        "default": "Alt+Y"
-      }
-    },
-    "muteUnmuteTab": {
+    "mute_unmute_tab": {
       "suggested_key": {
         "default": "Alt+M"
       },
       "description": "__MSG_muteUnmuteTab__"
     },
-    "muteUnmuteAllTabs": {
+    "mute_unmute_all_tabs": {
       "suggested_key": {
         "default": "Alt+U"
       },
