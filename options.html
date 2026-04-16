@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mute Tabs Settings</title>
+    <link rel="stylesheet" href="./assets/css/options.css" />
+    <script src="./assets/js/options.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow" id="optionsEyebrow">Website rules</p>
+        <h1 id="optionsTitle">Manage muted websites</h1>
+        <p class="subtitle" id="optionsSubtitle">
+          Add custom domains like youtube.com or bilibili.com. Matching subdomains will also be muted.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="form-row">
+          <input
+            class="domain-input"
+            id="domainInput"
+            type="text"
+            placeholder="youtube.com"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="domain-button" id="addDomainButton" type="button">Add</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="list-header" id="savedSitesLabel">Saved muted websites</div>
+        <div class="domain-list" id="domainList"></div>
+      </section>
+    </main>
+  </body>
+</html>

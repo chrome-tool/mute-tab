@@ -9,7 +9,46 @@
       "message": "Mute / Unmute Current Tab"
     },
     "muteUnmuteAllTabs": {
-      "message": "Mute / Unmute All Tabs"
+      "message": "Mute all tabs in this window"
+    },
+    "smartMute": {
+      "message": "Smart mute rules"
+    },
+    "popupSubtitle": {
+      "message": "Simple controls for now, automatic mute rules for later."
+    },
+    "rememberPageMute": {
+      "message": "Mute this page every time"
+    },
+    "rememberPageMuteDescription": {
+      "message": "Useful for a specific YouTube video or a single noisy page."
+    },
+    "rememberSiteMute": {
+      "message": "Mute this site every time"
+    },
+    "rememberSiteMuteDescription": {
+      "message": "Useful when you want the entire website to stay muted."
+    },
+    "unavailableRule": {
+      "message": "This page cannot be saved as a mute rule."
+    },
+    "ruleHintPage": {
+      "message": "Specific page rule"
+    },
+    "ruleHintSite": {
+      "message": "Website-wide rule"
+    },
+    "domainRulesLabel": {
+      "message": "Manage muted websites"
+    },
+    "domainRulesDescription": {
+      "message": "Add custom domains like youtube.com or bilibili.com in settings."
+    },
+    "currentTabMuted": {
+      "message": "Current tab is muted"
+    },
+    "currentTabUnmuted": {
+      "message": "Current tab is playing audio normally"
     }
   }
   

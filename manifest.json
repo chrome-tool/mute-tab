@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "default_locale": "en",
   "description": "__MSG_extensionDescription__",
+  "permissions": ["storage"],
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -16,6 +17,7 @@
     "default_title": "__MSG_extensionName__",
     "default_popup": "popup.html"
   },
+  "options_page": "options.html",
   "commands": {
     "mute_unmute_tab": {
       "suggested_key": {

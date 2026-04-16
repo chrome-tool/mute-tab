@@ -9,7 +9,46 @@
       "message": "当前Tab 静音/取消静音"
     },
     "muteUnmuteAllTabs": {
-      "message": "所有Tab 静音/取消静音"
+      "message": "当前窗口全部静音"
+    },
+    "smartMute": {
+      "message": "智能静音规则"
+    },
+    "popupSubtitle": {
+      "message": "保留简单操作，同时记住页面和网站的静音规则。"
+    },
+    "rememberPageMute": {
+      "message": "以后打开这个页面都静音"
+    },
+    "rememberPageMuteDescription": {
+      "message": "适合某个具体的 YouTube 视频或单独页面。"
+    },
+    "rememberSiteMute": {
+      "message": "以后打开这个网站都静音"
+    },
+    "rememberSiteMuteDescription": {
+      "message": "适合整个网站以后都保持静音。"
+    },
+    "unavailableRule": {
+      "message": "这个页面暂时不能保存为静音规则。"
+    },
+    "ruleHintPage": {
+      "message": "页面级规则"
+    },
+    "ruleHintSite": {
+      "message": "网站级规则"
+    },
+    "domainRulesLabel": {
+      "message": "管理静音网站"
+    },
+    "domainRulesDescription": {
+      "message": "在设置页里添加 youtube.com、bilibili.com 这类域名。"
+    },
+    "currentTabMuted": {
+      "message": "当前标签已静音"
+    },
+    "currentTabUnmuted": {
+      "message": "当前标签正在正常播放声音"
     }
   }
   

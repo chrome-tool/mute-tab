@@ -8,22 +8,82 @@
     <script src="./assets/js/popup.js"></script>
   </head>
   <body>
-    <div class="container">
-      <div class="group">
-        <label class="switch">
-          <input type="checkbox" id="muteUnmuteTab" />
-          <span class="slider"></span>
-        </label>
-        <p id="muteUnmuteTabsLabel"></p>
-      </div>
+    <main class="container">
+      <header class="hero">
+        <p class="eyebrow" id="eyebrowLabel">Smart mute rules</p>
+        <h1 id="title"></h1>
+        <p class="subtitle" id="subtitleLabel">
+          Simple controls for now, automatic mute rules for later.
+        </p>
+      </header>
 
-      <div class="group">
-        <label class="switch">
-          <input type="checkbox" id="muteUnmuteAllTabs" />
-          <span class="slider"></span>
+      <div class="status" id="currentTabStatus">Current tab is playing audio normally</div>
+
+      <section class="panel">
+        <label class="row">
+          <span class="row-text">
+            <span class="row-title" id="muteUnmuteTabsLabel">Mute current tab</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="muteUnmuteTab" />
+            <span class="slider"></span>
+          </span>
         </label>
-        <p id="muteUnmuteAllTabsLabel"></p>
-      </div>
-    </div>
+
+        <label class="row">
+          <span class="row-text">
+            <span class="row-title" id="muteUnmuteAllTabsLabel"
+              >Mute all tabs in this window</span
+            >
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="muteUnmuteAllTabs" />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </section>
+
+      <section class="panel">
+        <label class="row remember-row">
+          <span class="row-text">
+            <span class="row-title" id="rememberPageMuteLabel">Mute this page every time</span>
+            <span class="row-description" id="rememberPageMuteDescription">
+              Useful for a specific YouTube video or a single noisy page.
+            </span>
+            <span class="rule-hint" id="pageRuleHint">Specific page rule</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="rememberPageMute" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="row remember-row">
+          <span class="row-text">
+            <span class="row-title" id="rememberSiteMuteLabel">Mute this site every time</span>
+            <span class="row-description" id="rememberSiteMuteDescription">
+              Useful when you want the entire website to stay muted.
+            </span>
+            <span class="rule-hint" id="siteRuleHint">Website-wide rule</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="rememberSiteMute" />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </section>
+
+      <section class="panel">
+        <button class="settings-link" id="openOptionsButton" type="button">
+          <span class="row-text">
+            <span class="row-title" id="domainRulesLabel">Manage muted websites</span>
+            <span class="row-description" id="domainRulesDescription">
+              Add custom domains like youtube.com or bilibili.com in settings.
+            </span>
+          </span>
+          <span class="settings-link-arrow">›</span>
+        </button>
+      </section>
+    </main>
   </body>
 </html>
