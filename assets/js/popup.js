@@ -1,99 +1,151 @@
-const STORAGE_KEY = "muteRules";
-
-const FALLBACK_MESSAGES = {
+const POPUP_MESSAGES = {
   smartMute: "Smart mute rules",
-  popupSubtitle: "Simple controls for now, automatic mute rules for later.",
-  currentTabMuted: "Current tab is muted",
-  currentTabUnmuted: "Current tab is playing audio normally",
-  muteUnmuteTab: "Mute current tab",
-  muteUnmuteAllTabs: "Mute all tabs in this window",
-  rememberPageMute: "Mute this page every time",
-  rememberPageMuteDescription:
-    "Useful for a specific YouTube video or a single noisy page.",
-  rememberSiteMute: "Mute this site every time",
-  rememberSiteMuteDescription:
-    "Useful when you want the entire website to stay muted.",
-  unavailableRule: "This page cannot be saved as a mute rule. Visit a regular website (http/https) instead.",
-  unavailableRuleDetail: "Rules work on websites like youtube.com, reddit.com, etc. Not on chrome:// or special pages.",
-  ruleHintPage: "Specific page rule",
-  ruleHintSite: "Website-wide rule",
-  domainRulesLabel: "Muted site list",
-  domainRulesDescription:
-    "Add custom domains like youtube.com or bilibili.com in settings.",
+  popupSubtitle:
+    "Keep quick mute actions in the popup and manage long-term rules without friction.",
+  currentTabMuted: "This tab is muted right now.",
+  currentTabUnmuted: "This tab is not muted.",
+  muteCurrentTab: "Mute current tab",
+  muteCurrentWindow: "Mute all tabs in this window",
+  muteCurrentTabDescription: "Toggle mute only for the current tab right now.",
+  muteCurrentWindowDescription: "Toggle mute for every tab in this window one time.",
+  rememberPage: "Remember mute for this page",
+  rememberPageDescription: "Best for one specific video or a single noisy page.",
+  rememberSite: "Remember mute for this site",
+  rememberSiteDescription:
+    "Use this when you want the whole website muted by default.",
+  unsupportedRule:
+    "Rules only work on regular websites like youtube.com or bilibili.com.",
+  manageSites: "Manage muted websites",
+  manageSitesDescription: "Open settings to add or remove custom websites.",
 };
-
-const TEXT_MAPPING = [
-  { id: "title", key: "extensionName", fallback: "Mute Tabs" },
-  { id: "eyebrowLabel", key: "smartMute", fallback: FALLBACK_MESSAGES.smartMute },
-  { id: "subtitleLabel", key: "popupSubtitle", fallback: FALLBACK_MESSAGES.popupSubtitle },
-  { id: "muteUnmuteTabsLabel", key: "muteUnmuteTab", fallback: FALLBACK_MESSAGES.muteUnmuteTab },
-  { id: "muteUnmuteAllTabsLabel", key: "muteUnmuteAllTabs", fallback: FALLBACK_MESSAGES.muteUnmuteAllTabs },
-  { id: "rememberPageMuteLabel", key: "rememberPageMute", fallback: FALLBACK_MESSAGES.rememberPageMute },
-  { id: "rememberPageMuteDescription", key: "rememberPageMuteDescription", fallback: FALLBACK_MESSAGES.rememberPageMuteDescription },
-  { id: "rememberSiteMuteLabel", key: "rememberSiteMute", fallback: FALLBACK_MESSAGES.rememberSiteMute },
-  { id: "rememberSiteMuteDescription", key: "rememberSiteMuteDescription", fallback: FALLBACK_MESSAGES.rememberSiteMuteDescription },
-  { id: "pageRuleHint", key: "ruleHintPage", fallback: FALLBACK_MESSAGES.ruleHintPage },
-  { id: "siteRuleHint", key: "ruleHintSite", fallback: FALLBACK_MESSAGES.ruleHintSite },
-  { id: "domainRulesLabel", key: "domainRulesLabel", fallback: FALLBACK_MESSAGES.domainRulesLabel },
-  { id: "domainRulesDescription", key: "domainRulesDescription", fallback: FALLBACK_MESSAGES.domainRulesDescription },
-];
-
-const ELEMENT_IDS = [
-  "title", "subtitleLabel", "currentTabStatus", "muteUnmuteTab", "muteUnmuteAllTabs",
-  "rememberPageMute", "rememberSiteMute", "pageRuleHint", "siteRuleHint",
-  "rememberPageMuteLabel", "rememberPageMuteDescription", "rememberSiteMuteLabel",
-  "rememberSiteMuteDescription", "muteUnmuteTabsLabel", "muteUnmuteAllTabsLabel",
-  "domainRulesLabel", "domainRulesDescription", "openOptionsButton"
-];
 
 document.addEventListener("DOMContentLoaded", async () => {
   const elements = getElements();
-  setStaticText();
+  setStaticText(elements);
   await refreshPopup(elements);
-  attachEventListeners(elements);
+  attachEvents(elements);
 });
 
 function getElements() {
-  const elements = {};
-  ELEMENT_IDS.forEach(id => {
-    elements[id] = document.getElementById(id);
-  });
-  return elements;
-}
-
-function attachEventListeners(elements) {
-  const handlers = {
-    muteUnmuteTab: (checked) => toggleCurrentTabMute(checked, elements),
-    muteUnmuteAllTabs: (checked) => toggleWindowMute(checked, elements),
-    rememberPageMute: (checked) => updateRememberRule("page", checked, elements),
-    rememberSiteMute: (checked) => updateRememberRule("site", checked, elements),
-    openOptionsButton: () => {
-      chrome.runtime.openOptionsPage();
-      window.close();
-    },
+  return {
+    pageTitle: document.getElementById("pageTitle"),
+    eyebrowLabel: document.getElementById("eyebrowLabel"),
+    subtitleLabel: document.getElementById("subtitleLabel"),
+    currentTabStatus: document.getElementById("currentTabStatus"),
+    muteCurrentTabLabel: document.getElementById("muteCurrentTabLabel"),
+    muteCurrentWindowLabel: document.getElementById("muteCurrentWindowLabel"),
+    muteCurrentTabDescription: document.getElementById("muteCurrentTabDescription"),
+    muteCurrentWindowDescription: document.getElementById("muteCurrentWindowDescription"),
+    rememberPageLabel: document.getElementById("rememberPageLabel"),
+    rememberPageDescription: document.getElementById("rememberPageDescription"),
+    rememberSiteLabel: document.getElementById("rememberSiteLabel"),
+    rememberSiteDescription: document.getElementById("rememberSiteDescription"),
+    pageRuleHint: document.getElementById("pageRuleHint"),
+    siteRuleHint: document.getElementById("siteRuleHint"),
+    manageSitesLabel: document.getElementById("manageSitesLabel"),
+    manageSitesDescription: document.getElementById("manageSitesDescription"),
+    muteCurrentTab: document.getElementById("muteCurrentTab"),
+    muteCurrentWindow: document.getElementById("muteCurrentWindow"),
+    rememberPage: document.getElementById("rememberPage"),
+    rememberSite: document.getElementById("rememberSite"),
+    openOptionsButton: document.getElementById("openOptionsButton"),
+    rememberPageRow: document.getElementById("rememberPageRow"),
+    rememberSiteRow: document.getElementById("rememberSiteRow"),
   };
+}
 
-  Object.entries(handlers).forEach(([id, handler]) => {
-    const elem = elements[id];
-    if (elem) {
-      const isCheckbox = elem.type === "checkbox";
-      elem.addEventListener(isCheckbox ? "change" : "click", (e) => {
-        handler(isCheckbox ? e.target.checked : undefined);
-      });
-    }
+function t(name, fallback) {
+  return chrome.i18n.getMessage(name) || fallback;
+}
+
+function setStaticText(elements) {
+  const extensionName = t("extensionName", "Mute Tabs");
+  document.title = extensionName;
+  elements.pageTitle.textContent = extensionName;
+  elements.eyebrowLabel.textContent = t("smartMute", POPUP_MESSAGES.smartMute);
+  elements.subtitleLabel.textContent = t("popupSubtitle", POPUP_MESSAGES.popupSubtitle);
+  elements.muteCurrentTabLabel.textContent = t(
+    "muteCurrentTab",
+    POPUP_MESSAGES.muteCurrentTab,
+  );
+  elements.muteCurrentTabDescription.textContent = t(
+    "muteCurrentTabDescription",
+    POPUP_MESSAGES.muteCurrentTabDescription,
+  );
+  elements.muteCurrentWindowLabel.textContent = t(
+    "muteCurrentWindow",
+    POPUP_MESSAGES.muteCurrentWindow,
+  );
+  elements.muteCurrentWindowDescription.textContent = t(
+    "muteCurrentWindowDescription",
+    POPUP_MESSAGES.muteCurrentWindowDescription,
+  );
+  elements.rememberPageLabel.textContent = t(
+    "rememberPageMute",
+    POPUP_MESSAGES.rememberPage,
+  );
+  elements.rememberPageDescription.textContent = t(
+    "rememberPageMuteDescription",
+    POPUP_MESSAGES.rememberPageDescription,
+  );
+  elements.rememberSiteLabel.textContent = t(
+    "rememberSiteMute",
+    POPUP_MESSAGES.rememberSite,
+  );
+  elements.rememberSiteDescription.textContent = t(
+    "rememberSiteMuteDescription",
+    POPUP_MESSAGES.rememberSiteDescription,
+  );
+  elements.manageSitesLabel.textContent = t(
+    "domainRulesLabel",
+    POPUP_MESSAGES.manageSites,
+  );
+  elements.manageSitesDescription.textContent = t(
+    "domainRulesDescription",
+    POPUP_MESSAGES.manageSitesDescription,
+  );
+}
+
+function attachEvents(elements) {
+  elements.muteCurrentTab.addEventListener("change", async (event) => {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tab?.id) return;
+
+    await chrome.tabs.update(tab.id, { muted: event.target.checked });
+    await chrome.runtime.sendMessage({
+      action: "updateIcon",
+      tabId: tab.id,
+      isMuted: event.target.checked,
+    });
+    await refreshPopup(elements);
   });
-}
 
-function getMessage(name, fallback = "") {
-  return chrome.i18n.getMessage(name) || fallback || FALLBACK_MESSAGES[name] || "";
-}
+  elements.muteCurrentWindow.addEventListener("change", async (event) => {
+    const tabs = await chrome.tabs.query({ currentWindow: true });
+    await Promise.all(
+      tabs.map(async (tab) => {
+        await chrome.tabs.update(tab.id, { muted: event.target.checked });
+        await chrome.runtime.sendMessage({
+          action: "updateIcon",
+          tabId: tab.id,
+          isMuted: event.target.checked,
+        });
+      }),
+    );
+    await refreshPopup(elements);
+  });
 
-function setStaticText() {
-  TEXT_MAPPING.forEach(({ id, key, fallback }) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.textContent = getMessage(key, fallback);
-    }
+  elements.rememberPage.addEventListener("change", async (event) => {
+    await updateRememberRule("page", event.target.checked, elements);
+  });
+
+  elements.rememberSite.addEventListener("change", async (event) => {
+    await updateRememberRule("site", event.target.checked, elements);
+  });
+
+  elements.openOptionsButton.addEventListener("click", async () => {
+    await chrome.runtime.openOptionsPage();
+    window.close();
   });
 }
 
@@ -101,214 +153,77 @@ async function refreshPopup(elements) {
   const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!activeTab) return;
 
-  const rules = await getRules();
-  const keys = buildRuleKeys(activeTab.url);
-  const allTabs = await chrome.tabs.query({ currentWindow: true });
+  const rules = await MuteRules.getRules();
+  const keys = MuteRules.buildRuleKeys(activeTab.url);
+  const tabs = await chrome.tabs.query({ currentWindow: true });
+  const isSupported = MuteRules.isSupportedUrl(activeTab.url);
   const isCurrentMuted = Boolean(activeTab.mutedInfo?.muted);
-  const areAllMuted = allTabs.length > 0 && allTabs.every((tab) => tab.mutedInfo?.muted);
-  const canSaveRule = Boolean(keys.pageKey && keys.siteKey);
-  const isSiteRuleEnabled = Boolean(
-    (keys.siteKey && rules.sites[keys.siteKey]) ||
-      (keys.domainKey && rules.domains[keys.domainKey]),
-  );
+  const areAllMuted = tabs.length > 0 && tabs.every((tab) => tab.mutedInfo?.muted);
 
-  elements.currentTabStatus.textContent = getMessage(
+  elements.currentTabStatus.textContent = t(
     isCurrentMuted ? "currentTabMuted" : "currentTabUnmuted",
     isCurrentMuted
-      ? FALLBACK_MESSAGES.currentTabMuted
-      : FALLBACK_MESSAGES.currentTabUnmuted,
+      ? POPUP_MESSAGES.currentTabMuted
+      : POPUP_MESSAGES.currentTabUnmuted,
   );
-  elements.muteUnmuteTab.checked = isCurrentMuted;
-  elements.muteUnmuteAllTabs.checked = areAllMuted;
+  elements.muteCurrentTab.checked = isCurrentMuted;
+  elements.muteCurrentWindow.checked = areAllMuted;
+  elements.rememberPage.checked = Boolean(keys.pageKey && rules.pages[keys.pageKey]);
+  elements.rememberSite.checked = Boolean(keys.siteKey && rules.sites[keys.siteKey]);
 
-  elements.rememberPageMute.checked = Boolean(keys.pageKey && rules.pages[keys.pageKey]);
-  elements.rememberSiteMute.checked = isSiteRuleEnabled;
-  elements.rememberPageMute.disabled = !canSaveRule;
-  elements.rememberSiteMute.disabled = !canSaveRule;
+  elements.pageRuleHint.textContent = isSupported
+    ? MuteRules.getPageLabel(activeTab.url)
+    : POPUP_MESSAGES.unsupportedRule;
+  elements.siteRuleHint.textContent = isSupported
+    ? MuteRules.getSiteLabel(activeTab.url)
+    : POPUP_MESSAGES.unsupportedRule;
 
-  if (!canSaveRule) {
-    const disabledMsg = "This page type doesn't support mute rules. Visit a regular website (youtube.com, reddit.com, etc.)";
-    elements.rememberPageMute.setAttribute("title", disabledMsg);
-    elements.rememberSiteMute.setAttribute("title", disabledMsg);
-    elements.pageRuleHint.textContent = getMessage(
-      "unavailableRule",
-      FALLBACK_MESSAGES.unavailableRule,
-    );
-    elements.siteRuleHint.textContent = getMessage(
-      "unavailableRule",
-      FALLBACK_MESSAGES.unavailableRule,
-    );
-    // 添加禁用样式标记
-    elements.rememberPageMute.parentElement.classList.add("disabled");
-    elements.rememberSiteMute.parentElement.classList.add("disabled");
-  } else {
-    elements.rememberPageMute.removeAttribute("title");
-    elements.rememberSiteMute.removeAttribute("title");
-    elements.pageRuleHint.textContent = getPageLabel(activeTab.url);
-    elements.siteRuleHint.textContent = getSiteLabel(activeTab.url);
-    elements.rememberPageMute.parentElement.classList.remove("disabled");
-    elements.rememberSiteMute.parentElement.classList.remove("disabled");
-  }
-}
-
-async function toggleCurrentTabMute(muted, elements) {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab?.id) return;
-
-  await chrome.tabs.update(tab.id, { muted });
-  await chrome.runtime.sendMessage({
-    action: "updateIcon",
-    isMuted: muted,
-    tabId: tab.id,
+  [elements.rememberPage, elements.rememberSite].forEach((input) => {
+    input.disabled = !isSupported;
   });
-
-  await refreshPopup(elements);
-}
-
-async function toggleWindowMute(muted, elements) {
-  const allTabs = await chrome.tabs.query({ currentWindow: true });
-  await Promise.all(
-    allTabs.map(async (tab) => {
-      await chrome.tabs.update(tab.id, { muted });
-      await chrome.runtime.sendMessage({
-        action: "updateIcon",
-        isMuted: muted,
-        tabId: tab.id,
-      });
-    }),
-  );
-
-  await refreshPopup(elements);
+  [elements.rememberPageRow, elements.rememberSiteRow].forEach((row) => {
+    row.classList.toggle("disabled", !isSupported);
+  });
 }
 
 async function updateRememberRule(type, enabled, elements) {
   const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!activeTab?.url) return;
+  if (!activeTab?.id || !MuteRules.isSupportedUrl(activeTab.url)) {
+    await refreshPopup(elements);
+    return;
+  }
 
-  const keys = buildRuleKeys(activeTab.url);
-  const rules = await getRules();
-  const targetKey = type === "page" ? keys.pageKey : keys.siteKey;
-  const collection = type === "page" ? rules.pages : rules.sites;
+  const rules = await MuteRules.getRules();
+  const keys = MuteRules.buildRuleKeys(activeTab.url);
+  const key = type === "page" ? keys.pageKey : keys.siteKey;
 
-  if (!targetKey) {
+  if (!key) {
     await refreshPopup(elements);
     return;
   }
 
   if (enabled) {
-    collection[targetKey] = true;
-    if (type === "site" && keys.domainKey) {
-      rules.domains[keys.domainKey] = true;
+    if (type === "page") {
+      rules.pages[key] = true;
+    } else {
+      rules.sites[key] = true;
     }
-    if (!activeTab.mutedInfo?.muted && activeTab.id) {
+
+    if (!activeTab.mutedInfo?.muted) {
       await chrome.tabs.update(activeTab.id, { muted: true });
       await chrome.runtime.sendMessage({
         action: "updateIcon",
-        isMuted: true,
         tabId: activeTab.id,
+        isMuted: true,
       });
     }
+  } else if (type === "page") {
+    delete rules.pages[key];
   } else {
-    delete collection[targetKey];
-    if (type === "site" && keys.domainKey) {
-      delete rules.domains[keys.domainKey];
-    }
+    delete rules.sites[key];
   }
 
-  await saveRules(rules);
+  await MuteRules.saveRules(rules);
   await chrome.runtime.sendMessage({ action: "applyRulesToAllTabs" });
   await refreshPopup(elements);
-}
-
-async function getRules() {
-  const stored = await chrome.storage.sync.get({
-    [STORAGE_KEY]: { pages: {}, sites: {} },
-  });
-  const rules = stored[STORAGE_KEY] || {};
-  return {
-    pages: rules.pages || {},
-    sites: rules.sites || {},
-    domains: rules.domains || {},
-  };
-}
-
-async function saveRules(rules) {
-  await chrome.storage.sync.set({ [STORAGE_KEY]: rules });
-}
-
-function buildRuleKeys(url) {
-  try {
-    const parsed = new URL(url);
-    if (!/^https?:$/.test(parsed.protocol)) {
-      return { pageKey: "", siteKey: "", domainKey: "" };
-    }
-
-    const domainKey = normalizeHostname(parsed.hostname);
-    const siteKey = `${parsed.protocol}//${domainKey}`;
-    const pageKey = buildPageKey(parsed, domainKey);
-    return { pageKey, siteKey, domainKey };
-  } catch {
-    return { pageKey: "", siteKey: "", domainKey: "" };
-  }
-}
-
-function buildPageKey(parsedUrl, domainKey) {
-  // YouTube: 仅保留视频ID
-  if (
-    parsedUrl.hostname.includes("youtube.com") &&
-    parsedUrl.pathname === "/watch" &&
-    parsedUrl.searchParams.get("v")
-  ) {
-    return `${parsedUrl.protocol}//${domainKey}/watch?v=${parsedUrl.searchParams.get("v")}`;
-  }
-
-  // Bilibili: 仅保留视频ID (BV号或av号)
-  if (parsedUrl.hostname.includes("bilibili.com")) {
-    const pathMatch = parsedUrl.pathname.match(/\/video\/(BV[\dA-Za-z]+|av\d+)/);
-    if (pathMatch) {
-      return `${parsedUrl.protocol}//${domainKey}/video/${pathMatch[1]}/`;
-    }
-  }
-
-  // 其他网站：完整URL含参数
-  return `${parsedUrl.protocol}//${domainKey}${parsedUrl.pathname}${parsedUrl.search}`;
-}
-
-function getPageLabel(url) {
-  try {
-    const parsed = new URL(url);
-    
-    // YouTube
-    if (
-      parsed.hostname.includes("youtube.com") &&
-      parsed.pathname === "/watch" &&
-      parsed.searchParams.get("v")
-    ) {
-      return `/watch?v=${parsed.searchParams.get("v")}`;
-    }
-
-    // Bilibili
-    if (parsed.hostname.includes("bilibili.com")) {
-      const pathMatch = parsed.pathname.match(/\/video\/(BV[\dA-Za-z]+|av\d+)/);
-      if (pathMatch) {
-        return `/video/${pathMatch[1]}`;
-      }
-    }
-
-    return `${parsed.pathname || "/"}${parsed.search || ""}`;
-  } catch {
-    return "";
-  }
-}
-
-function getSiteLabel(url) {
-  try {
-    return normalizeHostname(new URL(url).hostname);
-  } catch {
-    return "";
-  }
-}
-
-function normalizeHostname(hostname) {
-  return hostname.toLowerCase().replace(/^www\./, "");
 }

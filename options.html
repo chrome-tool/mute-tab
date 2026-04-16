@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mute Tabs Settings</title>
     <link rel="stylesheet" href="./assets/css/options.css" />
+    <script src="./assets/js/rules.js"></script>
     <script src="./assets/js/options.js"></script>
   </head>
   <body>
@@ -13,9 +14,14 @@
         <p class="eyebrow" id="optionsEyebrow">Website rules</p>
         <h1 id="optionsTitle">Manage muted websites</h1>
         <p class="subtitle" id="optionsSubtitle">
-          Add custom domains like youtube.com or bilibili.com. Matching subdomains will also be muted.
+          Add domains you always want muted. Subdomains are matched automatically.
         </p>
       </header>
+
+      <section class="panel">
+        <div class="list-header">Quick presets</div>
+        <div class="preset-list" id="presetList"></div>
+      </section>
 
       <section class="panel">
         <div class="form-row">
@@ -27,12 +33,13 @@
             autocomplete="off"
             spellcheck="false"
           />
-          <button class="domain-button" id="addDomainButton" type="button">Add</button>
+          <button class="domain-button" id="addDomainButton" type="button">Add website</button>
         </div>
       </section>
 
       <section class="panel">
-        <div class="list-header" id="savedSitesLabel">Saved muted websites</div>
+        <div class="list-header" id="savedSitesLabel">Saved websites</div>
+        <p class="empty-state" id="emptyState">No websites saved yet. Add one above to make it mute automatically.</p>
         <div class="domain-list" id="domainList"></div>
       </section>
     </main>

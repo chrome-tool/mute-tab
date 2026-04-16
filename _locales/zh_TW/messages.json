@@ -1,15 +1,65 @@
 {
-    "extensionName": {
-      "message": "靜音 Tab"
-    },
-    "extensionDescription": {
-      "message": "用於靜音Chrome瀏覽器Tab的擴展工具。"
-    },
-    "muteUnmuteTab": {
-      "message": "當前Tab 靜音/取消靜音"
-    },
-    "muteUnmuteAllTabs": {
-      "message": "所有Tab 靜音/取消靜音"
-    }
+  "extensionName": {
+    "message": "Mute Tabs"
+  },
+  "extensionDescription": {
+    "message": "Extension tool to mute Chrome browser tabs."
+  },
+  "muteUnmuteTab": {
+    "message": "Mute / Unmute Current Tab"
+  },
+  "muteUnmuteAllTabs": {
+    "message": "Mute all tabs in this window"
+  },
+  "smartMute": {
+    "message": "Smart mute rules"
+  },
+  "popupSubtitle": {
+    "message": "Keep quick mute actions in the popup and manage long-term rules without friction."
+  },
+  "rememberPageMute": {
+    "message": "Remember mute for this page"
+  },
+  "rememberPageMuteDescription": {
+    "message": "Best for one specific video or a single noisy page."
+  },
+  "rememberSiteMute": {
+    "message": "Remember mute for this site"
+  },
+  "rememberSiteMuteDescription": {
+    "message": "Use this when you want the whole website muted by default."
+  },
+  "unavailableRule": {
+    "message": "This page cannot be saved as a mute rule."
+  },
+  "ruleHintPage": {
+    "message": "Specific page rule"
+  },
+  "ruleHintSite": {
+    "message": "Website-wide rule"
+  },
+  "domainRulesLabel": {
+    "message": "Manage muted websites"
+  },
+  "domainRulesDescription": {
+    "message": "Open settings to add or remove custom websites."
+  },
+  "currentTabMuted": {
+    "message": "Current tab is muted"
+  },
+  "currentTabUnmuted": {
+    "message": "Current tab is playing audio normally"
+  },
+  "muteCurrentTab": {
+    "message": "Mute current tab"
+  },
+  "muteCurrentWindow": {
+    "message": "Mute all tabs in this window"
+  },
+  "muteCurrentTabDescription": {
+    "message": "Toggle mute only for the current tab right now."
+  },
+  "muteCurrentWindowDescription": {
+    "message": "Toggle mute for every tab in this window one time."
   }
-  
+}

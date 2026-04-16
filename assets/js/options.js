@@ -1,118 +1,108 @@
-const STORAGE_KEY = "muteRules";
-const MAX_DOMAINS = 100;
-const DOMAIN_REGEX = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/i;
-
 document.addEventListener("DOMContentLoaded", async () => {
-  const elements = {
+  const elements = getElements();
+  setStaticText(elements);
+  await renderSiteList(elements);
+  renderPresets(elements);
+  attachEvents(elements);
+});
+
+function getElements() {
+  return {
+    optionsTitle: document.getElementById("optionsTitle"),
+    optionsEyebrow: document.getElementById("optionsEyebrow"),
+    optionsSubtitle: document.getElementById("optionsSubtitle"),
     domainInput: document.getElementById("domainInput"),
     addDomainButton: document.getElementById("addDomainButton"),
     domainList: document.getElementById("domainList"),
+    emptyState: document.getElementById("emptyState"),
+    presetList: document.getElementById("presetList"),
+    savedSitesLabel: document.getElementById("savedSitesLabel"),
   };
+}
 
-  await renderDomainList(elements);
+function setStaticText(elements) {
+  document.title = "Mute Tabs Settings";
+  elements.optionsTitle.textContent = "Manage muted websites";
+  elements.optionsEyebrow.textContent = "Website rules";
+  elements.optionsSubtitle.textContent =
+    "Add domains you always want muted. Subdomains are matched automatically.";
+  elements.addDomainButton.textContent = "Add website";
+  elements.savedSitesLabel.textContent = "Saved websites";
+}
 
-  const addDomain = async () => await addCustomDomain(elements);
-  elements.addDomainButton.addEventListener("click", addDomain);
-  elements.domainInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      addDomain();
+function attachEvents(elements) {
+  elements.addDomainButton.addEventListener("click", async () => {
+    await addSite(elements);
+  });
+
+  elements.domainInput.addEventListener("keydown", async (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      await addSite(elements);
     }
   });
-});
-
-async function getRules() {
-  const stored = await chrome.storage.sync.get({
-    [STORAGE_KEY]: { pages: {}, sites: {}, domains: {} },
-  });
-  return stored[STORAGE_KEY] || { pages: {}, sites: {}, domains: {} };
 }
 
-async function saveRules(rules) {
-  await chrome.storage.sync.set({ [STORAGE_KEY]: rules });
-}
-
-function isValidDomain(domain) {
-  if (!domain || domain.length > 253) return false;
-  return DOMAIN_REGEX.test(domain);
-}
-
-function normalizeDomain(value) {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/^https?:\/\//, "")
-    .replace(/\/.*$/, "")
-    .replace(/^www\./, "");
-}
-
-async function addCustomDomain(elements) {
-  const domain = normalizeDomain(elements.domainInput.value);
-  
-  if (!domain) {
-    elements.domainInput.classList.add("error");
-    setTimeout(() => elements.domainInput.classList.remove("error"), 1500);
+async function addSite(elements, presetDomain = "") {
+  const normalized = MuteRules.normalizeDomain(presetDomain || elements.domainInput.value);
+  if (!normalized) {
+    elements.domainInput.focus();
     return;
   }
 
-  if (!isValidDomain(domain)) {
-    elements.domainInput.classList.add("error");
-    elements.domainInput.setAttribute("data-error", "Invalid domain format");
-    setTimeout(() => {
-      elements.domainInput.classList.remove("error");
-      elements.domainInput.removeAttribute("data-error");
-    }, 1500);
-    return;
-  }
-
-  const rules = await getRules();
-  const domainCount = Object.keys(rules.domains).length;
-
-  if (domainCount >= MAX_DOMAINS) {
-    elements.domainInput.classList.add("error");
-    elements.domainInput.setAttribute("data-error", `Max ${MAX_DOMAINS} domains`);
-    setTimeout(() => {
-      elements.domainInput.classList.remove("error");
-      elements.domainInput.removeAttribute("data-error");
-    }, 1500);
-    return;
-  }
-
-  if (rules.domains[domain]) return; // Already exists
-
-  rules.domains[domain] = true;
-  await saveRules(rules);
+  const rules = await MuteRules.getRules();
+  rules.sites[normalized] = true;
+  await MuteRules.saveRules(rules);
   await chrome.runtime.sendMessage({ action: "applyRulesToAllTabs" });
   elements.domainInput.value = "";
-  elements.domainInput.classList.add("success");
-  setTimeout(() => elements.domainInput.classList.remove("success"), 800);
-  await renderDomainList(elements);
+  await renderSiteList(elements);
 }
 
-async function renderDomainList(elements) {
-  const rules = await getRules();
-  const items = Object.keys(rules.domains).sort();
+async function removeSite(domain, elements) {
+  const rules = await MuteRules.getRules();
+  delete rules.sites[domain];
+  await MuteRules.saveRules(rules);
+  await chrome.runtime.sendMessage({ action: "applyRulesToAllTabs" });
+  await renderSiteList(elements);
+}
+
+async function renderSiteList(elements) {
+  const rules = await MuteRules.getRules();
+  const items = MuteRules.getSiteEntries(rules);
   elements.domainList.innerHTML = "";
+  elements.emptyState.hidden = items.length > 0;
 
   items.forEach((domain) => {
     const chip = document.createElement("div");
     chip.className = "domain-chip";
-    chip.textContent = domain;
+
+    const label = document.createElement("span");
+    label.textContent = domain;
 
     const removeButton = document.createElement("button");
     removeButton.type = "button";
     removeButton.className = "chip-remove";
     removeButton.setAttribute("aria-label", `Remove ${domain}`);
-    removeButton.textContent = "×";
+    removeButton.textContent = "Remove";
     removeButton.addEventListener("click", async () => {
-      const nextRules = await getRules();
-      delete nextRules.domains[domain];
-      await saveRules(nextRules);
-      await chrome.runtime.sendMessage({ action: "applyRulesToAllTabs" });
-      await renderDomainList(elements);
+      await removeSite(domain, elements);
     });
 
-    chip.appendChild(removeButton);
+    chip.append(label, removeButton);
     elements.domainList.appendChild(chip);
+  });
+}
+
+function renderPresets(elements) {
+  elements.presetList.innerHTML = "";
+  MuteRules.SITE_PRESETS.forEach((preset) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "preset-chip";
+    button.textContent = `${preset.label} (${preset.domain})`;
+    button.addEventListener("click", async () => {
+      await addSite(elements, preset.domain);
+    });
+    elements.presetList.appendChild(button);
   });
 }

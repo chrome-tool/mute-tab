@@ -1,54 +1,65 @@
 {
-    "extensionName": {
-      "message": "静音Tab"
-    },
-    "extensionDescription": {
-      "message": "用于静音Chrome浏览器Tab的扩展工具。"
-    },
-    "muteUnmuteTab": {
-      "message": "当前Tab 静音/取消静音"
-    },
-    "muteUnmuteAllTabs": {
-      "message": "当前窗口全部静音"
-    },
-    "smartMute": {
-      "message": "智能静音规则"
-    },
-    "popupSubtitle": {
-      "message": "保留简单操作，同时记住页面和网站的静音规则。"
-    },
-    "rememberPageMute": {
-      "message": "以后打开这个页面都静音"
-    },
-    "rememberPageMuteDescription": {
-      "message": "适合某个具体的 YouTube 视频或单独页面。"
-    },
-    "rememberSiteMute": {
-      "message": "以后打开这个网站都静音"
-    },
-    "rememberSiteMuteDescription": {
-      "message": "适合整个网站以后都保持静音。"
-    },
-    "unavailableRule": {
-      "message": "这个页面暂时不能保存为静音规则。"
-    },
-    "ruleHintPage": {
-      "message": "页面级规则"
-    },
-    "ruleHintSite": {
-      "message": "网站级规则"
-    },
-    "domainRulesLabel": {
-      "message": "管理静音网站"
-    },
-    "domainRulesDescription": {
-      "message": "在设置页里添加 youtube.com、bilibili.com 这类域名。"
-    },
-    "currentTabMuted": {
-      "message": "当前标签已静音"
-    },
-    "currentTabUnmuted": {
-      "message": "当前标签正在正常播放声音"
-    }
+  "extensionName": {
+    "message": "??Tab"
+  },
+  "extensionDescription": {
+    "message": "????Chrome???Tab??????"
+  },
+  "muteUnmuteTab": {
+    "message": "??Tab ??/????"
+  },
+  "muteUnmuteAllTabs": {
+    "message": "????????"
+  },
+  "smartMute": {
+    "message": "??????"
+  },
+  "popupSubtitle": {
+    "message": "????????????????????????"
+  },
+  "rememberPageMute": {
+    "message": "???????"
+  },
+  "rememberPageMuteDescription": {
+    "message": "??????????????"
+  },
+  "rememberSiteMute": {
+    "message": "???????"
+  },
+  "rememberSiteMuteDescription": {
+    "message": "?????????????"
+  },
+  "unavailableRule": {
+    "message": "????????????????"
+  },
+  "ruleHintPage": {
+    "message": "?????"
+  },
+  "ruleHintSite": {
+    "message": "?????"
+  },
+  "domainRulesLabel": {
+    "message": "??????"
+  },
+  "domainRulesDescription": {
+    "message": "?????????????????"
+  },
+  "currentTabMuted": {
+    "message": "???????"
+  },
+  "currentTabUnmuted": {
+    "message": "????????????"
+  },
+  "muteCurrentTab": {
+    "message": "??????"
+  },
+  "muteCurrentWindow": {
+    "message": "??????????"
+  },
+  "muteCurrentTabDescription": {
+    "message": "???????????????????"
+  },
+  "muteCurrentWindowDescription": {
+    "message": "?????????????????????"
   }
-  
+}

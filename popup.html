@@ -3,71 +3,76 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mute Tabs</title>
     <link rel="stylesheet" href="./assets/css/popup.css" />
-    <title id="title"></title>
+    <script src="./assets/js/rules.js"></script>
     <script src="./assets/js/popup.js"></script>
   </head>
   <body>
     <main class="container">
       <header class="hero">
         <p class="eyebrow" id="eyebrowLabel">Smart mute rules</p>
-        <h1 id="title"></h1>
+        <h1 id="pageTitle">Mute Tabs</h1>
         <p class="subtitle" id="subtitleLabel">
-          Simple controls for now, automatic mute rules for later.
+          Keep quick mute actions in the popup and manage long-term rules without friction.
         </p>
       </header>
 
-      <div class="status" id="currentTabStatus">Current tab is playing audio normally</div>
+      <div class="status" id="currentTabStatus">This tab is not muted.</div>
 
       <section class="panel">
         <label class="row">
           <span class="row-text">
-            <span class="row-title" id="muteUnmuteTabsLabel">Mute current tab</span>
+            <span class="row-title" id="muteCurrentTabLabel">Mute current tab</span>
+            <span class="row-description" id="muteCurrentTabDescription">
+              Toggle mute only for the current tab right now.
+            </span>
           </span>
           <span class="switch">
-            <input type="checkbox" id="muteUnmuteTab" />
+            <input type="checkbox" id="muteCurrentTab" />
             <span class="slider"></span>
           </span>
         </label>
 
         <label class="row">
           <span class="row-text">
-            <span class="row-title" id="muteUnmuteAllTabsLabel"
-              >Mute all tabs in this window</span
-            >
+            <span class="row-title" id="muteCurrentWindowLabel">Mute all tabs in this window</span>
+            <span class="row-description" id="muteCurrentWindowDescription">
+              Toggle mute for every tab in this window one time.
+            </span>
           </span>
           <span class="switch">
-            <input type="checkbox" id="muteUnmuteAllTabs" />
+            <input type="checkbox" id="muteCurrentWindow" />
             <span class="slider"></span>
           </span>
         </label>
       </section>
 
       <section class="panel">
-        <label class="row remember-row">
+        <label class="row remember-row" id="rememberPageRow">
           <span class="row-text">
-            <span class="row-title" id="rememberPageMuteLabel">Mute this page every time</span>
-            <span class="row-description" id="rememberPageMuteDescription">
-              Useful for a specific YouTube video or a single noisy page.
+            <span class="row-title" id="rememberPageLabel">Remember mute for this page</span>
+            <span class="row-description" id="rememberPageDescription">
+              Best for one specific video or a single noisy page.
             </span>
             <span class="rule-hint" id="pageRuleHint">Specific page rule</span>
           </span>
           <span class="switch">
-            <input type="checkbox" id="rememberPageMute" />
+            <input type="checkbox" id="rememberPage" />
             <span class="slider"></span>
           </span>
         </label>
 
-        <label class="row remember-row">
+        <label class="row remember-row" id="rememberSiteRow">
           <span class="row-text">
-            <span class="row-title" id="rememberSiteMuteLabel">Mute this site every time</span>
-            <span class="row-description" id="rememberSiteMuteDescription">
-              Useful when you want the entire website to stay muted.
+            <span class="row-title" id="rememberSiteLabel">Remember mute for this site</span>
+            <span class="row-description" id="rememberSiteDescription">
+              Use this when you want the whole website muted by default.
             </span>
             <span class="rule-hint" id="siteRuleHint">Website-wide rule</span>
           </span>
           <span class="switch">
-            <input type="checkbox" id="rememberSiteMute" />
+            <input type="checkbox" id="rememberSite" />
             <span class="slider"></span>
           </span>
         </label>
@@ -76,9 +81,9 @@
       <section class="panel">
         <button class="settings-link" id="openOptionsButton" type="button">
           <span class="row-text">
-            <span class="row-title" id="domainRulesLabel">Manage muted websites</span>
-            <span class="row-description" id="domainRulesDescription">
-              Add custom domains like youtube.com or bilibili.com in settings.
+            <span class="row-title" id="manageSitesLabel">Manage muted websites</span>
+            <span class="row-description" id="manageSitesDescription">
+              Open settings to add or remove custom websites.
             </span>
           </span>
           <span class="settings-link-arrow">›</span>
