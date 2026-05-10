@@ -1,65 +1,65 @@
 {
   "extensionName": {
-    "message": "Mute Tabs"
+    "message": "탭 음소거"
   },
   "extensionDescription": {
-    "message": "Extension tool to mute Chrome browser tabs."
+    "message": "Chrome 브라우저 탭을 음소거하는 확장 도구입니다."
   },
   "muteUnmuteTab": {
-    "message": "Mute / Unmute Current Tab"
+    "message": "현재 탭 음소거 / 음소거 해제"
   },
   "muteUnmuteAllTabs": {
-    "message": "Mute all tabs in this window"
+    "message": "이 창의 모든 탭 음소거"
   },
   "smartMute": {
-    "message": "Smart mute rules"
+    "message": "스마트 음소거 규칙"
   },
   "popupSubtitle": {
-    "message": "Keep quick mute actions in the popup and manage long-term rules without friction."
+    "message": "팝업에서 빠른 음소거 작업을 유지하고 장기 규칙을 쉽게 관리하세요."
   },
   "rememberPageMute": {
-    "message": "Remember mute for this page"
+    "message": "이 페이지의 음소거 기억하기"
   },
   "rememberPageMuteDescription": {
-    "message": "Best for one specific video or a single noisy page."
+    "message": "특정 동영상 또는 시끄러운 단일 페이지에 최적입니다."
   },
   "rememberSiteMute": {
-    "message": "Remember mute for this site"
+    "message": "이 사이트의 음소거 기억하기"
   },
   "rememberSiteMuteDescription": {
-    "message": "Use this when you want the whole website muted by default."
+    "message": "전체 웹사이트를 기본적으로 음소거하려는 경우 사용하세요."
   },
   "unavailableRule": {
-    "message": "This page cannot be saved as a mute rule."
+    "message": "이 페이지는 음소거 규칙으로 저장할 수 없습니다."
   },
   "ruleHintPage": {
-    "message": "Specific page rule"
+    "message": "특정 페이지 규칙"
   },
   "ruleHintSite": {
-    "message": "Website-wide rule"
+    "message": "사이트 전체 규칙"
   },
   "domainRulesLabel": {
-    "message": "Manage muted websites"
+    "message": "음소거된 웹사이트 관리"
   },
   "domainRulesDescription": {
-    "message": "Open settings to add or remove custom websites."
+    "message": "설정을 열어 맞춤 웹사이트를 추가하거나 삭제하세요."
   },
   "currentTabMuted": {
-    "message": "Current tab is muted"
+    "message": "현재 탭이 음소거되었습니다"
   },
   "currentTabUnmuted": {
-    "message": "Current tab is playing audio normally"
+    "message": "현재 탭이 정상적으로 오디오를 재생 중입니다"
   },
   "muteCurrentTab": {
-    "message": "Mute current tab"
+    "message": "현재 탭 음소거"
   },
   "muteCurrentWindow": {
-    "message": "Mute all tabs in this window"
+    "message": "이 창의 모든 탭 음소거"
   },
   "muteCurrentTabDescription": {
-    "message": "Toggle mute only for the current tab right now."
+    "message": "지금 바로 현재 탭만 음소거를 전환합니다."
   },
   "muteCurrentWindowDescription": {
-    "message": "Toggle mute for every tab in this window one time."
+    "message": "이 창의 모든 탭 음소거를 한 번에 전환합니다."
   }
 }

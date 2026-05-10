@@ -1,65 +1,65 @@
 {
   "extensionName": {
-    "message": "Mute Tabs"
+    "message": "タブをミュート"
   },
   "extensionDescription": {
-    "message": "Extension tool to mute Chrome browser tabs."
+    "message": "Chrome ブラウザのタブをミュートする拡張ツール。"
   },
   "muteUnmuteTab": {
-    "message": "Mute / Unmute Current Tab"
+    "message": "現在のタブをミュート / ミュート解除"
   },
   "muteUnmuteAllTabs": {
-    "message": "Mute all tabs in this window"
+    "message": "このウィンドウのすべてのタブをミュート"
   },
   "smartMute": {
-    "message": "Smart mute rules"
+    "message": "スマートミュートルール"
   },
   "popupSubtitle": {
-    "message": "Keep quick mute actions in the popup and manage long-term rules without friction."
+    "message": "ポップアップでクイックミュート操作を行い、長期的なルールを簡単に管理できます。"
   },
   "rememberPageMute": {
-    "message": "Remember mute for this page"
+    "message": "このページのミュートを記憶する"
   },
   "rememberPageMuteDescription": {
-    "message": "Best for one specific video or a single noisy page."
+    "message": "特定の動画や騒がしい単一ページに最適です。"
   },
   "rememberSiteMute": {
-    "message": "Remember mute for this site"
+    "message": "このサイトのミュートを記憶する"
   },
   "rememberSiteMuteDescription": {
-    "message": "Use this when you want the whole website muted by default."
+    "message": "ウェブサイト全体をデフォルトでミュートしたい場合に使用します。"
   },
   "unavailableRule": {
-    "message": "This page cannot be saved as a mute rule."
+    "message": "このページはミュートルールとして保存できません。"
   },
   "ruleHintPage": {
-    "message": "Specific page rule"
+    "message": "特定のページルール"
   },
   "ruleHintSite": {
-    "message": "Website-wide rule"
+    "message": "サイト全体のルール"
   },
   "domainRulesLabel": {
-    "message": "Manage muted websites"
+    "message": "ミュート済みウェブサイトを管理"
   },
   "domainRulesDescription": {
-    "message": "Open settings to add or remove custom websites."
+    "message": "設定を開いてカスタムウェブサイトを追加または削除します。"
   },
   "currentTabMuted": {
-    "message": "Current tab is muted"
+    "message": "現在のタブはミュートされています"
   },
   "currentTabUnmuted": {
-    "message": "Current tab is playing audio normally"
+    "message": "現在のタブは通常通り再生中です"
   },
   "muteCurrentTab": {
-    "message": "Mute current tab"
+    "message": "現在のタブをミュート"
   },
   "muteCurrentWindow": {
-    "message": "Mute all tabs in this window"
+    "message": "このウィンドウのすべてのタブをミュート"
   },
   "muteCurrentTabDescription": {
-    "message": "Toggle mute only for the current tab right now."
+    "message": "今すぐ現在のタブのみミュートを切り替えます。"
   },
   "muteCurrentWindowDescription": {
-    "message": "Toggle mute for every tab in this window one time."
+    "message": "このウィンドウのすべてのタブのミュートを一度に切り替えます。"
   }
 }

@@ -1,65 +1,65 @@
 {
   "extensionName": {
-    "message": "Mute Tabs"
+    "message": "Отключить звук вкладок"
   },
   "extensionDescription": {
-    "message": "Extension tool to mute Chrome browser tabs."
+    "message": "Инструмент для отключения звука вкладок браузера Chrome."
   },
   "muteUnmuteTab": {
-    "message": "Mute / Unmute Current Tab"
+    "message": "Отключить / включить звук текущей вкладки"
   },
   "muteUnmuteAllTabs": {
-    "message": "Mute all tabs in this window"
+    "message": "Отключить звук всех вкладок в этом окне"
   },
   "smartMute": {
-    "message": "Smart mute rules"
+    "message": "Умные правила отключения звука"
   },
   "popupSubtitle": {
-    "message": "Keep quick mute actions in the popup and manage long-term rules without friction."
+    "message": "Быстрые действия в всплывающем окне и удобное управление долгосрочными правилами."
   },
   "rememberPageMute": {
-    "message": "Remember mute for this page"
+    "message": "Запомнить отключение звука для этой страницы"
   },
   "rememberPageMuteDescription": {
-    "message": "Best for one specific video or a single noisy page."
+    "message": "Лучший вариант для конкретного видео или отдельной шумной страницы."
   },
   "rememberSiteMute": {
-    "message": "Remember mute for this site"
+    "message": "Запомнить отключение звука для этого сайта"
   },
   "rememberSiteMuteDescription": {
-    "message": "Use this when you want the whole website muted by default."
+    "message": "Используйте, когда хотите, чтобы весь сайт был отключён по умолчанию."
   },
   "unavailableRule": {
-    "message": "This page cannot be saved as a mute rule."
+    "message": "Эту страницу нельзя сохранить как правило отключения звука."
   },
   "ruleHintPage": {
-    "message": "Specific page rule"
+    "message": "Правило для конкретной страницы"
   },
   "ruleHintSite": {
-    "message": "Website-wide rule"
+    "message": "Правило для всего сайта"
   },
   "domainRulesLabel": {
-    "message": "Manage muted websites"
+    "message": "Управление сайтами с отключённым звуком"
   },
   "domainRulesDescription": {
-    "message": "Open settings to add or remove custom websites."
+    "message": "Откройте настройки, чтобы добавить или удалить сайты."
   },
   "currentTabMuted": {
-    "message": "Current tab is muted"
+    "message": "Звук текущей вкладки отключён"
   },
   "currentTabUnmuted": {
-    "message": "Current tab is playing audio normally"
+    "message": "Текущая вкладка воспроизводит звук в обычном режиме"
   },
   "muteCurrentTab": {
-    "message": "Mute current tab"
+    "message": "Отключить звук текущей вкладки"
   },
   "muteCurrentWindow": {
-    "message": "Mute all tabs in this window"
+    "message": "Отключить звук всех вкладок в этом окне"
   },
   "muteCurrentTabDescription": {
-    "message": "Toggle mute only for the current tab right now."
+    "message": "Переключить отключение звука только для текущей вкладки прямо сейчас."
   },
   "muteCurrentWindowDescription": {
-    "message": "Toggle mute for every tab in this window one time."
+    "message": "Один раз переключить отключение звука для всех вкладок в этом окне."
   }
 }

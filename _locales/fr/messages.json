@@ -1,65 +1,65 @@
 {
   "extensionName": {
-    "message": "Mute Tabs"
+    "message": "Muet des onglets"
   },
   "extensionDescription": {
-    "message": "Extension tool to mute Chrome browser tabs."
+    "message": "Outil d'extension pour couper le son des onglets du navigateur Chrome."
   },
   "muteUnmuteTab": {
-    "message": "Mute / Unmute Current Tab"
+    "message": "Activer / Désactiver le son de l'onglet actuel"
   },
   "muteUnmuteAllTabs": {
-    "message": "Mute all tabs in this window"
+    "message": "Couper le son de tous les onglets de cette fenêtre"
   },
   "smartMute": {
-    "message": "Smart mute rules"
+    "message": "Règles de mise en sourdine intelligente"
   },
   "popupSubtitle": {
-    "message": "Keep quick mute actions in the popup and manage long-term rules without friction."
+    "message": "Accédez rapidement aux actions de mise en sourdine dans le popup et gérez facilement les règles à long terme."
   },
   "rememberPageMute": {
-    "message": "Remember mute for this page"
+    "message": "Mémoriser la mise en sourdine pour cette page"
   },
   "rememberPageMuteDescription": {
-    "message": "Best for one specific video or a single noisy page."
+    "message": "Idéal pour une vidéo spécifique ou une page bruyante unique."
   },
   "rememberSiteMute": {
-    "message": "Remember mute for this site"
+    "message": "Mémoriser la mise en sourdine pour ce site"
   },
   "rememberSiteMuteDescription": {
-    "message": "Use this when you want the whole website muted by default."
+    "message": "Utilisez cette option pour mettre tout le site en sourdine par défaut."
   },
   "unavailableRule": {
-    "message": "This page cannot be saved as a mute rule."
+    "message": "Cette page ne peut pas être enregistrée comme règle de mise en sourdine."
   },
   "ruleHintPage": {
-    "message": "Specific page rule"
+    "message": "Règle de page spécifique"
   },
   "ruleHintSite": {
-    "message": "Website-wide rule"
+    "message": "Règle pour tout le site"
   },
   "domainRulesLabel": {
-    "message": "Manage muted websites"
+    "message": "Gérer les sites mis en sourdine"
   },
   "domainRulesDescription": {
-    "message": "Open settings to add or remove custom websites."
+    "message": "Ouvrez les paramètres pour ajouter ou supprimer des sites personnalisés."
   },
   "currentTabMuted": {
-    "message": "Current tab is muted"
+    "message": "L'onglet actuel est en sourdine"
   },
   "currentTabUnmuted": {
-    "message": "Current tab is playing audio normally"
+    "message": "L'onglet actuel lit l'audio normalement"
   },
   "muteCurrentTab": {
-    "message": "Mute current tab"
+    "message": "Couper le son de l'onglet actuel"
   },
   "muteCurrentWindow": {
-    "message": "Mute all tabs in this window"
+    "message": "Couper le son de tous les onglets de cette fenêtre"
   },
   "muteCurrentTabDescription": {
-    "message": "Toggle mute only for the current tab right now."
+    "message": "Basculer la mise en sourdine uniquement pour l'onglet actuel maintenant."
   },
   "muteCurrentWindowDescription": {
-    "message": "Toggle mute for every tab in this window one time."
+    "message": "Basculer la mise en sourdine pour tous les onglets de cette fenêtre en une seule fois."
   }
 }

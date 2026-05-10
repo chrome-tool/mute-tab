@@ -1,65 +1,65 @@
 {
   "extensionName": {
-    "message": "Mute Tabs"
+    "message": "靜音分頁"
   },
   "extensionDescription": {
-    "message": "Extension tool to mute Chrome browser tabs."
+    "message": "用於靜音 Chrome 瀏覽器分頁的擴充工具。"
   },
   "muteUnmuteTab": {
-    "message": "Mute / Unmute Current Tab"
+    "message": "靜音 / 取消靜音目前分頁"
   },
   "muteUnmuteAllTabs": {
-    "message": "Mute all tabs in this window"
+    "message": "靜音此視窗中的所有分頁"
   },
   "smartMute": {
-    "message": "Smart mute rules"
+    "message": "智慧靜音規則"
   },
   "popupSubtitle": {
-    "message": "Keep quick mute actions in the popup and manage long-term rules without friction."
+    "message": "在彈出視窗中保留快速靜音操作，輕鬆管理長期規則。"
   },
   "rememberPageMute": {
-    "message": "Remember mute for this page"
+    "message": "記住此頁面的靜音設定"
   },
   "rememberPageMuteDescription": {
-    "message": "Best for one specific video or a single noisy page."
+    "message": "最適合特定影片或單一嘈雜頁面。"
   },
   "rememberSiteMute": {
-    "message": "Remember mute for this site"
+    "message": "記住此網站的靜音設定"
   },
   "rememberSiteMuteDescription": {
-    "message": "Use this when you want the whole website muted by default."
+    "message": "當您希望整個網站預設靜音時使用此選項。"
   },
   "unavailableRule": {
-    "message": "This page cannot be saved as a mute rule."
+    "message": "此頁面無法儲存為靜音規則。"
   },
   "ruleHintPage": {
-    "message": "Specific page rule"
+    "message": "特定頁面規則"
   },
   "ruleHintSite": {
-    "message": "Website-wide rule"
+    "message": "全站規則"
   },
   "domainRulesLabel": {
-    "message": "Manage muted websites"
+    "message": "管理已靜音的網站"
   },
   "domainRulesDescription": {
-    "message": "Open settings to add or remove custom websites."
+    "message": "開啟設定以新增或移除自訂網站。"
   },
   "currentTabMuted": {
-    "message": "Current tab is muted"
+    "message": "目前分頁已靜音"
   },
   "currentTabUnmuted": {
-    "message": "Current tab is playing audio normally"
+    "message": "目前分頁正在正常播放音訊"
   },
   "muteCurrentTab": {
-    "message": "Mute current tab"
+    "message": "靜音目前分頁"
   },
   "muteCurrentWindow": {
-    "message": "Mute all tabs in this window"
+    "message": "靜音此視窗中的所有分頁"
   },
   "muteCurrentTabDescription": {
-    "message": "Toggle mute only for the current tab right now."
+    "message": "立即僅切換目前分頁的靜音狀態。"
   },
   "muteCurrentWindowDescription": {
-    "message": "Toggle mute for every tab in this window one time."
+    "message": "一次切換此視窗中每個分頁的靜音狀態。"
   }
 }
