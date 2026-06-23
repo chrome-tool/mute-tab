@@ -1,10 +1,21 @@
 (() => {
   const STORAGE_KEY = "muteRules";
   const DEFAULT_RULES = { pages: {}, sites: {} };
+  const SETTINGS_KEY = "muteSettings";
+  const DEFAULT_SETTINGS = { alwaysMute: false, focusMode: false };
   const SITE_PRESETS = [
     { label: "YouTube", domain: "youtube.com" },
     { label: "Bilibili", domain: "bilibili.com" },
     { label: "Twitch", domain: "twitch.tv" },
+    { label: "Netflix", domain: "netflix.com" },
+    { label: "Spotify", domain: "spotify.com" },
+    { label: "TikTok", domain: "tiktok.com" },
+    { label: "Twitter / X", domain: "x.com" },
+    { label: "Facebook", domain: "facebook.com" },
+    { label: "Instagram", domain: "instagram.com" },
+    { label: "Reddit", domain: "reddit.com" },
+    { label: "Amazon Prime", domain: "primevideo.com" },
+    { label: "Disney+", domain: "disneyplus.com" },
   ];
 
   function normalizeHostname(hostname) {
@@ -28,7 +39,9 @@
   }
 
   async function getRules() {
-    const stored = await chrome.storage.sync.get({ [STORAGE_KEY]: cloneDefaultRules() });
+    const stored = await chrome.storage.sync.get({
+      [STORAGE_KEY]: cloneDefaultRules(),
+    });
     const raw = stored[STORAGE_KEY] || cloneDefaultRules();
     const sites = {
       ...(raw.sites || {}),
@@ -152,6 +165,17 @@
     return Object.keys(rules.sites || {}).sort();
   }
 
+  async function getSettings() {
+    const stored = await chrome.storage.sync.get({
+      [SETTINGS_KEY]: DEFAULT_SETTINGS,
+    });
+    return { ...DEFAULT_SETTINGS, ...(stored[SETTINGS_KEY] || {}) };
+  }
+
+  async function saveSettings(settings) {
+    await chrome.storage.sync.set({ [SETTINGS_KEY]: settings });
+  }
+
   globalThis.MuteRules = {
     STORAGE_KEY,
     DEFAULT_RULES,
@@ -168,5 +192,7 @@
     matchesSiteRule,
     getMuteStateForUrl,
     getSiteEntries,
+    getSettings,
+    saveSettings,
   };
 })();

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.0.4",
+  "version": "2.0.0",
   "default_locale": "en",
   "description": "__MSG_extensionDescription__",
   "permissions": ["storage", "tabs"],
@@ -30,6 +30,12 @@
         "default": "Alt+U"
       },
       "description": "__MSG_muteUnmuteAllTabs__"
+    },
+    "focus_mode": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "__MSG_focusModeLabel__"
     }
   }
 }

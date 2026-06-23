@@ -60,6 +60,45 @@
     "message": "今すぐ現在のタブのみミュートを切り替えます。"
   },
   "muteCurrentWindowDescription": {
-    "message": "このウィンドウのすべてのタブのミュートを一度に切り替えます。"
+    "message": "今すぐ現在のウィンドウ内のすべてのタブをミュートを切り替えます。"
+  },
+  "alwaysMuteSubLabel": {
+    "message": "常にミュートする"
+  },
+  "autoMuteAudibleSubLabel": {
+    "message": "自動的に聞こえるものをミュートする"
+  },
+  "focusModeLabel": {
+    "message": "フォーカスモード"
+  },
+  "focusModeDescription": {
+    "message": "タブを切り替えるたびに、常にアクティブなタブのみをミュートします。"
+  },
+  "globalSettingsLabel": {
+    "message": "全体設定"
+  },
+  "alwaysMuteLabel": {
+    "message": "常にミュート"
+  },
+  "optionsEyebrow": {
+    "message": "オプション"
+  },
+  "optionsSubtitle": {
+    "message": "ドメインを追加して、常にミュートしたいものを指定します。サブドメインは自動的に一致します。"
+  },
+  "addWebsiteButton": {
+    "message": "ウェブサイトを追加"
+  },
+  "quickPresetsLabel": {
+    "message": "クイックプリセット"
+  },
+  "savedWebsitesLabel": {
+    "message": "保存済みのウェブサイト"
+  },
+  "noSavedSites": {
+    "message": "まだ保存されたウェブサイトはありません。"
+  },
+  "tabListLabel": {
+    "message": "このウィンドウのタブ"
   }
 }

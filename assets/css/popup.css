@@ -22,6 +22,316 @@ body {
 }
 
 .container {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Header ───────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(55, 198, 255, 0.1), var(--panel));
+}
+
+.header-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.status-badge.is-muted {
+  background: rgba(55, 198, 255, 0.15);
+  color: var(--accent);
+}
+
+/* ── Panel ────────────────────────────────────────────── */
+.panel {
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+/* ── Action cards ─────────────────────────────────────── */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  user-select: none;
+}
+
+.action-card:hover {
+  background: rgba(148, 163, 184, 0.13);
+}
+
+.action-card input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.action-card:has(input:checked) {
+  background: rgba(55, 198, 255, 0.15);
+  border-color: var(--accent);
+}
+
+.action-card:has(input:checked) .action-label {
+  color: var(--accent);
+}
+
+.action-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.action-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* ── Option row (auto-mute checkbox) ──────────────────── */
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted);
+  user-select: none;
+}
+
+.option-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── Panel header label ───────────────────────────────── */
+.panel-header {
+  padding: 10px 14px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Tab list ─────────────────────────────────────────── */
+.tab-list {
+  max-height: 220px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+.tab-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+  overflow: hidden;
+}
+
+.tab-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-item + .tab-item {
+  border-top: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.tab-item.is-active {
+  background: rgba(55, 198, 255, 0.08);
+}
+
+.tab-item.is-muted .tab-title {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.tab-favicon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  object-fit: contain;
+}
+
+.tab-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+.tab-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* ── Remember rules rows ──────────────────────────────── */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+}
+
+.row + .row {
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.row.disabled {
+  opacity: 0.55;
+}
+
+.row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rule-hint {
+  color: var(--accent);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+/* ── Settings link ────────────────────────────────────── */
+.settings-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.settings-link:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.settings-link-arrow {
+  color: var(--accent);
+  font-size: 24px;
+}
+
+/* ── Toggle switch ────────────────────────────────────── */
+.switch {
+  position: relative;
+  width: 54px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  transition: 0.25s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: 0.25s ease;
+}
+
+input:checked + .slider {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+}
+
+input:checked + .slider::before {
+  transform: translateX(22px);
+}
+
+input:disabled + .slider {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.container {
   padding: 16px;
 }
 
@@ -35,7 +345,11 @@ body {
 
 .hero {
   padding: 16px;
-  background: linear-gradient(180deg, rgba(55, 198, 255, 0.12), rgba(18, 29, 45, 0.96));
+  background: linear-gradient(
+    180deg,
+    rgba(55, 198, 255, 0.12),
+    rgba(18, 29, 45, 0.96)
+  );
 }
 
 .eyebrow {
@@ -71,6 +385,7 @@ h1 {
 .panel {
   margin-top: 12px;
   overflow: hidden;
+  max-width: 500px;
 }
 
 .row {
@@ -87,6 +402,11 @@ h1 {
 
 .row.disabled {
   opacity: 0.55;
+}
+
+.row.always-mute-active .row-clickable {
+  opacity: 0.4;
+  pointer-events: none;
 }
 
 .row-text {
@@ -110,6 +430,112 @@ h1 {
   color: var(--accent);
   font-size: 11px;
   line-height: 1.3;
+}
+
+.row-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.row-clickable {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.row-sub input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.row-sub span {
+  cursor: pointer;
+  user-select: none;
+}
+
+.panel-header {
+  padding: 10px 14px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tab-list {
+  max-height: 220px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+.tab-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+  overflow: hidden;
+}
+
+.tab-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-item + .tab-item {
+  border-top: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.tab-item.is-active {
+  background: rgba(55, 198, 255, 0.08);
+}
+
+.tab-item.is-muted .tab-title {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.tab-favicon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  object-fit: contain;
+}
+
+.tab-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+.tab-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  opacity: 0.7;
 }
 
 .settings-link {

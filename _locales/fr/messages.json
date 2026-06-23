@@ -60,6 +60,42 @@
     "message": "Basculer la mise en sourdine uniquement pour l'onglet actuel maintenant."
   },
   "muteCurrentWindowDescription": {
-    "message": "Basculer la mise en sourdine pour tous les onglets de cette fenêtre en une seule fois."
+    "message": "Mute every tab in this window right now."
+  },
+  "alwaysMuteLabel": {
+    "message": "Always mute all tabs"
+  },
+  "alwaysMuteSubLabel": {
+    "message": "Always (mute new tabs on load)"
+  },
+  "alwaysMuteDescription": {
+    "message": "Mute every tab as soon as it loads, no matter what."
+  },
+  "focusModeLabel": {
+    "message": "Focus mode"
+  },
+  "focusModeDescription": {
+    "message": "Always keep only the active tab unmuted as you switch tabs."
+  },
+  "optionsEyebrow": {
+    "message": "Website rules"
+  },
+  "optionsSubtitle": {
+    "message": "Add domains you always want muted. Subdomains are matched automatically."
+  },
+  "addWebsiteButton": {
+    "message": "Add website"
+  },
+  "quickPresetsLabel": {
+    "message": "Quick presets"
+  },
+  "savedWebsitesLabel": {
+    "message": "Saved websites"
+  },
+  "noSavedSites": {
+    "message": "No websites saved yet. Add one above to make it mute automatically."
+  },
+  "tabListLabel": {
+    "message": "Tabs in this window"
   }
 }

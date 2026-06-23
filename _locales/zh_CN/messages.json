@@ -60,6 +60,41 @@
     "message": "立即仅切换当前标签页的静音状态。"
   },
   "muteCurrentWindowDescription": {
-    "message": "一次性切换此窗口中每个标签页的静音状态。"
+    "message": "立即切换此窗口中所有标签页的静音状态。"
+  },
+  "alwaysMuteSubLabel": {
+    "message": "总是静音"
+  },
+  "focusModeLabel": {
+    "message": "专注模式"
+  },
+  "focusModeDescription": {
+    "message": "当您专注于某个视频时，自动静音其他所有内容。"
+  },
+
+  "alwaysMuteLabel": {
+    "message": "始终静音"
+  },
+
+  "optionsEyebrow": {
+    "message": "网站规则"
+  },
+  "optionsSubtitle": {
+    "message": "建立网站规则去管理静音的网站。"
+  },
+  "addWebsiteButton": {
+    "message": "添加网站"
+  },
+  "quickPresetsLabel": {
+    "message": "快速预设"
+  },
+  "savedWebsitesLabel": {
+    "message": "已保存的网站"
+  },
+  "noSavedSites": {
+    "message": "尚未保存任何网站。"
+  },
+  "tabListLabel": {
+    "message": "标签页列表"
   }
 }

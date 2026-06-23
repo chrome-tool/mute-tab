@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -14,12 +14,13 @@
         <p class="eyebrow" id="optionsEyebrow">Website rules</p>
         <h1 id="optionsTitle">Manage muted websites</h1>
         <p class="subtitle" id="optionsSubtitle">
-          Add domains you always want muted. Subdomains are matched automatically.
+          Add domains you always want muted. Subdomains are matched
+          automatically.
         </p>
       </header>
 
       <section class="panel">
-        <div class="list-header">Quick presets</div>
+        <div class="list-header" id="quickPresetsLabel">Quick presets</div>
         <div class="preset-list" id="presetList"></div>
       </section>
 
@@ -33,13 +34,17 @@
             autocomplete="off"
             spellcheck="false"
           />
-          <button class="domain-button" id="addDomainButton" type="button">Add website</button>
+          <button class="domain-button" id="addDomainButton" type="button">
+            Add website
+          </button>
         </div>
       </section>
 
       <section class="panel">
         <div class="list-header" id="savedSitesLabel">Saved websites</div>
-        <p class="empty-state" id="emptyState">No websites saved yet. Add one above to make it mute automatically.</p>
+        <p class="empty-state" id="emptyState">
+          No websites saved yet. Add one above to make it mute automatically.
+        </p>
         <div class="domain-list" id="domainList"></div>
       </section>
     </main>

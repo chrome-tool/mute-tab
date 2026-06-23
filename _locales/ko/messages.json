@@ -59,7 +59,50 @@
   "muteCurrentTabDescription": {
     "message": "지금 바로 현재 탭만 음소거를 전환합니다."
   },
+
   "muteCurrentWindowDescription": {
-    "message": "이 창의 모든 탭 음소거를 한 번에 전환합니다."
+    "message": "이 창의 모든 탭을 음소거를 전환합니다."
+  },
+  "alwaysMuteSubLabel": {
+    "message": "음소거 (새 탭 로드 시 음소거)"
+  },
+  "autoMuteAudibleSubLabel": {
+    "message": "음소거 (음성이 재생되는 탭이 열리면 음소거)"
+  },
+  "focusModeLabel": {
+    "message": "집중 모드"
+  },
+  "focusModeDescription": {
+    "message": "탭을 전환할 때마다 활성 탭만 음소거를 전환합니다."
+  },
+  "globalSettingsLabel": {
+    "message": "전역 설정"
+  },
+  "alwaysMuteLabel": {
+    "message": "새 탭이 로드될 때마다 음소거"
+  },
+  "alwaysMuteDescription": {
+    "message": "새 탭이 로드될 때마다 음소거를 합니다."
+  },
+  "optionsEyebrow": {
+    "message": "음소거된 웹사이트 관리"
+  },
+  "optionsSubtitle": {
+    "message": "음소거된 웹사이트를 추가하거나 삭제하세요."
+  },
+  "addWebsiteButton": {
+    "message": "웹사이트 추가"
+  },
+  "quickPresetsLabel": {
+    "message": "빠른 설정"
+  },
+  "savedWebsitesLabel": {
+    "message": "저장된 웹사이트"
+  },
+  "noSavedSites": {
+    "message": "저장된 웹사이트가 없습니다."
+  },
+  "tabListLabel": {
+    "message": "이 창의 모든 탭 음소거"
   }
 }

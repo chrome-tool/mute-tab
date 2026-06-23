@@ -36,7 +36,11 @@ body {
 
 .hero {
   padding: 22px;
-  background: linear-gradient(180deg, rgba(55, 198, 255, 0.12), rgba(18, 29, 45, 0.96));
+  background: linear-gradient(
+    180deg,
+    rgba(55, 198, 255, 0.12),
+    rgba(18, 29, 45, 0.96)
+  );
 }
 
 .eyebrow {
@@ -136,4 +140,77 @@ h1 {
   margin: 14px 0 0;
   color: var(--muted);
   line-height: 1.5;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.setting-row + .setting-row {
+  padding-top: 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.setting-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.setting-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.setting-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.switch {
+  position: relative;
+  width: 54px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  transition: 0.25s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: 0.25s ease;
+}
+
+input:checked + .slider {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+}
+
+input:checked + .slider::before {
+  transform: translateX(22px);
 }

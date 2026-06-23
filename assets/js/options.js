@@ -11,6 +11,7 @@ function getElements() {
     optionsTitle: document.getElementById("optionsTitle"),
     optionsEyebrow: document.getElementById("optionsEyebrow"),
     optionsSubtitle: document.getElementById("optionsSubtitle"),
+    quickPresetsLabel: document.getElementById("quickPresetsLabel"),
     domainInput: document.getElementById("domainInput"),
     addDomainButton: document.getElementById("addDomainButton"),
     domainList: document.getElementById("domainList"),
@@ -20,14 +21,39 @@ function getElements() {
   };
 }
 
+function t(name, fallback) {
+  return chrome.i18n.getMessage(name) || fallback;
+}
+
 function setStaticText(elements) {
-  document.title = "Mute Tabs Settings";
-  elements.optionsTitle.textContent = "Manage muted websites";
-  elements.optionsEyebrow.textContent = "Website rules";
-  elements.optionsSubtitle.textContent =
-    "Add domains you always want muted. Subdomains are matched automatically.";
-  elements.addDomainButton.textContent = "Add website";
-  elements.savedSitesLabel.textContent = "Saved websites";
+  document.title =
+    t("extensionName", "Mute Tabs") +
+    " — " +
+    t("optionsEyebrow", "Website rules");
+  elements.optionsTitle.textContent = t(
+    "domainRulesLabel",
+    "Manage muted websites",
+  );
+  elements.optionsEyebrow.textContent = t("optionsEyebrow", "Website rules");
+  elements.optionsSubtitle.textContent = t(
+    "optionsSubtitle",
+    "Add domains you always want muted. Subdomains are matched automatically.",
+  );
+  if (elements.quickPresetsLabel) {
+    elements.quickPresetsLabel.textContent = t(
+      "quickPresetsLabel",
+      "Quick presets",
+    );
+  }
+  elements.addDomainButton.textContent = t("addWebsiteButton", "Add website");
+  elements.savedSitesLabel.textContent = t(
+    "savedWebsitesLabel",
+    "Saved websites",
+  );
+  elements.emptyState.textContent = t(
+    "noSavedSites",
+    "No websites saved yet. Add one above to make it mute automatically.",
+  );
 }
 
 function attachEvents(elements) {
@@ -44,7 +70,9 @@ function attachEvents(elements) {
 }
 
 async function addSite(elements, presetDomain = "") {
-  const normalized = MuteRules.normalizeDomain(presetDomain || elements.domainInput.value);
+  const normalized = MuteRules.normalizeDomain(
+    presetDomain || elements.domainInput.value,
+  );
   if (!normalized) {
     elements.domainInput.focus();
     return;

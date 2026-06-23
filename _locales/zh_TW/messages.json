@@ -60,6 +60,41 @@
     "message": "立即僅切換目前分頁的靜音狀態。"
   },
   "muteCurrentWindowDescription": {
-    "message": "一次切換此視窗中每個分頁的靜音狀態。"
+    "message": "立即切換此視窗中所有分頁的靜音狀態。"
+  },
+  "alwaysMuteSubLabel": {
+    "message": "當網頁開始播放音訊時 (靜音網頁)"
+  },
+  "focusModeLabel": {
+    "message": "專注模式"
+  },
+  "focusModeDescription": {
+    "message": "開啟專注模式以將所有其他分頁靜音。"
+  },
+
+  "alwaysMuteLabel": {
+    "message": "全站靜音"
+  },
+
+  "optionsEyebrow": {
+    "message": "網站規則"
+  },
+  "optionsSubtitle": {
+    "message": "建立網站規則以避免網頁播放音訊。"
+  },
+  "addWebsiteButton": {
+    "message": "新增網站"
+  },
+  "quickPresetsLabel": {
+    "message": "快速預設"
+  },
+  "savedWebsitesLabel": {
+    "message": "已儲存的網站"
+  },
+  "noSavedSites": {
+    "message": "尚未儲存任何網站。"
+  },
+  "tabListLabel": {
+    "message": "此視窗中的分頁"
   }
 }
