@@ -3,7 +3,13 @@
     "message": "静音标签页"
   },
   "extensionDescription": {
-    "message": "用于静音 Chrome 浏览器标签页的扩展工具。"
+    "message": "一键让嘈杂的标签页安静下来：专注模式、静音所有声音、自动静音规则和快捷键。"
+  },
+  "actionTitleMuted": {
+    "message": "已静音"
+  },
+  "actionTitleUnmuted": {
+    "message": "有声"
   },
   "muteUnmuteTab": {
     "message": "静音 / 取消静音当前标签页"
@@ -11,76 +17,164 @@
   "muteUnmuteAllTabs": {
     "message": "静音此窗口中的所有标签页"
   },
-  "smartMute": {
-    "message": "智能静音规则"
-  },
-  "popupSubtitle": {
-    "message": "在弹出窗口中保留快速静音操作，轻松管理长期规则。"
-  },
-  "rememberPageMute": {
-    "message": "记住此页面的静音设置"
-  },
-  "rememberPageMuteDescription": {
-    "message": "最适合某个特定视频或单个嘈杂页面。"
-  },
-  "rememberSiteMute": {
-    "message": "记住此网站的静音设置"
-  },
-  "rememberSiteMuteDescription": {
-    "message": "当您希望整个网站默认静音时使用此选项。"
-  },
-  "unavailableRule": {
-    "message": "此页面无法保存为静音规则。"
-  },
-  "ruleHintPage": {
-    "message": "特定页面规则"
-  },
-  "ruleHintSite": {
-    "message": "全站规则"
-  },
-  "domainRulesLabel": {
-    "message": "管理已静音的网站"
-  },
-  "domainRulesDescription": {
-    "message": "打开设置以添加或删除自定义网站。"
-  },
-  "currentTabMuted": {
-    "message": "当前标签页已静音"
-  },
-  "currentTabUnmuted": {
-    "message": "当前标签页正在正常播放音频"
-  },
-  "muteCurrentTab": {
-    "message": "静音当前标签页"
-  },
-  "muteCurrentWindow": {
-    "message": "静音此窗口中的所有标签页"
-  },
-  "muteCurrentTabDescription": {
-    "message": "立即仅切换当前标签页的静音状态。"
-  },
-  "muteCurrentWindowDescription": {
-    "message": "立即切换此窗口中所有标签页的静音状态。"
-  },
-  "alwaysMuteSubLabel": {
-    "message": "总是静音"
-  },
   "focusModeLabel": {
     "message": "专注模式"
   },
   "focusModeDescription": {
-    "message": "当您专注于某个视频时，自动静音其他所有内容。"
+    "message": "开启后，只有当前窗口的活动标签页可以发出声音，其他标签页都会被静音。"
   },
-
   "alwaysMuteLabel": {
-    "message": "始终静音"
+    "message": "始终静音所有标签页"
   },
-
+  "alwaysMuteDescription": {
+    "message": "立即静音所有标签页，之后每个新加载的标签页也会自动静音。"
+  },
+  "rememberSiteMute": {
+    "message": "自动静音此网站"
+  },
+  "rememberPageMute": {
+    "message": "自动静音此页面"
+  },
+  "manageRulesLabel": {
+    "message": "管理规则与设置"
+  },
+  "popupCurrentTabLabel": {
+    "message": "当前标签页"
+  },
+  "popupStatusMuted": {
+    "message": "已静音"
+  },
+  "popupStatusSoundOn": {
+    "message": "有声"
+  },
+  "popupFocusKeepsActive": {
+    "message": "专注模式让此标签页保持有声——关闭专注模式后会恢复规则"
+  },
+  "popupFocusActive": {
+    "message": "专注模式已开启——只有此标签页可以发声"
+  },
+  "popupMutedByPageRule": {
+    "message": "已按页面规则静音"
+  },
+  "popupMutedBySiteRule": {
+    "message": "已按网站规则静音：$1"
+  },
+  "popupMutedByAlwaysMute": {
+    "message": "已按“始终静音”静音"
+  },
+  "popupMutedManually": {
+    "message": "已手动静音"
+  },
+  "popupTemporarilyUnmuted": {
+    "message": "已临时取消静音——刷新页面后会重新应用规则"
+  },
+  "popupSoundOnHint": {
+    "message": "此标签页可以正常发声。"
+  },
+  "popupMuteThisTab": {
+    "message": "静音此标签页"
+  },
+  "popupUnmuteThisTab": {
+    "message": "取消静音此标签页"
+  },
+  "popupAudibleTitle": {
+    "message": "正在发声"
+  },
+  "popupMuteAllSound": {
+    "message": "静音所有声音"
+  },
+  "popupAudibleNone": {
+    "message": "当前没有标签页在发声。"
+  },
+  "popupFocusDesc": {
+    "message": "只让当前窗口的活动标签页发声。"
+  },
+  "popupAlwaysMuteDesc": {
+    "message": "立即静音全部，新标签页也自动静音。"
+  },
+  "popupModesTitle": {
+    "message": "静音模式"
+  },
+  "popupWindowTabsLabel": {
+    "message": "此窗口中的所有标签页"
+  },
+  "popupWindowTabsDesc": {
+    "message": "一次性静音或取消静音全部标签页。"
+  },
+  "popupMuteAllTabs": {
+    "message": "静音所有标签页"
+  },
+  "popupUnmuteAllTabs": {
+    "message": "取消静音所有标签页"
+  },
+  "popupRulesTitle": {
+    "message": "自动静音规则"
+  },
+  "popupUnsupportedRule": {
+    "message": "规则仅适用于普通 http(s) 网站。"
+  },
+  "popupUndo": {
+    "message": "撤销"
+  },
+  "popupSwitchToTab": {
+    "message": "切换到该标签页"
+  },
+  "popupMuteRow": {
+    "message": "静音"
+  },
+  "popupUnmuteRow": {
+    "message": "取消静音"
+  },
+  "popupMutedToast": {
+    "message": "已静音所有声音"
+  },
+  "popupMutedToastFocusOff": {
+    "message": "已静音所有声音，并关闭专注模式"
+  },
+  "popupModesDisabledToast": {
+    "message": "由于你的手动操作，专注模式和始终静音已关闭"
+  },
+  "popupFocusDisabledToast": {
+    "message": "由于你的手动操作，专注模式已关闭"
+  },
+  "popupAlwaysMuteDisabledToast": {
+    "message": "由于你的手动操作，始终静音已关闭"
+  },
+  "popupSiteRuleAddedToast": {
+    "message": "已添加规则：$1"
+  },
+  "popupSiteRuleOffToast": {
+    "message": "已停用规则：$1"
+  },
+  "popupPageRuleAddedToast": {
+    "message": "已添加页面规则：$1"
+  },
+  "popupPageRuleOffToast": {
+    "message": "已停用页面规则：$1"
+  },
   "optionsEyebrow": {
-    "message": "网站规则"
+    "message": "设置"
+  },
+  "optionsTitle": {
+    "message": "规则与设置"
   },
   "optionsSubtitle": {
-    "message": "建立网站规则去管理静音的网站。"
+    "message": "规则会在匹配的网站或页面加载时自动静音。"
+  },
+  "optionsActiveRulesLabel": {
+    "message": "条生效规则"
+  },
+  "optionsPausedRulesLabel": {
+    "message": "条已暂停"
+  },
+  "optionsAddRuleTitle": {
+    "message": "添加网站规则"
+  },
+  "optionsAddRuleDesc": {
+    "message": "输入域名，该网站及其子域名下的所有页面都会自动静音。"
+  },
+  "optionsDomainPlaceholder": {
+    "message": "youtube.com"
   },
   "addWebsiteButton": {
     "message": "添加网站"
@@ -88,13 +182,109 @@
   "quickPresetsLabel": {
     "message": "快速预设"
   },
-  "savedWebsitesLabel": {
-    "message": "已保存的网站"
+  "optionsSavedRulesTitle": {
+    "message": "已保存的规则"
   },
-  "noSavedSites": {
-    "message": "尚未保存任何网站。"
+  "optionsSavedRulesDesc": {
+    "message": "网站规则会静音整个域名下的所有页面；页面规则只针对某个具体页面或视频。"
   },
-  "tabListLabel": {
-    "message": "标签页列表"
+  "optionsSearchPlaceholder": {
+    "message": "搜索规则"
+  },
+  "optionsSiteRulesTitle": {
+    "message": "网站规则"
+  },
+  "optionsPageRulesTitle": {
+    "message": "页面规则"
+  },
+  "optionsSiteEmpty": {
+    "message": "还没有网站规则。在上方添加域名，或点选一个快速预设。"
+  },
+  "optionsPageEmpty": {
+    "message": "还没有页面规则。在视频或文章页打开弹窗，开启“自动静音此页面”即可创建。"
+  },
+  "optionsSearchEmpty": {
+    "message": "没有匹配的规则。"
+  },
+  "optionsExportButton": {
+    "message": "导出规则"
+  },
+  "optionsImportButton": {
+    "message": "导入规则"
+  },
+  "optionsClearAllButton": {
+    "message": "清空所有规则"
+  },
+  "optionsDataHint": {
+    "message": "规则会通过 Chrome 同步功能保存。导入会将文件中的规则合并到现有规则中。"
+  },
+  "optionsShortcutsTitle": {
+    "message": "键盘快捷键"
+  },
+  "optionsEditShortcutsButton": {
+    "message": "修改快捷键"
+  },
+  "optionsUndoButton": {
+    "message": "撤销"
+  },
+  "optionsInvalidDomain": {
+    "message": "请输入有效的网站域名，例如 youtube.com。"
+  },
+  "optionsRuleAlreadyToast": {
+    "message": "规则已存在：$1"
+  },
+  "optionsRuleAddedToast": {
+    "message": "已添加规则：$1"
+  },
+  "optionsRuleEnabledToast": {
+    "message": "已启用规则：$1"
+  },
+  "optionsRulePausedToast": {
+    "message": "已暂停规则：$1"
+  },
+  "optionsRuleRemovedToast": {
+    "message": "已删除规则：$1"
+  },
+  "optionsRulesClearedToast": {
+    "message": "已清空所有规则"
+  },
+  "optionsClearConfirm": {
+    "message": "确定删除所有网站规则和页面规则吗？删除后可以立即撤销。"
+  },
+  "optionsPresetAdded": {
+    "message": "已添加"
+  },
+  "optionsPresetPaused": {
+    "message": "已暂停"
+  },
+  "optionsPausedChip": {
+    "message": "已暂停"
+  },
+  "optionsRuleEnableAria": {
+    "message": "启用 $1 的规则"
+  },
+  "optionsRemoveButton": {
+    "message": "删除"
+  },
+  "optionsRemoveRuleAria": {
+    "message": "删除 $1 的规则"
+  },
+  "optionsSiteRuleMeta": {
+    "message": "网站规则 · 包含子域名"
+  },
+  "optionsExportSuccessToast": {
+    "message": "规则已导出"
+  },
+  "optionsImportEmptyToast": {
+    "message": "文件中没有找到规则。"
+  },
+  "optionsImportSuccessToast": {
+    "message": "已导入 $1 条规则"
+  },
+  "optionsImportFailedToast": {
+    "message": "无法导入该文件，请选择由 Mute Tabs 导出的规则文件。"
+  },
+  "shortcutsUnavailable": {
+    "message": "未设置"
   }
 }

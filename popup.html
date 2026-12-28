@@ -9,70 +9,129 @@
     <script src="./assets/js/popup.js"></script>
   </head>
   <body>
-    <main class="container">
-      <header class="header">
-        <h1 class="header-title" id="pageTitle">Mute Tabs</h1>
-        <span class="status-badge" id="currentTabStatus">Not muted</span>
+    <main class="popup">
+      <header class="topbar">
+        <div class="brand">
+          <img
+            class="brand-icon"
+            src="./icons/icon32.png"
+            alt=""
+            width="24"
+            height="24"
+          />
+          <h1 class="brand-name" id="pageTitle">Mute Tabs</h1>
+        </div>
+        <span class="status-pill" id="currentTabStatus" role="status" aria-live="polite">Sound on</span>
       </header>
 
-      <section class="panel">
-        <div class="quick-actions">
-          <label class="action-card">
-            <input type="checkbox" id="muteCurrentTab" />
-            <span class="action-icon">🔇</span>
-            <span class="action-label" id="muteCurrentTabLabel">This Tab</span>
-          </label>
-          <label class="action-card">
-            <input type="checkbox" id="muteCurrentWindow" />
-            <span class="action-icon">🔕</span>
-            <span class="action-label" id="muteCurrentWindowLabel">All Tabs</span>
-          </label>
-          <label class="action-card">
-            <input type="checkbox" id="focusModeToggle" />
-            <span class="action-icon">🎯</span>
-            <span class="action-label" id="focusModeLabelEl">Focus</span>
-          </label>
+      <section class="card current-card" aria-labelledby="currentTabLabel">
+        <div class="current-meta">
+          <img id="currentFavicon" class="favicon" alt="" width="20" height="20" />
+          <div class="current-text">
+            <div class="eyebrow" id="currentTabLabel">Current tab</div>
+            <div class="current-title" id="currentTabTitle">—</div>
+            <div class="current-reason" id="currentTabReason"></div>
+          </div>
         </div>
-        <label class="option-row" id="muteCurrentWindowRow">
-          <input type="checkbox" id="alwaysMuteToggle" />
-          <span id="alwaysMuteLabelEl">Auto-mute new tabs</span>
-        </label>
+        <button class="btn btn-primary btn-block" id="toggleCurrentButton" type="button">
+          <span id="toggleCurrentText">Mute this tab</span>
+          <kbd id="toggleCurrentKbd" hidden></kbd>
+        </button>
       </section>
 
-      <section class="panel">
-        <div class="panel-header" id="tabListLabel">Tabs in this window</div>
-        <div class="tab-list" id="tabList"></div>
+      <section class="card audible-card" id="audibleCard" aria-labelledby="audibleTitle">
+        <div class="section-head">
+          <h2 class="section-title" id="audibleTitle">Making sound</h2>
+          <span class="count-badge" id="audibleCount">0</span>
+          <button class="btn btn-danger-soft btn-small" id="muteAudibleButton" type="button">
+            Mute all sound
+          </button>
+        </div>
+        <div class="audible-list" id="audibleList"></div>
+        <p class="empty-state" id="audibleEmpty">No tabs are playing sound.</p>
       </section>
 
-      <section class="panel">
-        <label class="row remember-row" id="rememberPageRow">
-          <span class="row-text">
-            <span class="row-title" id="rememberPageLabel">Remember this page</span>
-            <span class="rule-hint" id="pageRuleHint">Page rule</span>
+      <section class="card" aria-labelledby="modesTitle">
+        <h2 class="section-title" id="modesTitle">Mute modes</h2>
+
+        <label class="switch-row">
+          <span class="switch-text">
+            <span class="switch-title" id="focusModeLabel">Focus mode</span>
+            <span class="switch-desc" id="focusModeDesc">
+              Only the active tab can make sound.
+            </span>
           </span>
           <span class="switch">
-            <input type="checkbox" id="rememberPage" />
+            <input type="checkbox" id="focusModeToggle" />
             <span class="slider"></span>
           </span>
         </label>
-        <label class="row remember-row" id="rememberSiteRow">
-          <span class="row-text">
-            <span class="row-title" id="rememberSiteLabel">Remember this site</span>
-            <span class="rule-hint" id="siteRuleHint">Site rule</span>
+
+        <label class="switch-row">
+          <span class="switch-text">
+            <span class="switch-title" id="alwaysMuteLabel">Always mute all tabs</span>
+            <span class="switch-desc" id="alwaysMuteDesc">
+              Mute all tabs now and every new tab.
+            </span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="alwaysMuteToggle" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <div class="action-row">
+          <span class="switch-text">
+            <span class="switch-title" id="windowTabsLabel">All tabs in this window</span>
+            <span class="switch-desc" id="windowTabsDesc">One-time action for this window.</span>
+          </span>
+          <button class="btn btn-secondary btn-small" id="toggleWindowTabsButton" type="button">
+            Mute all tabs
+          </button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="rulesTitle">
+        <h2 class="section-title" id="rulesTitle">Auto-mute rules</h2>
+
+        <label class="switch-row" id="rememberSiteRow">
+          <span class="switch-text">
+            <span class="switch-title-line">
+              <span class="switch-title" id="rememberSiteLabel">Remember this site</span>
+              <span class="switch-desc rule-hint" id="siteRuleHint">—</span>
+            </span>
           </span>
           <span class="switch">
             <input type="checkbox" id="rememberSite" />
             <span class="slider"></span>
           </span>
         </label>
+
+        <label class="switch-row" id="rememberPageRow">
+          <span class="switch-text">
+            <span class="switch-title-line">
+              <span class="switch-title" id="rememberPageLabel">Remember this page</span>
+              <span class="switch-desc rule-hint" id="pageRuleHint">—</span>
+            </span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="rememberPage" />
+            <span class="slider"></span>
+          </span>
+        </label>
       </section>
 
-      <section class="panel">
-        <button class="settings-link" id="openOptionsButton" type="button">
-          <span class="row-title" id="manageSitesLabel">Manage muted websites</span>
-          <span class="settings-link-arrow">›</span>
+      <footer class="footer">
+        <button class="link-button" id="openOptionsButton" type="button">
+          <span id="manageRulesLabel">Manage rules &amp; settings</span>
+          <span class="link-arrow" aria-hidden="true">›</span>
         </button>
-      </section>
+      </footer>
     </main>
+
+    <div class="toast" id="toast" hidden role="status" aria-live="polite">
+      <span id="toastText"></span>
+      <button class="toast-undo" id="toastUndo" type="button">Undo</button>
+    </div>
   </body>
 </html>

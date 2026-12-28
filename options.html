@@ -11,21 +11,42 @@
   <body>
     <main class="page">
       <header class="hero">
-        <p class="eyebrow" id="optionsEyebrow">Website rules</p>
-        <h1 id="optionsTitle">Manage muted websites</h1>
-        <p class="subtitle" id="optionsSubtitle">
-          Add domains you always want muted. Subdomains are matched
-          automatically.
-        </p>
+        <div class="hero-main">
+          <div class="hero-text">
+            <p class="eyebrow" id="optionsEyebrow">Settings</p>
+            <h1 id="optionsTitle">Mute Tabs</h1>
+            <p class="subtitle" id="optionsSubtitle">
+              Rules mute matching sites and pages automatically whenever they
+              load.
+            </p>
+          </div>
+          <img
+            class="hero-icon"
+            src="./icons/icon128.png"
+            width="64"
+            height="64"
+            alt=""
+          />
+        </div>
+        <div class="stats" aria-live="polite">
+          <span class="stat">
+            <strong id="activeRuleCount">0</strong>
+            <span id="activeRulesLabel">active rules</span>
+          </span>
+          <span class="stat stat-muted">
+            <strong id="pausedRuleCount">0</strong>
+            <span id="pausedRulesLabel">paused</span>
+          </span>
+        </div>
       </header>
 
-      <section class="panel">
-        <div class="list-header" id="quickPresetsLabel">Quick presets</div>
-        <div class="preset-list" id="presetList"></div>
-      </section>
-
-      <section class="panel">
-        <div class="form-row">
+      <section class="panel" aria-labelledby="addRuleTitle">
+        <h2 class="panel-title" id="addRuleTitle">Add a website rule</h2>
+        <p class="panel-desc" id="addRuleDesc">
+          Enter a domain and every page on it, including subdomains, will
+          start muted.
+        </p>
+        <form class="form-row" id="addSiteForm" novalidate>
           <input
             class="domain-input"
             id="domainInput"
@@ -33,20 +54,114 @@
             placeholder="youtube.com"
             autocomplete="off"
             spellcheck="false"
+            aria-describedby="domainError"
           />
-          <button class="domain-button" id="addDomainButton" type="button">
+          <button class="btn btn-primary" id="addDomainButton" type="submit">
             Add website
           </button>
+        </form>
+        <p class="field-error" id="domainError" role="alert" hidden></p>
+
+        <div class="subsection-label" id="quickPresetsLabel">
+          Quick presets
         </div>
+        <div class="preset-list" id="presetList"></div>
       </section>
 
-      <section class="panel">
-        <div class="list-header" id="savedSitesLabel">Saved websites</div>
-        <p class="empty-state" id="emptyState">
-          No websites saved yet. Add one above to make it mute automatically.
+      <section class="panel" aria-labelledby="savedRulesTitle">
+        <div class="panel-head">
+          <div class="panel-head-text">
+            <h2 class="panel-title" id="savedRulesTitle">Saved rules</h2>
+            <p class="panel-desc" id="savedRulesDesc">
+              Website rules mute every page on a domain. Page rules target one
+              specific page or video.
+            </p>
+          </div>
+          <input
+            class="search-input"
+            id="ruleSearch"
+            type="search"
+            placeholder="Search rules"
+            aria-label="Search rules"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="rule-group">
+          <h3 class="group-title">
+            <span id="siteRulesTitle">Websites</span>
+            <span class="count-badge" id="siteRuleCount">0</span>
+          </h3>
+          <p class="empty-state" id="siteEmpty">
+            No website rules yet. Add a domain above or pick a preset.
+          </p>
+          <div class="rule-list" id="siteRuleList"></div>
+        </div>
+
+        <div class="rule-group">
+          <h3 class="group-title">
+            <span id="pageRulesTitle">Pages</span>
+            <span class="count-badge" id="pageRuleCount">0</span>
+          </h3>
+          <p class="empty-state" id="pageEmpty">
+            No page rules yet. Open the popup on a video or article and switch
+            on “Remember this page”.
+          </p>
+          <div class="rule-list" id="pageRuleList"></div>
+        </div>
+
+        <p class="empty-state" id="searchEmpty" hidden>
+          No rules match your search.
         </p>
-        <div class="domain-list" id="domainList"></div>
+
+        <div class="data-actions">
+          <button class="btn btn-secondary" id="exportButton" type="button">
+            Export rules
+          </button>
+          <button class="btn btn-secondary" id="importButton" type="button">
+            Import rules
+          </button>
+          <input
+            type="file"
+            id="importFile"
+            accept="application/json,.json"
+            hidden
+          />
+          <button class="btn btn-danger-soft" id="clearAllButton" type="button">
+            Clear all rules
+          </button>
+        </div>
+        <p class="hint" id="dataHint">
+          Rules sync with your Chrome profile. Importing merges a rules file
+          into your existing rules.
+        </p>
       </section>
+
+      <section class="panel" aria-labelledby="shortcutsTitle">
+        <div class="panel-head">
+          <div class="panel-head-text">
+            <h2 class="panel-title" id="shortcutsTitle">Keyboard shortcuts</h2>
+          </div>
+          <button
+            class="btn btn-secondary btn-small"
+            id="editShortcutsButton"
+            type="button"
+          >
+            Change shortcuts
+          </button>
+        </div>
+        <ul class="shortcut-list" id="shortcutList"></ul>
+      </section>
+
+      <footer class="footer">
+        <span id="versionLabel"></span>
+      </footer>
     </main>
+
+    <div class="toast" id="toast" hidden role="status" aria-live="polite">
+      <span id="toastText"></span>
+      <button class="toast-undo" id="toastUndo" type="button">Undo</button>
+    </div>
   </body>
 </html>

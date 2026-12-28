@@ -1,108 +1,290 @@
 {
   "extensionName": {
-    "message": "탭 음소거"
+    "message": "Mute Tabs"
   },
   "extensionDescription": {
-    "message": "Chrome 브라우저 탭을 음소거하는 확장 도구입니다."
+    "message": "집중 모드, 모든 소리 음소거, 자동 음소거 규칙, 단축키로 시끄러운 탭을 한 번에 조용하게."
+  },
+  "actionTitleMuted": {
+    "message": "음소거됨"
+  },
+  "actionTitleUnmuted": {
+    "message": "소리 켜짐"
   },
   "muteUnmuteTab": {
-    "message": "현재 탭 음소거 / 음소거 해제"
+    "message": "현재 탭 음소거 / 해제"
   },
   "muteUnmuteAllTabs": {
     "message": "이 창의 모든 탭 음소거"
-  },
-  "smartMute": {
-    "message": "스마트 음소거 규칙"
-  },
-  "popupSubtitle": {
-    "message": "팝업에서 빠른 음소거 작업을 유지하고 장기 규칙을 쉽게 관리하세요."
-  },
-  "rememberPageMute": {
-    "message": "이 페이지의 음소거 기억하기"
-  },
-  "rememberPageMuteDescription": {
-    "message": "특정 동영상 또는 시끄러운 단일 페이지에 최적입니다."
-  },
-  "rememberSiteMute": {
-    "message": "이 사이트의 음소거 기억하기"
-  },
-  "rememberSiteMuteDescription": {
-    "message": "전체 웹사이트를 기본적으로 음소거하려는 경우 사용하세요."
-  },
-  "unavailableRule": {
-    "message": "이 페이지는 음소거 규칙으로 저장할 수 없습니다."
-  },
-  "ruleHintPage": {
-    "message": "특정 페이지 규칙"
-  },
-  "ruleHintSite": {
-    "message": "사이트 전체 규칙"
-  },
-  "domainRulesLabel": {
-    "message": "음소거된 웹사이트 관리"
-  },
-  "domainRulesDescription": {
-    "message": "설정을 열어 맞춤 웹사이트를 추가하거나 삭제하세요."
-  },
-  "currentTabMuted": {
-    "message": "현재 탭이 음소거되었습니다"
-  },
-  "currentTabUnmuted": {
-    "message": "현재 탭이 정상적으로 오디오를 재생 중입니다"
-  },
-  "muteCurrentTab": {
-    "message": "현재 탭 음소거"
-  },
-  "muteCurrentWindow": {
-    "message": "이 창의 모든 탭 음소거"
-  },
-  "muteCurrentTabDescription": {
-    "message": "지금 바로 현재 탭만 음소거를 전환합니다."
-  },
-
-  "muteCurrentWindowDescription": {
-    "message": "이 창의 모든 탭을 음소거를 전환합니다."
-  },
-  "alwaysMuteSubLabel": {
-    "message": "음소거 (새 탭 로드 시 음소거)"
-  },
-  "autoMuteAudibleSubLabel": {
-    "message": "음소거 (음성이 재생되는 탭이 열리면 음소거)"
   },
   "focusModeLabel": {
     "message": "집중 모드"
   },
   "focusModeDescription": {
-    "message": "탭을 전환할 때마다 활성 탭만 음소거를 전환합니다."
-  },
-  "globalSettingsLabel": {
-    "message": "전역 설정"
+    "message": "집중 모드가 켜져 있으면 활성 창의 현재 탭만 소리를 낼 수 있고 나머지 탭은 모두 음소거됩니다."
   },
   "alwaysMuteLabel": {
-    "message": "새 탭이 로드될 때마다 음소거"
+    "message": "항상 모든 탭 음소거"
   },
   "alwaysMuteDescription": {
-    "message": "새 탭이 로드될 때마다 음소거를 합니다."
+    "message": "지금 모든 탭을 음소거하고, 새로 로드되는 탭도 항상 음소거합니다."
+  },
+  "rememberSiteMute": {
+    "message": "이 사이트 자동 음소거"
+  },
+  "rememberPageMute": {
+    "message": "이 페이지 자동 음소거"
+  },
+  "manageRulesLabel": {
+    "message": "규칙 및 설정 관리"
+  },
+  "popupCurrentTabLabel": {
+    "message": "현재 탭"
+  },
+  "popupStatusMuted": {
+    "message": "음소거됨"
+  },
+  "popupStatusSoundOn": {
+    "message": "소리 켜짐"
+  },
+  "popupFocusKeepsActive": {
+    "message": "집중 모드로 인해 이 탭의 소리가 유지됩니다 — 집중 모드를 끄면 규칙이 다시 적용됩니다"
+  },
+  "popupFocusActive": {
+    "message": "집중 모드가 켜져 있습니다 — 이 탭만 소리를 낼 수 있습니다"
+  },
+  "popupMutedByPageRule": {
+    "message": "페이지 규칙으로 음소거됨"
+  },
+  "popupMutedBySiteRule": {
+    "message": "사이트 규칙으로 음소거됨: $1"
+  },
+  "popupMutedByAlwaysMute": {
+    "message": "항상 음소거로 음소거됨"
+  },
+  "popupMutedManually": {
+    "message": "수동으로 음소거됨"
+  },
+  "popupTemporarilyUnmuted": {
+    "message": "일시적으로 음소거 해제됨 — 새로고침하면 규칙이 다시 적용됩니다"
+  },
+  "popupSoundOnHint": {
+    "message": "이 탭은 소리를 낼 수 있습니다."
+  },
+  "popupMuteThisTab": {
+    "message": "이 탭 음소거"
+  },
+  "popupUnmuteThisTab": {
+    "message": "이 탭 음소거 해제"
+  },
+  "popupAudibleTitle": {
+    "message": "소리를 내는 탭"
+  },
+  "popupMuteAllSound": {
+    "message": "모든 소리 음소거"
+  },
+  "popupAudibleNone": {
+    "message": "지금 소리를 내는 탭이 없습니다."
+  },
+  "popupFocusDesc": {
+    "message": "활성 탭만 소리를 낼 수 있습니다."
+  },
+  "popupAlwaysMuteDesc": {
+    "message": "지금 모든 탭을 음소거하고 새 탭도 자동 음소거합니다."
+  },
+  "popupModesTitle": {
+    "message": "음소거 모드"
+  },
+  "popupWindowTabsLabel": {
+    "message": "이 창의 모든 탭"
+  },
+  "popupWindowTabsDesc": {
+    "message": "이 창의 탭을 한 번에 음소거/해제합니다."
+  },
+  "popupMuteAllTabs": {
+    "message": "모든 탭 음소거"
+  },
+  "popupUnmuteAllTabs": {
+    "message": "모든 탭 음소거 해제"
+  },
+  "popupRulesTitle": {
+    "message": "자동 음소거 규칙"
+  },
+  "popupUnsupportedRule": {
+    "message": "규칙은 일반 http(s) 웹사이트에서만 작동합니다."
+  },
+  "popupUndo": {
+    "message": "실행 취소"
+  },
+  "popupSwitchToTab": {
+    "message": "이 탭으로 전환"
+  },
+  "popupMuteRow": {
+    "message": "음소거"
+  },
+  "popupUnmuteRow": {
+    "message": "음소거 해제"
+  },
+  "popupMutedToast": {
+    "message": "모든 소리를 음소거했습니다"
+  },
+  "popupMutedToastFocusOff": {
+    "message": "모든 소리를 음소거하고 집중 모드를 껐습니다"
+  },
+  "popupModesDisabledToast": {
+    "message": "수동 변경으로 인해 집중 모드와 항상 음소거가 꺼졌습니다"
+  },
+  "popupFocusDisabledToast": {
+    "message": "수동 변경으로 인해 집중 모드가 꺼졌습니다"
+  },
+  "popupAlwaysMuteDisabledToast": {
+    "message": "수동 변경으로 인해 항상 음소거가 꺼졌습니다"
+  },
+  "popupSiteRuleAddedToast": {
+    "message": "규칙 추가됨: $1"
+  },
+  "popupSiteRuleOffToast": {
+    "message": "규칙 꺼짐: $1"
+  },
+  "popupPageRuleAddedToast": {
+    "message": "페이지 규칙 추가됨: $1"
+  },
+  "popupPageRuleOffToast": {
+    "message": "페이지 규칙 꺼짐: $1"
   },
   "optionsEyebrow": {
-    "message": "음소거된 웹사이트 관리"
+    "message": "설정"
+  },
+  "optionsTitle": {
+    "message": "규칙 및 설정"
   },
   "optionsSubtitle": {
-    "message": "음소거된 웹사이트를 추가하거나 삭제하세요."
+    "message": "규칙은 일치하는 사이트나 페이지가 로드될 때 자동으로 음소거합니다."
+  },
+  "optionsActiveRulesLabel": {
+    "message": "개 활성 규칙"
+  },
+  "optionsPausedRulesLabel": {
+    "message": "개 일시중지됨"
+  },
+  "optionsAddRuleTitle": {
+    "message": "사이트 규칙 추가"
+  },
+  "optionsAddRuleDesc": {
+    "message": "도메인을 입력하면 하위 도메인을 포함한 해당 사이트의 모든 페이지가 음소거됩니다."
+  },
+  "optionsDomainPlaceholder": {
+    "message": "youtube.com"
   },
   "addWebsiteButton": {
-    "message": "웹사이트 추가"
+    "message": "사이트 추가"
   },
   "quickPresetsLabel": {
-    "message": "빠른 설정"
+    "message": "빠른 프리셋"
   },
-  "savedWebsitesLabel": {
-    "message": "저장된 웹사이트"
+  "optionsSavedRulesTitle": {
+    "message": "저장된 규칙"
   },
-  "noSavedSites": {
-    "message": "저장된 웹사이트가 없습니다."
+  "optionsSavedRulesDesc": {
+    "message": "사이트 규칙은 도메인의 모든 페이지를, 페이지 규칙은 특정 페이지나 동영상만 음소거합니다."
   },
-  "tabListLabel": {
-    "message": "이 창의 모든 탭 음소거"
+  "optionsSearchPlaceholder": {
+    "message": "규칙 검색"
+  },
+  "optionsSiteRulesTitle": {
+    "message": "사이트"
+  },
+  "optionsPageRulesTitle": {
+    "message": "페이지"
+  },
+  "optionsSiteEmpty": {
+    "message": "아직 사이트 규칙이 없습니다. 위에서 도메인을 추가하거나 프리셋을 선택하세요."
+  },
+  "optionsPageEmpty": {
+    "message": "아직 페이지 규칙이 없습니다. 동영상이나 글 페이지에서 팝업을 열고 “이 페이지 자동 음소거”를 켜세요."
+  },
+  "optionsSearchEmpty": {
+    "message": "검색과 일치하는 규칙이 없습니다."
+  },
+  "optionsExportButton": {
+    "message": "규칙 내보내기"
+  },
+  "optionsImportButton": {
+    "message": "규칙 가져오기"
+  },
+  "optionsClearAllButton": {
+    "message": "모든 규칙 지우기"
+  },
+  "optionsDataHint": {
+    "message": "규칙은 Chrome 동기화 저장소에 보관됩니다. 가져오기는 기존 규칙에 파일의 규칙을 병합합니다."
+  },
+  "optionsShortcutsTitle": {
+    "message": "키보드 단축키"
+  },
+  "optionsEditShortcutsButton": {
+    "message": "단축키 변경"
+  },
+  "optionsUndoButton": {
+    "message": "실행 취소"
+  },
+  "optionsInvalidDomain": {
+    "message": "youtube.com과 같은 올바른 도메인을 입력하세요."
+  },
+  "optionsRuleAlreadyToast": {
+    "message": "규칙이 이미 있습니다: $1"
+  },
+  "optionsRuleAddedToast": {
+    "message": "규칙 추가됨: $1"
+  },
+  "optionsRuleEnabledToast": {
+    "message": "규칙 사용됨: $1"
+  },
+  "optionsRulePausedToast": {
+    "message": "규칙 일시중지됨: $1"
+  },
+  "optionsRuleRemovedToast": {
+    "message": "규칙 삭제됨: $1"
+  },
+  "optionsRulesClearedToast": {
+    "message": "모든 규칙을 지웠습니다"
+  },
+  "optionsClearConfirm": {
+    "message": "모든 사이트 및 페이지 규칙을 삭제할까요? 직후에 실행 취소할 수 있습니다."
+  },
+  "optionsPresetAdded": {
+    "message": "추가됨"
+  },
+  "optionsPresetPaused": {
+    "message": "일시중지됨"
+  },
+  "optionsPausedChip": {
+    "message": "일시중지됨"
+  },
+  "optionsRuleEnableAria": {
+    "message": "$1 규칙 사용"
+  },
+  "optionsRemoveButton": {
+    "message": "삭제"
+  },
+  "optionsRemoveRuleAria": {
+    "message": "$1 규칙 삭제"
+  },
+  "optionsSiteRuleMeta": {
+    "message": "사이트 규칙 · 하위 도메인 포함"
+  },
+  "optionsExportSuccessToast": {
+    "message": "규칙을 내보냈습니다"
+  },
+  "optionsImportEmptyToast": {
+    "message": "파일에서 규칙을 찾을 수 없습니다."
+  },
+  "optionsImportSuccessToast": {
+    "message": "$1개 규칙을 가져왔습니다"
+  },
+  "optionsImportFailedToast": {
+    "message": "파일을 가져올 수 없습니다. Mute Tabs에서 내보낸 규칙 파일을 선택하세요."
+  },
+  "shortcutsUnavailable": {
+    "message": "설정 안 됨"
   }
 }

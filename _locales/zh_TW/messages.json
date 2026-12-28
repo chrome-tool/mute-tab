@@ -3,7 +3,13 @@
     "message": "靜音分頁"
   },
   "extensionDescription": {
-    "message": "用於靜音 Chrome 瀏覽器分頁的擴充工具。"
+    "message": "一鍵讓吵雜的分頁安靜下來：專注模式、靜音所有聲音、自動靜音規則與快速鍵。"
+  },
+  "actionTitleMuted": {
+    "message": "已靜音"
+  },
+  "actionTitleUnmuted": {
+    "message": "有聲"
   },
   "muteUnmuteTab": {
     "message": "靜音 / 取消靜音目前分頁"
@@ -11,76 +17,164 @@
   "muteUnmuteAllTabs": {
     "message": "靜音此視窗中的所有分頁"
   },
-  "smartMute": {
-    "message": "智慧靜音規則"
-  },
-  "popupSubtitle": {
-    "message": "在彈出視窗中保留快速靜音操作，輕鬆管理長期規則。"
-  },
-  "rememberPageMute": {
-    "message": "記住此頁面的靜音設定"
-  },
-  "rememberPageMuteDescription": {
-    "message": "最適合特定影片或單一嘈雜頁面。"
-  },
-  "rememberSiteMute": {
-    "message": "記住此網站的靜音設定"
-  },
-  "rememberSiteMuteDescription": {
-    "message": "當您希望整個網站預設靜音時使用此選項。"
-  },
-  "unavailableRule": {
-    "message": "此頁面無法儲存為靜音規則。"
-  },
-  "ruleHintPage": {
-    "message": "特定頁面規則"
-  },
-  "ruleHintSite": {
-    "message": "全站規則"
-  },
-  "domainRulesLabel": {
-    "message": "管理已靜音的網站"
-  },
-  "domainRulesDescription": {
-    "message": "開啟設定以新增或移除自訂網站。"
-  },
-  "currentTabMuted": {
-    "message": "目前分頁已靜音"
-  },
-  "currentTabUnmuted": {
-    "message": "目前分頁正在正常播放音訊"
-  },
-  "muteCurrentTab": {
-    "message": "靜音目前分頁"
-  },
-  "muteCurrentWindow": {
-    "message": "靜音此視窗中的所有分頁"
-  },
-  "muteCurrentTabDescription": {
-    "message": "立即僅切換目前分頁的靜音狀態。"
-  },
-  "muteCurrentWindowDescription": {
-    "message": "立即切換此視窗中所有分頁的靜音狀態。"
-  },
-  "alwaysMuteSubLabel": {
-    "message": "當網頁開始播放音訊時 (靜音網頁)"
-  },
   "focusModeLabel": {
     "message": "專注模式"
   },
   "focusModeDescription": {
-    "message": "開啟專注模式以將所有其他分頁靜音。"
+    "message": "開啟後，只有目前視窗的作用中分頁可以發出聲音，其他分頁都會被靜音。"
   },
-
   "alwaysMuteLabel": {
-    "message": "全站靜音"
+    "message": "一律靜音所有分頁"
   },
-
+  "alwaysMuteDescription": {
+    "message": "立即靜音所有分頁，之後每個新載入的分頁也會自動靜音。"
+  },
+  "rememberSiteMute": {
+    "message": "自動靜音此網站"
+  },
+  "rememberPageMute": {
+    "message": "自動靜音此頁面"
+  },
+  "manageRulesLabel": {
+    "message": "管理規則與設定"
+  },
+  "popupCurrentTabLabel": {
+    "message": "目前分頁"
+  },
+  "popupStatusMuted": {
+    "message": "已靜音"
+  },
+  "popupStatusSoundOn": {
+    "message": "有聲"
+  },
+  "popupFocusKeepsActive": {
+    "message": "專注模式讓此分頁保持有聲——關閉專注模式後會恢復規則"
+  },
+  "popupFocusActive": {
+    "message": "專注模式已開啟——只有此分頁可以發出聲音"
+  },
+  "popupMutedByPageRule": {
+    "message": "已依頁面規則靜音"
+  },
+  "popupMutedBySiteRule": {
+    "message": "已依網站規則靜音：$1"
+  },
+  "popupMutedByAlwaysMute": {
+    "message": "已依「一律靜音」靜音"
+  },
+  "popupMutedManually": {
+    "message": "已手動靜音"
+  },
+  "popupTemporarilyUnmuted": {
+    "message": "已暫時取消靜音——重新整理後會再次套用規則"
+  },
+  "popupSoundOnHint": {
+    "message": "此分頁可以正常發出聲音。"
+  },
+  "popupMuteThisTab": {
+    "message": "靜音此分頁"
+  },
+  "popupUnmuteThisTab": {
+    "message": "取消靜音此分頁"
+  },
+  "popupAudibleTitle": {
+    "message": "正在發出聲音"
+  },
+  "popupMuteAllSound": {
+    "message": "靜音所有聲音"
+  },
+  "popupAudibleNone": {
+    "message": "目前沒有分頁在發出聲音。"
+  },
+  "popupFocusDesc": {
+    "message": "只讓目前視窗的作用中分頁發出聲音。"
+  },
+  "popupAlwaysMuteDesc": {
+    "message": "立即靜音全部，新分頁也自動靜音。"
+  },
+  "popupModesTitle": {
+    "message": "靜音模式"
+  },
+  "popupWindowTabsLabel": {
+    "message": "此視窗中的所有分頁"
+  },
+  "popupWindowTabsDesc": {
+    "message": "一次性靜音或取消靜音全部分頁。"
+  },
+  "popupMuteAllTabs": {
+    "message": "靜音所有分頁"
+  },
+  "popupUnmuteAllTabs": {
+    "message": "取消靜音所有分頁"
+  },
+  "popupRulesTitle": {
+    "message": "自動靜音規則"
+  },
+  "popupUnsupportedRule": {
+    "message": "規則僅適用於一般 http(s) 網站。"
+  },
+  "popupUndo": {
+    "message": "復原"
+  },
+  "popupSwitchToTab": {
+    "message": "切換到此分頁"
+  },
+  "popupMuteRow": {
+    "message": "靜音"
+  },
+  "popupUnmuteRow": {
+    "message": "取消靜音"
+  },
+  "popupMutedToast": {
+    "message": "已靜音所有聲音"
+  },
+  "popupMutedToastFocusOff": {
+    "message": "已靜音所有聲音，並關閉專注模式"
+  },
+  "popupModesDisabledToast": {
+    "message": "由於你的手動操作，專注模式和一律靜音已關閉"
+  },
+  "popupFocusDisabledToast": {
+    "message": "由於你的手動操作，專注模式已關閉"
+  },
+  "popupAlwaysMuteDisabledToast": {
+    "message": "由於你的手動操作，一律靜音已關閉"
+  },
+  "popupSiteRuleAddedToast": {
+    "message": "已新增規則：$1"
+  },
+  "popupSiteRuleOffToast": {
+    "message": "已停用規則：$1"
+  },
+  "popupPageRuleAddedToast": {
+    "message": "已新增頁面規則：$1"
+  },
+  "popupPageRuleOffToast": {
+    "message": "已停用頁面規則：$1"
+  },
   "optionsEyebrow": {
-    "message": "網站規則"
+    "message": "設定"
+  },
+  "optionsTitle": {
+    "message": "規則與設定"
   },
   "optionsSubtitle": {
-    "message": "建立網站規則以避免網頁播放音訊。"
+    "message": "規則會在符合的網站或頁面載入時自動靜音。"
+  },
+  "optionsActiveRulesLabel": {
+    "message": "條生效規則"
+  },
+  "optionsPausedRulesLabel": {
+    "message": "條已暫停"
+  },
+  "optionsAddRuleTitle": {
+    "message": "新增網站規則"
+  },
+  "optionsAddRuleDesc": {
+    "message": "輸入網域，該網站及其子網域下的所有頁面都會自動靜音。"
+  },
+  "optionsDomainPlaceholder": {
+    "message": "youtube.com"
   },
   "addWebsiteButton": {
     "message": "新增網站"
@@ -88,13 +182,109 @@
   "quickPresetsLabel": {
     "message": "快速預設"
   },
-  "savedWebsitesLabel": {
-    "message": "已儲存的網站"
+  "optionsSavedRulesTitle": {
+    "message": "已儲存的規則"
   },
-  "noSavedSites": {
-    "message": "尚未儲存任何網站。"
+  "optionsSavedRulesDesc": {
+    "message": "網站規則會靜音整個網域下的所有頁面；頁面規則只針對某個特定頁面或影片。"
   },
-  "tabListLabel": {
-    "message": "此視窗中的分頁"
+  "optionsSearchPlaceholder": {
+    "message": "搜尋規則"
+  },
+  "optionsSiteRulesTitle": {
+    "message": "網站規則"
+  },
+  "optionsPageRulesTitle": {
+    "message": "頁面規則"
+  },
+  "optionsSiteEmpty": {
+    "message": "還沒有網站規則。在上方新增網域，或點選一個快速預設。"
+  },
+  "optionsPageEmpty": {
+    "message": "還沒有頁面規則。在影片或文章頁開啟彈出視窗，開啟「自動靜音此頁面」即可建立。"
+  },
+  "optionsSearchEmpty": {
+    "message": "沒有符合的規則。"
+  },
+  "optionsExportButton": {
+    "message": "匯出規則"
+  },
+  "optionsImportButton": {
+    "message": "匯入規則"
+  },
+  "optionsClearAllButton": {
+    "message": "清除所有規則"
+  },
+  "optionsDataHint": {
+    "message": "規則會透過 Chrome 同步功能儲存。匯入會將檔案中的規則合併到現有規則中。"
+  },
+  "optionsShortcutsTitle": {
+    "message": "鍵盤快速鍵"
+  },
+  "optionsEditShortcutsButton": {
+    "message": "修改快速鍵"
+  },
+  "optionsUndoButton": {
+    "message": "復原"
+  },
+  "optionsInvalidDomain": {
+    "message": "請輸入有效的網站網域，例如 youtube.com。"
+  },
+  "optionsRuleAlreadyToast": {
+    "message": "規則已存在：$1"
+  },
+  "optionsRuleAddedToast": {
+    "message": "已新增規則：$1"
+  },
+  "optionsRuleEnabledToast": {
+    "message": "已啟用規則：$1"
+  },
+  "optionsRulePausedToast": {
+    "message": "已暫停規則：$1"
+  },
+  "optionsRuleRemovedToast": {
+    "message": "已刪除規則：$1"
+  },
+  "optionsRulesClearedToast": {
+    "message": "已清除所有規則"
+  },
+  "optionsClearConfirm": {
+    "message": "確定刪除所有網站規則和頁面規則嗎？刪除後可以立即復原。"
+  },
+  "optionsPresetAdded": {
+    "message": "已新增"
+  },
+  "optionsPresetPaused": {
+    "message": "已暫停"
+  },
+  "optionsPausedChip": {
+    "message": "已暫停"
+  },
+  "optionsRuleEnableAria": {
+    "message": "啟用 $1 的規則"
+  },
+  "optionsRemoveButton": {
+    "message": "刪除"
+  },
+  "optionsRemoveRuleAria": {
+    "message": "刪除 $1 的規則"
+  },
+  "optionsSiteRuleMeta": {
+    "message": "網站規則 · 包含子網域"
+  },
+  "optionsExportSuccessToast": {
+    "message": "規則已匯出"
+  },
+  "optionsImportEmptyToast": {
+    "message": "檔案中沒有找到規則。"
+  },
+  "optionsImportSuccessToast": {
+    "message": "已匯入 $1 條規則"
+  },
+  "optionsImportFailedToast": {
+    "message": "無法匯入該檔案，請選擇由 Mute Tabs 匯出的規則檔案。"
+  },
+  "shortcutsUnavailable": {
+    "message": "未設定"
   }
 }

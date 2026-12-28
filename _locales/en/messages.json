@@ -3,85 +3,178 @@
     "message": "Mute Tabs"
   },
   "extensionDescription": {
-    "message": "Smart tab muter with auto-mute, focus mode, and persistent rules for sites you always want silent."
+    "message": "One-click quiet for noisy tabs: Focus mode, mute-all-sound, auto-mute rules, and shortcuts."
+  },
+  "actionTitleMuted": {
+    "message": "Muted"
+  },
+  "actionTitleUnmuted": {
+    "message": "Sound on"
   },
   "muteUnmuteTab": {
-    "message": "Mute / Unmute Current Tab"
+    "message": "Mute / unmute current tab"
   },
   "muteUnmuteAllTabs": {
     "message": "Mute all tabs in this window"
-  },
-  "smartMute": {
-    "message": "Smart mute rules"
-  },
-  "popupSubtitle": {
-    "message": "Keep quick mute actions in the popup and manage long-term rules without friction."
-  },
-  "rememberPageMute": {
-    "message": "Remember mute for this page"
-  },
-  "rememberPageMuteDescription": {
-    "message": "Best for one specific video or a single noisy page."
-  },
-  "rememberSiteMute": {
-    "message": "Remember mute for this site"
-  },
-  "rememberSiteMuteDescription": {
-    "message": "Use this when you want the whole website muted by default."
-  },
-  "unavailableRule": {
-    "message": "This page cannot be saved as a mute rule."
-  },
-  "ruleHintPage": {
-    "message": "Specific page rule"
-  },
-  "ruleHintSite": {
-    "message": "Website-wide rule"
-  },
-  "domainRulesLabel": {
-    "message": "Manage muted websites"
-  },
-  "domainRulesDescription": {
-    "message": "Open settings to add or remove custom websites."
-  },
-  "currentTabMuted": {
-    "message": "Current tab is muted"
-  },
-  "currentTabUnmuted": {
-    "message": "Current tab is playing audio normally"
-  },
-  "muteCurrentTab": {
-    "message": "Mute current tab"
-  },
-  "muteCurrentWindow": {
-    "message": "Mute all tabs in this window"
-  },
-  "muteCurrentTabDescription": {
-    "message": "Toggle mute only for the current tab right now."
-  },
-  "muteCurrentWindowDescription": {
-    "message": "Mute every tab in this window right now."
-  },
-  "alwaysMuteLabel": {
-    "message": "Always mute all tabs"
-  },
-  "alwaysMuteSubLabel": {
-    "message": "Always (mute new tabs on load)"
-  },
-  "alwaysMuteDescription": {
-    "message": "Mute every tab as soon as it loads, no matter what."
   },
   "focusModeLabel": {
     "message": "Focus mode"
   },
   "focusModeDescription": {
-    "message": "Always keep only the active tab unmuted as you switch tabs."
+    "message": "Only the active tab in the focused window can make sound. Everything else is muted while Focus mode is on."
+  },
+  "alwaysMuteLabel": {
+    "message": "Always mute all tabs"
+  },
+  "alwaysMuteDescription": {
+    "message": "Mute every tab now and every new tab as it loads."
+  },
+  "rememberSiteMute": {
+    "message": "Remember this site"
+  },
+  "rememberPageMute": {
+    "message": "Remember this page"
+  },
+  "manageRulesLabel": {
+    "message": "Manage rules & settings"
+  },
+  "popupCurrentTabLabel": {
+    "message": "Current tab"
+  },
+  "popupStatusMuted": {
+    "message": "Muted"
+  },
+  "popupStatusSoundOn": {
+    "message": "Sound on"
+  },
+  "popupFocusKeepsActive": {
+    "message": "Focus mode keeps this tab audible — rules resume when Focus mode is off"
+  },
+  "popupFocusActive": {
+    "message": "Focus mode is on — only this tab can make sound"
+  },
+  "popupMutedByPageRule": {
+    "message": "Muted by page rule"
+  },
+  "popupMutedBySiteRule": {
+    "message": "Muted by site rule: $1"
+  },
+  "popupMutedByAlwaysMute": {
+    "message": "Muted by Always mute"
+  },
+  "popupMutedManually": {
+    "message": "Muted manually"
+  },
+  "popupTemporarilyUnmuted": {
+    "message": "Temporarily unmuted — the rule applies again after reload"
+  },
+  "popupSoundOnHint": {
+    "message": "This tab can play sound."
+  },
+  "popupMuteThisTab": {
+    "message": "Mute this tab"
+  },
+  "popupUnmuteThisTab": {
+    "message": "Unmute this tab"
+  },
+  "popupAudibleTitle": {
+    "message": "Making sound"
+  },
+  "popupMuteAllSound": {
+    "message": "Mute all sound"
+  },
+  "popupAudibleNone": {
+    "message": "No tabs are playing sound."
+  },
+  "popupFocusDesc": {
+    "message": "Only the active tab can make sound."
+  },
+  "popupAlwaysMuteDesc": {
+    "message": "Mute all tabs now and every new tab."
+  },
+  "popupModesTitle": {
+    "message": "Mute modes"
+  },
+  "popupWindowTabsLabel": {
+    "message": "All tabs in this window"
+  },
+  "popupWindowTabsDesc": {
+    "message": "One-time action for this window."
+  },
+  "popupMuteAllTabs": {
+    "message": "Mute all tabs"
+  },
+  "popupUnmuteAllTabs": {
+    "message": "Unmute all tabs"
+  },
+  "popupRulesTitle": {
+    "message": "Auto-mute rules"
+  },
+  "popupUnsupportedRule": {
+    "message": "Rules work only on regular web pages."
+  },
+  "popupUndo": {
+    "message": "Undo"
+  },
+  "popupSwitchToTab": {
+    "message": "Switch to this tab"
+  },
+  "popupMuteRow": {
+    "message": "Mute"
+  },
+  "popupUnmuteRow": {
+    "message": "Unmute"
+  },
+  "popupMutedToast": {
+    "message": "All sound muted"
+  },
+  "popupMutedToastFocusOff": {
+    "message": "All sound muted — Focus mode turned off"
+  },
+  "popupModesDisabledToast": {
+    "message": "Focus mode and Always mute were turned off by your manual change"
+  },
+  "popupFocusDisabledToast": {
+    "message": "Focus mode was turned off by your manual change"
+  },
+  "popupAlwaysMuteDisabledToast": {
+    "message": "Always mute was turned off by your manual change"
+  },
+  "popupSiteRuleAddedToast": {
+    "message": "Rule added: $1"
+  },
+  "popupSiteRuleOffToast": {
+    "message": "Rule turned off: $1"
+  },
+  "popupPageRuleAddedToast": {
+    "message": "Page rule added: $1"
+  },
+  "popupPageRuleOffToast": {
+    "message": "Page rule turned off: $1"
   },
   "optionsEyebrow": {
-    "message": "Website rules"
+    "message": "Settings"
+  },
+  "optionsTitle": {
+    "message": "Rules & settings"
   },
   "optionsSubtitle": {
-    "message": "Add domains you always want muted. Subdomains are matched automatically."
+    "message": "Rules mute matching sites and pages automatically whenever they load."
+  },
+  "optionsActiveRulesLabel": {
+    "message": "active rules"
+  },
+  "optionsPausedRulesLabel": {
+    "message": "paused"
+  },
+  "optionsAddRuleTitle": {
+    "message": "Add a website rule"
+  },
+  "optionsAddRuleDesc": {
+    "message": "Enter a domain and every page on it, including subdomains, will start muted."
+  },
+  "optionsDomainPlaceholder": {
+    "message": "youtube.com"
   },
   "addWebsiteButton": {
     "message": "Add website"
@@ -89,13 +182,109 @@
   "quickPresetsLabel": {
     "message": "Quick presets"
   },
-  "savedWebsitesLabel": {
-    "message": "Saved websites"
+  "optionsSavedRulesTitle": {
+    "message": "Saved rules"
   },
-  "noSavedSites": {
-    "message": "No websites saved yet. Add one above to make it mute automatically."
+  "optionsSavedRulesDesc": {
+    "message": "Website rules mute every page on a domain. Page rules target one specific page or video."
   },
-  "tabListLabel": {
-    "message": "Tabs in this window"
+  "optionsSearchPlaceholder": {
+    "message": "Search rules"
+  },
+  "optionsSiteRulesTitle": {
+    "message": "Websites"
+  },
+  "optionsPageRulesTitle": {
+    "message": "Pages"
+  },
+  "optionsSiteEmpty": {
+    "message": "No website rules yet. Add a domain above or pick a preset."
+  },
+  "optionsPageEmpty": {
+    "message": "No page rules yet. Open the popup on a video or article and switch on “Remember this page”."
+  },
+  "optionsSearchEmpty": {
+    "message": "No rules match your search."
+  },
+  "optionsExportButton": {
+    "message": "Export rules"
+  },
+  "optionsImportButton": {
+    "message": "Import rules"
+  },
+  "optionsClearAllButton": {
+    "message": "Clear all rules"
+  },
+  "optionsDataHint": {
+    "message": "Rules sync with your Chrome profile. Importing merges a rules file into your existing rules."
+  },
+  "optionsShortcutsTitle": {
+    "message": "Keyboard shortcuts"
+  },
+  "optionsEditShortcutsButton": {
+    "message": "Change shortcuts"
+  },
+  "optionsUndoButton": {
+    "message": "Undo"
+  },
+  "optionsInvalidDomain": {
+    "message": "Enter a valid website domain, like youtube.com."
+  },
+  "optionsRuleAlreadyToast": {
+    "message": "Rule already exists: $1"
+  },
+  "optionsRuleAddedToast": {
+    "message": "Added rule: $1"
+  },
+  "optionsRuleEnabledToast": {
+    "message": "Enabled rule: $1"
+  },
+  "optionsRulePausedToast": {
+    "message": "Paused rule: $1"
+  },
+  "optionsRuleRemovedToast": {
+    "message": "Removed rule: $1"
+  },
+  "optionsRulesClearedToast": {
+    "message": "All rules cleared"
+  },
+  "optionsClearConfirm": {
+    "message": "Remove all website and page rules? You can undo this right after."
+  },
+  "optionsPresetAdded": {
+    "message": "Added"
+  },
+  "optionsPresetPaused": {
+    "message": "Paused"
+  },
+  "optionsPausedChip": {
+    "message": "Paused"
+  },
+  "optionsRuleEnableAria": {
+    "message": "Enable rule for $1"
+  },
+  "optionsRemoveButton": {
+    "message": "Remove"
+  },
+  "optionsRemoveRuleAria": {
+    "message": "Remove rule for $1"
+  },
+  "optionsSiteRuleMeta": {
+    "message": "Website rule · includes subdomains"
+  },
+  "optionsExportSuccessToast": {
+    "message": "Rules exported"
+  },
+  "optionsImportEmptyToast": {
+    "message": "No rules found in that file."
+  },
+  "optionsImportSuccessToast": {
+    "message": "Imported $1 rule(s)"
+  },
+  "optionsImportFailedToast": {
+    "message": "Couldn't import that file. Choose a Mute Tabs rules export."
+  },
+  "shortcutsUnavailable": {
+    "message": "Not set"
   }
 }

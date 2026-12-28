@@ -1,9 +1,15 @@
 {
   "extensionName": {
-    "message": "タブをミュート"
+    "message": "Mute Tabs"
   },
   "extensionDescription": {
-    "message": "Chrome ブラウザのタブをミュートする拡張ツール。"
+    "message": "フォーカスモード、一括ミュート、自動ミュートルール、ショートカットで、うるさいタブをワンクリックで静かに。"
+  },
+  "actionTitleMuted": {
+    "message": "ミュート中"
+  },
+  "actionTitleUnmuted": {
+    "message": "音声オン"
   },
   "muteUnmuteTab": {
     "message": "現在のタブをミュート / ミュート解除"
@@ -11,94 +17,274 @@
   "muteUnmuteAllTabs": {
     "message": "このウィンドウのすべてのタブをミュート"
   },
-  "smartMute": {
-    "message": "スマートミュートルール"
-  },
-  "popupSubtitle": {
-    "message": "ポップアップでクイックミュート操作を行い、長期的なルールを簡単に管理できます。"
-  },
-  "rememberPageMute": {
-    "message": "このページのミュートを記憶する"
-  },
-  "rememberPageMuteDescription": {
-    "message": "特定の動画や騒がしい単一ページに最適です。"
-  },
-  "rememberSiteMute": {
-    "message": "このサイトのミュートを記憶する"
-  },
-  "rememberSiteMuteDescription": {
-    "message": "ウェブサイト全体をデフォルトでミュートしたい場合に使用します。"
-  },
-  "unavailableRule": {
-    "message": "このページはミュートルールとして保存できません。"
-  },
-  "ruleHintPage": {
-    "message": "特定のページルール"
-  },
-  "ruleHintSite": {
-    "message": "サイト全体のルール"
-  },
-  "domainRulesLabel": {
-    "message": "ミュート済みウェブサイトを管理"
-  },
-  "domainRulesDescription": {
-    "message": "設定を開いてカスタムウェブサイトを追加または削除します。"
-  },
-  "currentTabMuted": {
-    "message": "現在のタブはミュートされています"
-  },
-  "currentTabUnmuted": {
-    "message": "現在のタブは通常通り再生中です"
-  },
-  "muteCurrentTab": {
-    "message": "現在のタブをミュート"
-  },
-  "muteCurrentWindow": {
-    "message": "このウィンドウのすべてのタブをミュート"
-  },
-  "muteCurrentTabDescription": {
-    "message": "今すぐ現在のタブのみミュートを切り替えます。"
-  },
-  "muteCurrentWindowDescription": {
-    "message": "今すぐ現在のウィンドウ内のすべてのタブをミュートを切り替えます。"
-  },
-  "alwaysMuteSubLabel": {
-    "message": "常にミュートする"
-  },
-  "autoMuteAudibleSubLabel": {
-    "message": "自動的に聞こえるものをミュートする"
-  },
   "focusModeLabel": {
     "message": "フォーカスモード"
   },
   "focusModeDescription": {
-    "message": "タブを切り替えるたびに、常にアクティブなタブのみをミュートします。"
-  },
-  "globalSettingsLabel": {
-    "message": "全体設定"
+    "message": "フォーカスモード中は、アクティブなウィンドウの現在のタブだけが音を出せます。ほかのタブはすべてミュートされます。"
   },
   "alwaysMuteLabel": {
-    "message": "常にミュート"
+    "message": "常にすべてのタブをミュート"
+  },
+  "alwaysMuteDescription": {
+    "message": "今すぐすべてのタブをミュートし、新しく読み込まれるタブも自動でミュートします。"
+  },
+  "rememberSiteMute": {
+    "message": "このサイトを常にミュート"
+  },
+  "rememberPageMute": {
+    "message": "このページを常にミュート"
+  },
+  "manageRulesLabel": {
+    "message": "ルールと設定を管理"
+  },
+  "popupCurrentTabLabel": {
+    "message": "現在のタブ"
+  },
+  "popupStatusMuted": {
+    "message": "ミュート中"
+  },
+  "popupStatusSoundOn": {
+    "message": "音声オン"
+  },
+  "popupFocusKeepsActive": {
+    "message": "フォーカスモード中はこのタブの音を許可しています — フォーカスモードをオフにするとルールが再適用されます"
+  },
+  "popupFocusActive": {
+    "message": "フォーカスモード中 — 音を出せるのはこのタブだけです"
+  },
+  "popupMutedByPageRule": {
+    "message": "ページルールでミュート"
+  },
+  "popupMutedBySiteRule": {
+    "message": "サイトルールでミュート: $1"
+  },
+  "popupMutedByAlwaysMute": {
+    "message": "「常にミュート」でミュート"
+  },
+  "popupMutedManually": {
+    "message": "手動でミュート"
+  },
+  "popupTemporarilyUnmuted": {
+    "message": "一時的にミュート解除中 — 再読み込みするとルールが再適用されます"
+  },
+  "popupSoundOnHint": {
+    "message": "このタブは音を出せます。"
+  },
+  "popupMuteThisTab": {
+    "message": "このタブをミュート"
+  },
+  "popupUnmuteThisTab": {
+    "message": "このタブのミュートを解除"
+  },
+  "popupAudibleTitle": {
+    "message": "音を出しているタブ"
+  },
+  "popupMuteAllSound": {
+    "message": "すべての音をミュート"
+  },
+  "popupAudibleNone": {
+    "message": "現在音を出しているタブはありません。"
+  },
+  "popupFocusDesc": {
+    "message": "アクティブなタブだけが音を出せます。"
+  },
+  "popupAlwaysMuteDesc": {
+    "message": "今すぐ全タブをミュートし、新規タブも自動でミュート。"
+  },
+  "popupModesTitle": {
+    "message": "ミュートモード"
+  },
+  "popupWindowTabsLabel": {
+    "message": "このウィンドウのすべてのタブ"
+  },
+  "popupWindowTabsDesc": {
+    "message": "このウィンドウのタブを一括操作。"
+  },
+  "popupMuteAllTabs": {
+    "message": "すべてのタブをミュート"
+  },
+  "popupUnmuteAllTabs": {
+    "message": "すべてのタブをミュート解除"
+  },
+  "popupRulesTitle": {
+    "message": "自動ミュートルール"
+  },
+  "popupUnsupportedRule": {
+    "message": "ルールは通常の http(s) サイトでのみ使用できます。"
+  },
+  "popupUndo": {
+    "message": "元に戻す"
+  },
+  "popupSwitchToTab": {
+    "message": "このタブに切り替え"
+  },
+  "popupMuteRow": {
+    "message": "ミュート"
+  },
+  "popupUnmuteRow": {
+    "message": "ミュート解除"
+  },
+  "popupMutedToast": {
+    "message": "すべての音をミュートしました"
+  },
+  "popupMutedToastFocusOff": {
+    "message": "すべての音をミュートし、フォーカスモードをオフにしました"
+  },
+  "popupModesDisabledToast": {
+    "message": "手動操作のため、フォーカスモードと常時ミュートをオフにしました"
+  },
+  "popupFocusDisabledToast": {
+    "message": "手動操作のため、フォーカスモードをオフにしました"
+  },
+  "popupAlwaysMuteDisabledToast": {
+    "message": "手動操作のため、常時ミュートをオフにしました"
+  },
+  "popupSiteRuleAddedToast": {
+    "message": "ルールを追加しました: $1"
+  },
+  "popupSiteRuleOffToast": {
+    "message": "ルールを無効にしました: $1"
+  },
+  "popupPageRuleAddedToast": {
+    "message": "ページルールを追加しました: $1"
+  },
+  "popupPageRuleOffToast": {
+    "message": "ページルールを無効にしました: $1"
   },
   "optionsEyebrow": {
-    "message": "オプション"
+    "message": "設定"
+  },
+  "optionsTitle": {
+    "message": "ルールと設定"
   },
   "optionsSubtitle": {
-    "message": "ドメインを追加して、常にミュートしたいものを指定します。サブドメインは自動的に一致します。"
+    "message": "ルールは一致するサイトやページを読み込み時に自動でミュートします。"
+  },
+  "optionsActiveRulesLabel": {
+    "message": "件の有効なルール"
+  },
+  "optionsPausedRulesLabel": {
+    "message": "件は一時停止中"
+  },
+  "optionsAddRuleTitle": {
+    "message": "サイトルールを追加"
+  },
+  "optionsAddRuleDesc": {
+    "message": "ドメインを入力すると、サブドメインを含むそのサイトのすべてのページがミュートになります。"
+  },
+  "optionsDomainPlaceholder": {
+    "message": "youtube.com"
   },
   "addWebsiteButton": {
-    "message": "ウェブサイトを追加"
+    "message": "サイトを追加"
   },
   "quickPresetsLabel": {
     "message": "クイックプリセット"
   },
-  "savedWebsitesLabel": {
-    "message": "保存済みのウェブサイト"
+  "optionsSavedRulesTitle": {
+    "message": "保存されたルール"
   },
-  "noSavedSites": {
-    "message": "まだ保存されたウェブサイトはありません。"
+  "optionsSavedRulesDesc": {
+    "message": "サイトルールはドメイン全体を、ページルールは特定のページや動画だけをミュートします。"
   },
-  "tabListLabel": {
-    "message": "このウィンドウのタブ"
+  "optionsSearchPlaceholder": {
+    "message": "ルールを検索"
+  },
+  "optionsSiteRulesTitle": {
+    "message": "サイト"
+  },
+  "optionsPageRulesTitle": {
+    "message": "ページ"
+  },
+  "optionsSiteEmpty": {
+    "message": "サイトルールはまだありません。上でドメインを追加するか、プリセットを選んでください。"
+  },
+  "optionsPageEmpty": {
+    "message": "ページルールはまだありません。動画や記事のページでポップアップを開き、「このページを常にミュート」をオンにしてください。"
+  },
+  "optionsSearchEmpty": {
+    "message": "検索に一致するルールはありません。"
+  },
+  "optionsExportButton": {
+    "message": "ルールをエクスポート"
+  },
+  "optionsImportButton": {
+    "message": "ルールをインポート"
+  },
+  "optionsClearAllButton": {
+    "message": "すべてのルールを削除"
+  },
+  "optionsDataHint": {
+    "message": "ルールは Chrome の同期ストレージに保存されます。インポートすると既存のルールに統合されます。"
+  },
+  "optionsShortcutsTitle": {
+    "message": "キーボードショートカット"
+  },
+  "optionsEditShortcutsButton": {
+    "message": "ショートカットを変更"
+  },
+  "optionsUndoButton": {
+    "message": "元に戻す"
+  },
+  "optionsInvalidDomain": {
+    "message": "youtube.com のような有効なドメインを入力してください。"
+  },
+  "optionsRuleAlreadyToast": {
+    "message": "ルールは既に存在します: $1"
+  },
+  "optionsRuleAddedToast": {
+    "message": "ルールを追加しました: $1"
+  },
+  "optionsRuleEnabledToast": {
+    "message": "ルールを有効にしました: $1"
+  },
+  "optionsRulePausedToast": {
+    "message": "ルールを一時停止しました: $1"
+  },
+  "optionsRuleRemovedToast": {
+    "message": "ルールを削除しました: $1"
+  },
+  "optionsRulesClearedToast": {
+    "message": "すべてのルールを削除しました"
+  },
+  "optionsClearConfirm": {
+    "message": "すべてのサイトルールとページルールを削除しますか？直後に元に戻せます。"
+  },
+  "optionsPresetAdded": {
+    "message": "追加済み"
+  },
+  "optionsPresetPaused": {
+    "message": "一時停止中"
+  },
+  "optionsPausedChip": {
+    "message": "一時停止中"
+  },
+  "optionsRuleEnableAria": {
+    "message": "$1 のルールを有効にする"
+  },
+  "optionsRemoveButton": {
+    "message": "削除"
+  },
+  "optionsRemoveRuleAria": {
+    "message": "$1 のルールを削除"
+  },
+  "optionsSiteRuleMeta": {
+    "message": "サイトルール · サブドメインを含む"
+  },
+  "optionsExportSuccessToast": {
+    "message": "ルールをエクスポートしました"
+  },
+  "optionsImportEmptyToast": {
+    "message": "ファイルにルールが見つかりませんでした。"
+  },
+  "optionsImportSuccessToast": {
+    "message": "$1 件のルールをインポートしました"
+  },
+  "optionsImportFailedToast": {
+    "message": "このファイルをインポートできませんでした。Mute Tabs のエクスポートファイルを選んでください。"
+  },
+  "shortcutsUnavailable": {
+    "message": "未設定"
   }
 }

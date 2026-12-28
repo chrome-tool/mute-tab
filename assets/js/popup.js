@@ -1,333 +1,597 @@
-const POPUP_MESSAGES = {
-  smartMute: "Smart mute rules",
-  popupSubtitle:
-    "Keep quick mute actions in the popup and manage long-term rules without friction.",
-  currentTabMuted: "This tab is muted right now.",
-  currentTabUnmuted: "This tab is not muted.",
-  muteCurrentTab: "Mute current tab",
-  muteCurrentWindow: "Mute all tabs in this window",
-  muteCurrentTabDescription: "Toggle mute only for the current tab right now.",
-  muteCurrentWindowDescription:
-    "Toggle mute for every tab in this window one time.",
-  focusModeLabel: "Focus mode",
-  focusModeDescription:
-    "Always keep only the active tab unmuted as you switch tabs.",
-  alwaysMuteSubLabel: "Always (also mute new tabs on load)",
-  rememberPage: "Remember mute for this page",
-  rememberPageDescription:
-    "Best for one specific video or a single noisy page.",
-  rememberSite: "Remember mute for this site",
-  rememberSiteDescription:
-    "Use this when you want the whole website muted by default.",
-  unsupportedRule:
-    "Rules only work on regular websites like youtube.com or bilibili.com.",
-  manageSites: "Manage muted websites",
-  manageSitesDescription: "Open settings to add or remove custom websites.",
-  tabListLabel: "Tabs in this window",
+const FALLBACK_FAVICON =
+  "data:image/svg+xml;charset=utf-8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#8a97ad" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+  );
+
+const els = {};
+const state = {
+  activeTab: null,
+  windowAllMuted: false,
+  undoAction: null,
+  toastTimer: null,
 };
 
 document.addEventListener("DOMContentLoaded", async () => {
-  const elements = getElements();
-  setStaticText(elements);
-  await refreshPopup(elements);
-  attachEvents(elements);
+  collectElements();
+  applyStaticText();
+  attachEvents();
+  attachLiveRefresh();
+  await loadShortcutHints();
+  await refresh();
 });
 
-function getElements() {
-  return {
-    pageTitle: document.getElementById("pageTitle"),
-    currentTabStatus: document.getElementById("currentTabStatus"),
-    muteCurrentTabLabel: document.getElementById("muteCurrentTabLabel"),
-    muteCurrentWindowLabel: document.getElementById("muteCurrentWindowLabel"),
-    focusModeLabelEl: document.getElementById("focusModeLabelEl"),
-    rememberPageLabel: document.getElementById("rememberPageLabel"),
-    rememberSiteLabel: document.getElementById("rememberSiteLabel"),
-    pageRuleHint: document.getElementById("pageRuleHint"),
-    siteRuleHint: document.getElementById("siteRuleHint"),
-    manageSitesLabel: document.getElementById("manageSitesLabel"),
-    muteCurrentTab: document.getElementById("muteCurrentTab"),
-    muteCurrentWindow: document.getElementById("muteCurrentWindow"),
-    muteCurrentWindowRow: document.getElementById("muteCurrentWindowRow"),
-    focusModeToggle: document.getElementById("focusModeToggle"),
-    alwaysMuteLabelEl: document.getElementById("alwaysMuteLabelEl"),
-    alwaysMuteToggle: document.getElementById("alwaysMuteToggle"),
-    rememberPage: document.getElementById("rememberPage"),
-    rememberSite: document.getElementById("rememberSite"),
-    openOptionsButton: document.getElementById("openOptionsButton"),
-    rememberPageRow: document.getElementById("rememberPageRow"),
-    rememberSiteRow: document.getElementById("rememberSiteRow"),
-    tabListLabel: document.getElementById("tabListLabel"),
-    tabList: document.getElementById("tabList"),
-  };
-}
-
-function t(name, fallback) {
-  return chrome.i18n.getMessage(name) || fallback;
-}
-
-function setStaticText(elements) {
-  const extensionName = t("extensionName", "Mute Tabs");
-  document.title = extensionName;
-  elements.pageTitle.textContent = extensionName;
-  if (elements.alwaysMuteLabelEl) {
-    elements.alwaysMuteLabelEl.textContent = t(
-      "alwaysMuteSubLabel",
-      POPUP_MESSAGES.alwaysMuteSubLabel,
-    );
-  }
-  if (elements.rememberPageLabel) {
-    elements.rememberPageLabel.textContent = t(
-      "rememberPageMute",
-      POPUP_MESSAGES.rememberPage,
-    );
-  }
-  if (elements.rememberSiteLabel) {
-    elements.rememberSiteLabel.textContent = t(
-      "rememberSiteMute",
-      POPUP_MESSAGES.rememberSite,
-    );
-  }
-  if (elements.manageSitesLabel) {
-    elements.manageSitesLabel.textContent = t(
-      "domainRulesLabel",
-      POPUP_MESSAGES.manageSites,
-    );
-  }
-  if (elements.tabListLabel) {
-    elements.tabListLabel.textContent = t(
-      "tabListLabel",
-      POPUP_MESSAGES.tabListLabel,
-    );
-  }
-}
-
-function attachEvents(elements) {
-  elements.muteCurrentTab.addEventListener("change", async (event) => {
-    const [tab] = await chrome.tabs.query({
-      active: true,
-      currentWindow: true,
+function t(name, fallback, substitutions) {
+  const args = Array.isArray(substitutions)
+    ? substitutions.map((value) => String(value ?? ""))
+    : substitutions;
+  const message = chrome.i18n.getMessage(name, args);
+  if (message) return message;
+  let text = fallback || "";
+  if (Array.isArray(substitutions)) {
+    substitutions.forEach((value, index) => {
+      text = text.split(`$${index + 1}`).join(String(value ?? ""));
     });
-    if (!tab?.id) return;
+  }
+  return text;
+}
 
-    // Focus Mode priority: muting the current tab contradicts Focus Mode,
-    // so turn it off first before applying the manual mute.
-    if (event.target.checked) {
-      const settings = await MuteRules.getSettings();
-      if (settings.focusMode) {
-        settings.focusMode = false;
-        await MuteRules.saveSettings(settings);
-      }
-    }
+function sendMessage(payload) {
+  return chrome.runtime.sendMessage(payload);
+}
 
-    await chrome.tabs.update(tab.id, { muted: event.target.checked });
-    await chrome.runtime.sendMessage({
-      action: "updateIcon",
-      tabId: tab.id,
-      isMuted: event.target.checked,
-    });
-    await refreshPopup(elements);
-  });
+function collectElements() {
+  const ids = [
+    "pageTitle",
+    "currentTabStatus",
+    "currentFavicon",
+    "currentTabLabel",
+    "currentTabTitle",
+    "currentTabReason",
+    "toggleCurrentButton",
+    "toggleCurrentText",
+    "toggleCurrentKbd",
+    "audibleCard",
+    "audibleTitle",
+    "audibleCount",
+    "muteAudibleButton",
+    "audibleList",
+    "audibleEmpty",
+    "modesTitle",
+    "focusModeLabel",
+    "focusModeDesc",
+    "focusModeToggle",
+    "alwaysMuteLabel",
+    "alwaysMuteDesc",
+    "alwaysMuteToggle",
+    "windowTabsLabel",
+    "windowTabsDesc",
+    "toggleWindowTabsButton",
+    "rulesTitle",
+    "rememberSiteRow",
+    "rememberSiteLabel",
+    "siteRuleHint",
+    "rememberSite",
+    "rememberPageRow",
+    "rememberPageLabel",
+    "pageRuleHint",
+    "rememberPage",
+    "openOptionsButton",
+    "manageRulesLabel",
+    "toast",
+    "toastText",
+    "toastUndo",
+  ];
+  for (const id of ids) {
+    els[id] = document.getElementById(id);
+  }
+}
 
-  elements.muteCurrentWindow.addEventListener("change", async (event) => {
-    // Mutual exclusion: turning on All Tabs disables Focus Mode
-    const settings = await MuteRules.getSettings();
-    if (event.target.checked && settings.focusMode) {
-      settings.focusMode = false;
-      await MuteRules.saveSettings(settings);
-    }
-    const tabs = await chrome.tabs.query({ currentWindow: true });
-    await Promise.all(
-      tabs.map(async (tab) => {
-        await chrome.tabs.update(tab.id, { muted: event.target.checked });
-        await chrome.runtime.sendMessage({
-          action: "updateIcon",
-          tabId: tab.id,
-          isMuted: event.target.checked,
-        });
-      }),
+function applyStaticText() {
+  const name = t("extensionName", "Mute Tabs");
+  document.title = name;
+  els.pageTitle.textContent = name;
+  els.currentTabLabel.textContent = t("popupCurrentTabLabel", "Current tab");
+  els.audibleTitle.textContent = t("popupAudibleTitle", "Making sound");
+  els.muteAudibleButton.textContent = t("popupMuteAllSound", "Mute all sound");
+  els.audibleEmpty.textContent = t(
+    "popupAudibleNone",
+    "No tabs are playing sound.",
+  );
+  els.modesTitle.textContent = t("popupModesTitle", "Mute modes");
+  els.focusModeLabel.textContent = t("focusModeLabel", "Focus mode");
+  els.focusModeDesc.textContent = t(
+    "popupFocusDesc",
+    "Only the active tab can make sound.",
+  );
+  els.alwaysMuteLabel.textContent = t(
+    "alwaysMuteLabel",
+    "Always mute all tabs",
+  );
+  els.alwaysMuteDesc.textContent = t(
+    "popupAlwaysMuteDesc",
+    "Mute all tabs now and every new tab.",
+  );
+  els.windowTabsLabel.textContent = t(
+    "popupWindowTabsLabel",
+    "All tabs in this window",
+  );
+  els.windowTabsDesc.textContent = t(
+    "popupWindowTabsDesc",
+    "One-time action for this window.",
+  );
+  els.rulesTitle.textContent = t("popupRulesTitle", "Auto-mute rules");
+  els.rememberSiteLabel.textContent = t(
+    "rememberSiteMute",
+    "Remember this site",
+  );
+  els.rememberPageLabel.textContent = t(
+    "rememberPageMute",
+    "Remember this page",
+  );
+  els.manageRulesLabel.textContent = t(
+    "manageRulesLabel",
+    "Manage rules & settings",
+  );
+  els.toastUndo.textContent = t("popupUndo", "Undo");
+}
+
+async function loadShortcutHints() {
+  if (!chrome.commands?.getAll) return;
+  try {
+    const commands = await chrome.commands.getAll();
+    const muteCommand = commands.find(
+      (command) => command.name === "mute_unmute_tab" && command.shortcut,
     );
-    await refreshPopup(elements);
-  });
-
-  elements.focusModeToggle.addEventListener("change", async (event) => {
-    // Mutual exclusion: turning on Focus Mode unchecks All Tabs
-    if (event.target.checked) {
-      elements.muteCurrentWindow.checked = false;
+    if (muteCommand) {
+      els.toggleCurrentKbd.textContent = muteCommand.shortcut;
+      els.toggleCurrentKbd.hidden = false;
     }
-    await chrome.runtime.sendMessage({ action: "toggleFocusMode" });
-    await refreshPopup(elements);
+  } catch {
+    // Shortcut hints are optional.
+  }
+}
+
+function notifyModeChanges(response) {
+  if (!response) return;
+  const focusOff = Boolean(response.focusModeDisabled);
+  const alwaysOff = Boolean(response.alwaysMuteDisabled);
+  if (focusOff && alwaysOff) {
+    showToast(
+      t(
+        "popupModesDisabledToast",
+        "Focus mode and Always mute were turned off by your manual change",
+      ),
+    );
+  } else if (focusOff) {
+    showToast(
+      t(
+        "popupFocusDisabledToast",
+        "Focus mode was turned off by your manual change",
+      ),
+    );
+  } else if (alwaysOff) {
+    showToast(
+      t(
+        "popupAlwaysMuteDisabledToast",
+        "Always mute was turned off by your manual change",
+      ),
+    );
+  }
+}
+
+function attachEvents() {
+  els.toggleCurrentButton.addEventListener("click", async () => {
+    if (!state.activeTab?.id) return;
+    const isMuted = Boolean(state.activeTab.mutedInfo?.muted);
+    const response = await sendMessage({
+      action: "setTabMuted",
+      tabId: state.activeTab.id,
+      muted: !isMuted,
+      windowId: state.activeTab.windowId,
+    });
+    notifyModeChanges(response);
+    await refresh();
   });
 
-  elements.rememberPage.addEventListener("change", async (event) => {
-    await updateRememberRule("page", event.target.checked, elements);
+  els.muteAudibleButton.addEventListener("click", async () => {
+    const response = await sendMessage({ action: "muteAudibleTabs" });
+    if (response?.success && response.muted?.length) {
+      const updates = response.muted.map((item) => ({
+        tabId: item.tabId,
+        muted: Boolean(item.prevMuted),
+      }));
+      const restoreFocusMode = Boolean(response.focusModeWasOn);
+      const undoAction = async () => {
+        await sendMessage({ action: "setTabsMuted", updates });
+        if (restoreFocusMode) {
+          await sendMessage({ action: "setFocusMode", enabled: true });
+        }
+      };
+      showToast(
+        restoreFocusMode
+          ? t(
+              "popupMutedToastFocusOff",
+              "All sound muted — Focus mode turned off",
+            )
+          : t("popupMutedToast", "All sound muted"),
+        undoAction,
+      );
+    }
+    await refresh();
   });
 
-  elements.rememberSite.addEventListener("change", async (event) => {
-    await updateRememberRule("site", event.target.checked, elements);
+  els.focusModeToggle.addEventListener("change", async (event) => {
+    const response = await sendMessage({
+      action: "setFocusMode",
+      enabled: event.target.checked,
+    });
+    notifyModeChanges(response);
+    await refresh();
   });
 
-  elements.openOptionsButton.addEventListener("click", async () => {
+  els.alwaysMuteToggle.addEventListener("change", async (event) => {
+    const response = await sendMessage({
+      action: "setAlwaysMute",
+      enabled: event.target.checked,
+    });
+    notifyModeChanges(response);
+    await refresh();
+  });
+
+  els.toggleWindowTabsButton.addEventListener("click", async () => {
+    if (!state.activeTab?.windowId) return;
+    const response = await sendMessage({
+      action: "setWindowTabsMuted",
+      windowId: state.activeTab.windowId,
+      muted: !state.windowAllMuted,
+    });
+    notifyModeChanges(response);
+    await refresh();
+  });
+
+  els.rememberSite.addEventListener("change", async (event) => {
+    await updateRememberRule("site", event.target.checked);
+    await refresh();
+  });
+
+  els.rememberPage.addEventListener("change", async (event) => {
+    await updateRememberRule("page", event.target.checked);
+    await refresh();
+  });
+
+  els.openOptionsButton.addEventListener("click", async () => {
     await chrome.runtime.openOptionsPage();
     window.close();
   });
 
-  if (elements.alwaysMuteToggle) {
-    elements.alwaysMuteToggle.addEventListener("change", async (event) => {
-      const settings = await MuteRules.getSettings();
-      settings.alwaysMute = event.target.checked;
-      await MuteRules.saveSettings(settings);
-    });
+  els.toastUndo.addEventListener("click", async () => {
+    const undoAction = state.undoAction;
+    hideToast();
+    if (!undoAction) return;
+    await undoAction();
+    await refresh();
+  });
+}
+
+let refreshTimer = null;
+
+function scheduleRefresh() {
+  if (refreshTimer) return;
+  refreshTimer = setTimeout(() => {
+    refreshTimer = null;
+    refresh().catch(() => {});
+  }, 120);
+}
+
+function attachLiveRefresh() {
+  chrome.tabs?.onUpdated?.addListener((tabId, changeInfo) => {
+    if (
+      changeInfo.mutedInfo !== undefined ||
+      changeInfo.audible !== undefined ||
+      changeInfo.title !== undefined ||
+      changeInfo.url !== undefined ||
+      changeInfo.status === "complete"
+    ) {
+      scheduleRefresh();
+    }
+  });
+  chrome.tabs?.onActivated?.addListener(scheduleRefresh);
+  chrome.tabs?.onRemoved?.addListener(scheduleRefresh);
+  chrome.windows?.onFocusChanged?.addListener(scheduleRefresh);
+  chrome.storage?.onChanged?.addListener(scheduleRefresh);
+}
+
+function showToast(text, undoAction = null) {
+  els.toastText.textContent = text;
+  state.undoAction = typeof undoAction === "function" ? undoAction : null;
+  els.toastUndo.hidden = !state.undoAction;
+  els.toast.hidden = false;
+  if (state.toastTimer) clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(hideToast, 7000);
+}
+
+function hideToast() {
+  els.toast.hidden = true;
+  state.undoAction = null;
+  if (state.toastTimer) {
+    clearTimeout(state.toastTimer);
+    state.toastTimer = null;
   }
 }
 
-async function refreshPopup(elements) {
+function setFavicon(img, url) {
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = FALLBACK_FAVICON;
+  };
+  if (url) img.src = url;
+  else img.src = FALLBACK_FAVICON;
+}
+
+async function refresh() {
   const [activeTab] = await chrome.tabs.query({
     active: true,
     currentWindow: true,
   });
   if (!activeTab) return;
+  state.activeTab = activeTab;
 
-  const rules = await MuteRules.getRules();
+  const [rules, settings, allTabs, windowTabs] = await Promise.all([
+    MuteRules.getRules(),
+    MuteRules.getSettings(),
+    chrome.tabs.query({}),
+    chrome.tabs.query({ windowId: activeTab.windowId }),
+  ]);
+
+  const isMuted = Boolean(activeTab.mutedInfo?.muted);
+  const supported = MuteRules.isSupportedUrl(activeTab.url);
   const keys = MuteRules.buildRuleKeys(activeTab.url);
-  const tabs = await chrome.tabs.query({ currentWindow: true });
-  const isSupported = MuteRules.isSupportedUrl(activeTab.url);
-  const isCurrentMuted = Boolean(activeTab.mutedInfo?.muted);
-  const areAllMuted =
-    tabs.length > 0 && tabs.every((tab) => tab.mutedInfo?.muted);
+  const match = MuteRules.getRuleMatch(activeTab.url, rules);
+  const pageRuleOn = Boolean(keys.pageKey && rules.pages[keys.pageKey]);
+  const siteRuleOn =
+    match.type === "site" ||
+    Boolean(keys.siteKey && rules.sites[keys.siteKey]);
 
-  elements.currentTabStatus.textContent = isCurrentMuted ? "🔇 Muted" : "🔊 Unmuted";
-  elements.currentTabStatus.classList.toggle("is-muted", isCurrentMuted);
-  const settings = await MuteRules.getSettings();
-  const alwaysMuteOn = Boolean(settings.alwaysMute);
-  elements.muteCurrentTab.checked = isCurrentMuted;
-  elements.muteCurrentWindow.checked = areAllMuted;
-  if (elements.alwaysMuteToggle)
-    elements.alwaysMuteToggle.checked = alwaysMuteOn;
-  if (elements.focusModeToggle)
-    elements.focusModeToggle.checked = Boolean(settings.focusMode);
-  elements.rememberPage.checked = Boolean(
-    keys.pageKey && rules.pages[keys.pageKey],
-  );
-  elements.rememberSite.checked = Boolean(
-    keys.siteKey && rules.sites[keys.siteKey],
-  );
+  els.currentTabStatus.textContent = isMuted
+    ? t("popupStatusMuted", "Muted")
+    : t("popupStatusSoundOn", "Sound on");
+  els.currentTabStatus.classList.toggle("is-muted", isMuted);
 
-  elements.pageRuleHint.textContent = isSupported
-    ? MuteRules.getPageLabel(activeTab.url)
-    : POPUP_MESSAGES.unsupportedRule;
-  elements.siteRuleHint.textContent = isSupported
-    ? MuteRules.getSiteLabel(activeTab.url)
-    : POPUP_MESSAGES.unsupportedRule;
+  setFavicon(els.currentFavicon, activeTab.favIconUrl);
+  els.currentTabTitle.textContent = activeTab.title || activeTab.url || "—";
+  els.currentTabTitle.title = activeTab.title || activeTab.url || "";
 
-  [elements.rememberPage, elements.rememberSite].forEach((input) => {
-    input.disabled = !isSupported;
-  });
-  [elements.rememberPageRow, elements.rememberSiteRow].forEach((row) => {
-    row.classList.toggle("disabled", !isSupported);
-  });
+  let reason;
+  let reasonClass = "";
+  if (settings.focusMode) {
+    if (isMuted) {
+      reason = t("popupMutedManually", "Muted manually");
+    } else if (match.type !== "none" && supported) {
+      reason = t(
+        "popupFocusKeepsActive",
+        "Focus mode keeps this tab audible — rules resume when Focus mode is off",
+      );
+      reasonClass = "is-rule";
+    } else {
+      reason = t(
+        "popupFocusActive",
+        "Focus mode is on — only this tab can make sound",
+      );
+      reasonClass = "is-rule";
+    }
+  } else if (isMuted) {
+    if (match.type === "page") {
+      reason = t("popupMutedByPageRule", "Muted by page rule");
+      reasonClass = "is-rule";
+    } else if (match.type === "site") {
+      reason = t(
+        "popupMutedBySiteRule",
+        "Muted by site rule: $1",
+        [match.key],
+      );
+      reasonClass = "is-rule";
+    } else if (settings.alwaysMute) {
+      reason = t("popupMutedByAlwaysMute", "Muted by Always mute");
+      reasonClass = "is-warn";
+    } else {
+      reason = t("popupMutedManually", "Muted manually");
+    }
+  } else if (match.type !== "none" && supported) {
+    reason = t(
+      "popupTemporarilyUnmuted",
+      "Temporarily unmuted — the rule applies again after reload",
+    );
+    reasonClass = "is-rule";
+  } else {
+    reason = t("popupSoundOnHint", "This tab can play sound.");
+  }
+  els.currentTabReason.textContent = reason;
+  els.currentTabReason.className = `current-reason ${reasonClass}`.trim();
 
-  await renderTabList(elements);
+  els.toggleCurrentText.textContent = isMuted
+    ? t("popupUnmuteThisTab", "Unmute this tab")
+    : t("popupMuteThisTab", "Mute this tab");
+
+  els.focusModeToggle.checked = Boolean(settings.focusMode);
+  els.alwaysMuteToggle.checked = Boolean(settings.alwaysMute);
+
+  const allWindowMuted =
+    windowTabs.length > 0 &&
+    windowTabs.every((tab) => Boolean(tab.mutedInfo?.muted));
+  state.windowAllMuted = allWindowMuted;
+  els.toggleWindowTabsButton.textContent = allWindowMuted
+    ? t("popupUnmuteAllTabs", "Unmute all tabs")
+    : t("popupMuteAllTabs", "Mute all tabs");
+
+  els.rememberSite.checked = siteRuleOn;
+  els.rememberPage.checked = pageRuleOn;
+  els.rememberSite.disabled = !supported;
+  els.rememberPage.disabled = !supported;
+  els.rememberSiteRow.classList.toggle("is-disabled", !supported);
+  els.rememberPageRow.classList.toggle("is-disabled", !supported);
+  els.rulesTitle.textContent = supported
+    ? t("popupRulesTitle", "Auto-mute rules")
+    : t("popupUnsupportedRule", "Rules work only on regular web pages.");
+  els.rulesTitle.classList.toggle("is-note", !supported);
+  els.siteRuleHint.textContent = supported
+    ? (match.type === "site" ? match.key : keys.siteKey) || "—"
+    : "—";
+  els.pageRuleHint.textContent = supported
+    ? MuteRules.getPageLabel(activeTab.url) || "—"
+    : "—";
+
+  renderAudibleTabs(allTabs, activeTab);
 }
 
-async function renderTabList(elements) {
-  if (!elements.tabList) return;
-  const [activeTab] = await chrome.tabs.query({
-    active: true,
-    currentWindow: true,
-  });
-  const tabs = await chrome.tabs.query({ currentWindow: true });
-  elements.tabList.innerHTML = "";
+function renderAudibleTabs(allTabs, activeTab) {
+  const audibleTabs = allTabs
+    .filter((tab) => tab.audible)
+    .sort(
+      (a, b) =>
+        Number(Boolean(a.mutedInfo?.muted)) -
+        Number(Boolean(b.mutedInfo?.muted)),
+    );
+  const playingCount = audibleTabs.filter(
+    (tab) => !tab.mutedInfo?.muted,
+  ).length;
 
-  tabs.forEach((tab) => {
+  els.audibleCount.textContent = String(playingCount);
+  els.muteAudibleButton.hidden = playingCount === 0;
+  els.audibleEmpty.hidden = audibleTabs.length > 0;
+  els.audibleCard.classList.toggle("is-empty", audibleTabs.length === 0);
+  els.audibleList.replaceChildren();
+
+  for (const tab of audibleTabs) {
     const isMuted = Boolean(tab.mutedInfo?.muted);
-    const isActive = tab.id === activeTab?.id;
+    const row = document.createElement("div");
+    row.className = `audible-row${isMuted ? " is-muted" : ""}`;
 
-    const item = document.createElement("button");
-    item.type = "button";
-    item.className =
-      "tab-item" +
-      (isActive ? " is-active" : "") +
-      (isMuted ? " is-muted" : "");
-    item.title = isMuted ? "Click to unmute" : "Click to mute";
+    const main = document.createElement("button");
+    main.type = "button";
+    main.className = "audible-main";
+    main.title = t("popupSwitchToTab", "Switch to this tab");
+    main.setAttribute(
+      "aria-label",
+      `${main.title}: ${tab.title || tab.url || ""}`,
+    );
 
     const favicon = document.createElement("img");
-    favicon.className = "tab-favicon";
-    if (tab.favIconUrl) {
-      favicon.src = tab.favIconUrl;
-      favicon.onerror = () => {
-        favicon.style.display = "none";
-      };
-    } else {
-      favicon.style.display = "none";
-    }
+    favicon.className = "favicon";
+    favicon.alt = "";
+    favicon.width = 16;
+    favicon.height = 16;
+    setFavicon(favicon, tab.favIconUrl);
 
     const title = document.createElement("span");
-    title.className = "tab-title";
+    title.className = "audible-title";
     title.textContent = tab.title || tab.url || "—";
-    title.title = tab.title || tab.url || "";
 
-    const badge = document.createElement("span");
-    badge.className = "tab-badge";
-    badge.textContent = isMuted ? "🔇" : "🔊";
-
-    item.append(favicon, title, badge);
-    item.addEventListener("click", async () => {
-      const next = !isMuted;
-      await chrome.tabs.update(tab.id, { muted: next });
-      await chrome.runtime.sendMessage({
-        action: "updateIcon",
-        tabId: tab.id,
-        isMuted: next,
-      });
-      // Refresh the whole popup so "All Tabs" card state stays in sync
-      await refreshPopup(elements);
+    main.append(favicon, title);
+    main.addEventListener("click", async () => {
+      try {
+        await chrome.tabs.update(tab.id, { active: true });
+        if (chrome.windows?.update) {
+          await chrome.windows.update(tab.windowId, { focused: true });
+        }
+        window.close();
+      } catch {
+        await refresh();
+      }
     });
 
-    elements.tabList.appendChild(item);
-  });
+    row.append(main);
+
+    if (isMuted) {
+      const chip = document.createElement("span");
+      chip.className = "row-chip";
+      chip.textContent = t("popupStatusMuted", "Muted");
+      row.append(chip);
+    }
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "btn btn-secondary btn-small";
+    toggle.textContent = isMuted
+      ? t("popupUnmuteRow", "Unmute")
+      : t("popupMuteRow", "Mute");
+    toggle.setAttribute(
+      "aria-label",
+      `${toggle.textContent}: ${tab.title || tab.url || ""}`,
+    );
+    toggle.addEventListener("click", async () => {
+      await sendMessage({
+        action: "setTabMuted",
+        tabId: tab.id,
+        muted: !isMuted,
+        windowId: activeTab.windowId,
+      });
+      await refresh();
+    });
+
+    row.append(toggle);
+    els.audibleList.appendChild(row);
+  }
 }
 
-async function updateRememberRule(type, enabled, elements) {
+async function updateRememberRule(type, enabled) {
   const [activeTab] = await chrome.tabs.query({
     active: true,
     currentWindow: true,
   });
-  if (!activeTab?.id || !MuteRules.isSupportedUrl(activeTab.url)) {
-    await refreshPopup(elements);
-    return;
-  }
+  if (!activeTab?.id || !MuteRules.isSupportedUrl(activeTab.url)) return;
 
-  const rules = await MuteRules.getRules();
+  const previousRules = await MuteRules.getRules();
+  const rules = MuteRules.sanitizeRules(previousRules);
   const keys = MuteRules.buildRuleKeys(activeTab.url);
-  const key = type === "page" ? keys.pageKey : keys.siteKey;
 
-  if (!key) {
-    await refreshPopup(elements);
-    return;
-  }
-
-  if (enabled) {
-    if (type === "page") {
-      rules.pages[key] = true;
+  if (type === "site") {
+    if (enabled) {
+      if (!keys.siteKey) return;
+      rules.sites[keys.siteKey] = true;
     } else {
-      rules.sites[key] = true;
+      for (const [domain, active] of Object.entries(rules.sites)) {
+        if (
+          active === true &&
+          (domain === keys.siteKey ||
+            MuteRules.isSameOrSubdomain(keys.siteKey, domain))
+        ) {
+          rules.sites[domain] = false;
+        }
+      }
+      if (keys.siteKey in rules.sites) rules.sites[keys.siteKey] = false;
     }
-
-    if (!activeTab.mutedInfo?.muted) {
-      await chrome.tabs.update(activeTab.id, { muted: true });
-      await chrome.runtime.sendMessage({
-        action: "updateIcon",
-        tabId: activeTab.id,
-        isMuted: true,
-      });
-    }
-  } else if (type === "page") {
-    delete rules.pages[key];
+  } else if (!keys.pageKey) {
+    return;
   } else {
-    delete rules.sites[key];
+    rules.pages[keys.pageKey] = Boolean(enabled);
   }
+
+  if (JSON.stringify(rules) === JSON.stringify(previousRules)) return;
 
   await MuteRules.saveRules(rules);
-  await chrome.runtime.sendMessage({ action: "applyRulesToAllTabs" });
-  await refreshPopup(elements);
+  await sendMessage({ action: "rulesChanged" });
+
+  const undoAction = async () => {
+    await MuteRules.saveRules(previousRules);
+    await sendMessage({ action: "rulesChanged" });
+  };
+
+  if (type === "site") {
+    const label = keys.siteKey;
+    showToast(
+      enabled
+        ? t("popupSiteRuleAddedToast", "Rule added: $1", [label])
+        : t("popupSiteRuleOffToast", "Rule turned off: $1", [label]),
+      undoAction,
+    );
+  } else {
+    const label = MuteRules.getPageLabel(activeTab.url);
+    showToast(
+      enabled
+        ? t("popupPageRuleAddedToast", "Page rule added: $1", [label])
+        : t("popupPageRuleOffToast", "Page rule turned off: $1", [label]),
+      undoAction,
+    );
+  }
 }
