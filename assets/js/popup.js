@@ -350,8 +350,7 @@ async function refresh() {
   const match = MuteRules.getRuleMatch(activeTab.url, rules);
   const pageRuleOn = Boolean(keys.pageKey && rules.pages[keys.pageKey]);
   const siteRuleOn =
-    match.type === "site" ||
-    Boolean(keys.siteKey && rules.sites[keys.siteKey]);
+    match.type === "site" || Boolean(keys.siteKey && rules.sites[keys.siteKey]);
 
   els.currentTabStatus.textContent = isMuted
     ? t("popupStatusMuted", "Muted")
@@ -385,11 +384,7 @@ async function refresh() {
       reason = t("popupMutedByPageRule", "Muted by page rule");
       reasonClass = "is-rule";
     } else if (match.type === "site") {
-      reason = t(
-        "popupMutedBySiteRule",
-        "Muted by site rule: $1",
-        [match.key],
-      );
+      reason = t("popupMutedBySiteRule", "Muted by site rule: $1", [match.key]);
       reasonClass = "is-rule";
     } else if (settings.alwaysMute) {
       reason = t("popupMutedByAlwaysMute", "Muted by Always mute");

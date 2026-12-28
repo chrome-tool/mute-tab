@@ -63,9 +63,7 @@ class Background {
     if (chrome.windows?.onFocusChanged) {
       chrome.windows.onFocusChanged.addListener((windowId) => {
         if (windowId === chrome.windows.WINDOW_ID_NONE) return;
-        this.run(() => this.handleWindowFocusChanged(windowId)).catch(
-          () => {},
-        );
+        this.run(() => this.handleWindowFocusChanged(windowId)).catch(() => {});
       });
     }
 
@@ -112,11 +110,7 @@ class Background {
   pruneRuntime(runtime, tabs) {
     const alive = new Set(tabs.map((tab) => String(tab.id)));
     let changed = false;
-    for (const field of [
-      "focusSnapshot",
-      "alwaysSnapshot",
-      "ruleMutedTabs",
-    ]) {
+    for (const field of ["focusSnapshot", "alwaysSnapshot", "ruleMutedTabs"]) {
       for (const key of Object.keys(runtime[field])) {
         if (!alive.has(key)) {
           delete runtime[field][key];
@@ -338,8 +332,7 @@ class Background {
   computeRuleOutcome(tab, runtime, { fromNavigation, alwaysMute, rules }) {
     const key = String(tab.id);
     const currentlyMuted = Boolean(tab.mutedInfo?.muted);
-    const ruleMatched =
-      MuteRules.getMuteStateForUrl(tab.url, rules) === true;
+    const ruleMatched = MuteRules.getMuteStateForUrl(tab.url, rules) === true;
     const hadRuleMute = Boolean(runtime.ruleMutedTabs[key]);
     let desiredMuted = currentlyMuted;
     let runtimeChanged = false;
@@ -490,8 +483,8 @@ class Background {
 
     const isLoad = Boolean(
       changeInfo.url ||
-        changeInfo.status === "loading" ||
-        changeInfo.status === "complete",
+      changeInfo.status === "loading" ||
+      changeInfo.status === "complete",
     );
     if (isLoad) {
       await this.reconcileTab(tabData, { fromNavigation: true });
@@ -510,11 +503,7 @@ class Background {
     const runtime = await this.getRuntime();
     const key = String(tabId);
     let changed = false;
-    for (const field of [
-      "focusSnapshot",
-      "alwaysSnapshot",
-      "ruleMutedTabs",
-    ]) {
+    for (const field of ["focusSnapshot", "alwaysSnapshot", "ruleMutedTabs"]) {
       if (key in runtime[field]) {
         delete runtime[field][key];
         changed = true;
@@ -537,8 +526,7 @@ class Background {
     if (!focused?.windowId) return;
     const tabs = await chrome.tabs.query({ windowId: focused.windowId });
     const allMuted =
-      tabs.length > 0 &&
-      tabs.every((tab) => Boolean(tab.mutedInfo?.muted));
+      tabs.length > 0 && tabs.every((tab) => Boolean(tab.mutedInfo?.muted));
     await this.setWindowTabsMuted(focused.windowId, !allMuted);
   }
 
@@ -651,9 +639,7 @@ class Background {
     if (focusModeWasOn) await this.setFocusMode(false);
 
     const tabs = await chrome.tabs.query({});
-    const targets = tabs.filter(
-      (tab) => tab.audible && !tab.mutedInfo?.muted,
-    );
+    const targets = tabs.filter((tab) => tab.audible && !tab.mutedInfo?.muted);
     const muted = [];
     for (const tab of targets) {
       const ok = await this.setMuted(tab.id, true);
@@ -692,7 +678,11 @@ class Background {
           Array.isArray(request.updates) ? request.updates : [],
         );
         const after = await MuteRules.getSettings();
-        return { success: true, results, ...this.modeChangeFlags(before, after) };
+        return {
+          success: true,
+          results,
+          ...this.modeChangeFlags(before, after),
+        };
       }
       case "setWindowTabsMuted": {
         const muted = Boolean(request.muted);
@@ -761,7 +751,6 @@ class Background {
 
 new Background();
 
-
 const SITE_URL = "https://chrome-tool.github.io/";
 const EXT_SLUG = "mute-tabs";
 
@@ -784,7 +773,10 @@ chrome.runtime.setUninstallURL(siteUrl("uninstall/", "uninstall"));
 chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === chrome.runtime.OnInstalledReason.INSTALL) {
     chrome.tabs.create({ url: siteUrl("welcome/", "install") });
-  } else if (details.reason === chrome.runtime.OnInstalledReason.UPDATE && isFeatureUpdate(details.previousVersion)) {
+  } else if (
+    details.reason === chrome.runtime.OnInstalledReason.UPDATE &&
+    isFeatureUpdate(details.previousVersion)
+  ) {
     chrome.tabs.create({ url: siteUrl("changelog/", "update") });
   }
 });

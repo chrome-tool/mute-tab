@@ -14,24 +14,24 @@ Chrome can mute one tab at a time. Mute Tabs adds the layer Chrome is missing:
 - **Silence everything at once** — the popup lists every audible tab in every window, with per-tab mute buttons and a single **Mute all sound** action (with undo).
 - **Stay focused** — **Focus mode** keeps only the active tab in your focused window audible as you switch tabs, windows, and open new tabs.
 - **Decide once** — auto-mute rules silence a whole site (including subdomains) or one specific page every time it loads. Presets cover YouTube, Bilibili, Twitch, Netflix, Spotify, TikTok, X, Facebook, Instagram, Reddit, Prime Video, and Disney+.
-- **Know what happened** — the current-tab card explains *why* a tab is muted (site rule, page rule, Always mute, Focus mode, or manual) with a one-click way to undo it.
+- **Know what happened** — the current-tab card explains _why_ a tab is muted (site rule, page rule, Always mute, Focus mode, or manual) with a one-click way to undo it.
 
 ## Features
 
-| Feature | What it does |
-| --- | --- |
-| Mute / unmute current tab | Click the main button in the popup or press `Alt+M` |
-| Audible tabs list | Every tab currently making sound across all windows, each with its own mute / unmute button |
-| Mute all sound | Mutes every audible unmuted tab in one click; Undo restores them (and Focus mode if it was on) |
-| Focus mode | Only the focused window's active tab stays unmuted; switching tabs or windows follows you, and tabs opened in the background start muted. `Alt+Shift+M` |
-| Always mute | Mutes every tab immediately and any new tab as it loads. `Alt+M` / `Alt+U` still unmute manually |
-| All tabs in this window | One-time mute / unmute of the tabs in the current window |
-| Auto-mute this site | Rule for a domain and all of its subdomains (e.g. `youtube.com`) |
-| Auto-mute this page | Rule for one exact URL; YouTube videos and Bilibili videos are normalized so the rule follows the video |
+| Feature                      | What it does                                                                                                                                                                                             |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mute / unmute current tab    | Click the main button in the popup or press `Alt+M`                                                                                                                                                      |
+| Audible tabs list            | Every tab currently making sound across all windows, each with its own mute / unmute button                                                                                                              |
+| Mute all sound               | Mutes every audible unmuted tab in one click; Undo restores them (and Focus mode if it was on)                                                                                                           |
+| Focus mode                   | Only the focused window's active tab stays unmuted; switching tabs or windows follows you, and tabs opened in the background start muted. `Alt+Shift+M`                                                  |
+| Always mute                  | Mutes every tab immediately and any new tab as it loads. `Alt+M` / `Alt+U` still unmute manually                                                                                                         |
+| All tabs in this window      | One-time mute / unmute of the tabs in the current window                                                                                                                                                 |
+| Auto-mute this site          | Rule for a domain and all of its subdomains (e.g. `youtube.com`)                                                                                                                                         |
+| Auto-mute this page          | Rule for one exact URL; YouTube videos and Bilibili videos are normalized so the rule follows the video                                                                                                  |
 | Rules manager (options page) | Active / paused counters, domain input with validation, 12 quick presets, searchable site & page rule lists, per-rule pause switches, delete, Export / Import JSON, Clear all with confirmation and undo |
-| Keyboard shortcuts | Customizable in Chrome; a shortcuts panel with a direct link lives in the options page |
-| Onboarding | Unchanged from earlier releases: install opens the hosted welcome page (`chrome-tool.github.io/welcome/`), feature updates open its changelog page, and the uninstall URL is the hosted uninstall page |
-| Localization | Fully translated UI in English, 简体中文, 繁體中文, 日本語, 한국어; all other Chrome locales automatically display English |
+| Keyboard shortcuts           | Customizable in Chrome; a shortcuts panel with a direct link lives in the options page                                                                                                                   |
+| Onboarding                   | Unchanged from earlier releases: install opens the hosted welcome page (`chrome-tool.github.io/welcome/`), feature updates open its changelog page, and the uninstall URL is the hosted uninstall page   |
+| Localization                 | Fully translated UI in English, 简体中文, 繁體中文, 日本語, 한국어; all other Chrome locales automatically display English                                                                               |
 
 ## How modes and rules interact
 
@@ -67,20 +67,20 @@ The public listing still serves an older release; v2.1.0 lives in this repositor
 
 ## Keyboard shortcuts
 
-| Shortcut | Action |
-| --- | --- |
-| `Alt+M` | Mute / unmute the current tab |
-| `Alt+U` | Mute / unmute all tabs in the focused window (unmuting while Focus mode is on turns Focus mode off) |
-| `Alt+Shift+M` | Toggle Focus mode |
+| Shortcut      | Action                                                                                              |
+| ------------- | --------------------------------------------------------------------------------------------------- |
+| `Shift+Alt+M`       | Mute / unmute the current tab                                                                       |
+| `Shift+Alt+A`       | Mute / unmute all tabs in the focused window (unmuting while Focus mode is on turns Focus mode off) |
+| `Shift+Alt+F` | Toggle Focus mode                                                                                   |
 
 Shortcuts can be changed at any time from the options page (**Change shortcuts**) or `chrome://extensions/shortcuts`.
 
 ## Permissions and privacy
 
-| Permission | Why it is needed |
-| --- | --- |
-| `tabs` | Read tab URLs (to match rules), read `audible` / `mutedInfo`, update mute state, and set per-tab icons/titles plus the toolbar badge. No tab content is injected or read. |
-| `storage` | Save rules and mode settings in `chrome.storage.sync`; keep temporary per-tab runtime state (Focus / Always mute snapshots, rule-muted tab tracking) in `chrome.storage.session`. |
+| Permission | Why it is needed                                                                                                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tabs`     | Read tab URLs (to match rules), read `audible` / `mutedInfo`, update mute state, and set per-tab icons/titles plus the toolbar badge. No tab content is injected or read.         |
+| `storage`  | Save rules and mode settings in `chrome.storage.sync`; keep temporary per-tab runtime state (Focus / Always mute snapshots, rule-muted tab tracking) in `chrome.storage.session`. |
 
 - No host permissions, no content scripts, no remote code, no analytics, no accounts.
 - Rules are validated before use; unsafe property keys are dropped; imports are sanitized and merged (incoming rules win on conflict). Clear all and Import can be undone right after, and pausing a rule is non-destructive.
@@ -90,13 +90,13 @@ Shortcuts can be changed at any time from the options page (**Change shortcuts**
 
 The interface is fully maintained in five locales:
 
-| Locale | Language |
-| --- | --- |
-| `en` | English (default) |
-| `zh_CN` | 简体中文 |
-| `zh_TW` | 繁體中文 |
-| `ja` | 日本語 |
-| `ko` | 한국어 |
+| Locale  | Language          |
+| ------- | ----------------- |
+| `en`    | English (default) |
+| `zh_CN` | 简体中文          |
+| `zh_TW` | 繁體中文          |
+| `ja`    | 日本語            |
+| `ko`    | 한국어            |
 
 Only those five locale folders ship with 2.1.0. Older releases carried 49 partial legacy locale folders (47 untranslated copies plus stale French and Russian files) that mixed v1 copy with new keys; they were removed so every other Chrome locale cleanly falls back to English instead of showing half-updated, mismatched strings.
 
@@ -122,11 +122,11 @@ docs/store-listing.md    Store listing copy, permission justifications, screensh
 
 ### Storage schema
 
-| Key | Area | Shape |
-| --- | --- | --- |
-| `muteRules` | `sync` | `{ sites: { "youtube.com": true, ... }, pages: { "https://example.com/watch?v=1": true, "youtube:VIDEO_ID": true, "bilibili:BV...": true } }` — `true` = active, `false` = paused |
-| `muteSettings` | `sync` | `{ focusMode: boolean, alwaysMute: boolean }` |
-| `muteRuntime` | `session` | `{ focusSnapshot, alwaysSnapshot, ruleMutedTabs }` — per-tab pre-mode state used for restore and undo |
+| Key            | Area      | Shape                                                                                                                                                                             |
+| -------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `muteRules`    | `sync`    | `{ sites: { "youtube.com": true, ... }, pages: { "https://example.com/watch?v=1": true, "youtube:VIDEO_ID": true, "bilibili:BV...": true } }` — `true` = active, `false` = paused |
+| `muteSettings` | `sync`    | `{ focusMode: boolean, alwaysMute: boolean }`                                                                                                                                     |
+| `muteRuntime`  | `session` | `{ focusSnapshot, alwaysSnapshot, ruleMutedTabs }` — per-tab pre-mode state used for restore and undo                                                                             |
 
 ### Messages between popup/options and the service worker
 

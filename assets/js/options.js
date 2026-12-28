@@ -85,12 +85,12 @@ function applyStaticText() {
     "optionsSubtitle",
     "Rules mute matching sites and pages automatically whenever they load.",
   );
-  els.activeRulesLabel.textContent = t("optionsActiveRulesLabel", "active rules");
-  els.pausedRulesLabel.textContent = t("optionsPausedRulesLabel", "paused");
-  els.addRuleTitle.textContent = t(
-    "optionsAddRuleTitle",
-    "Add a website rule",
+  els.activeRulesLabel.textContent = t(
+    "optionsActiveRulesLabel",
+    "active rules",
   );
+  els.pausedRulesLabel.textContent = t("optionsPausedRulesLabel", "paused");
+  els.addRuleTitle.textContent = t("optionsAddRuleTitle", "Add a website rule");
   els.addRuleDesc.textContent = t(
     "optionsAddRuleDesc",
     "Enter a domain and every page on it, including subdomains, will start muted.",
@@ -122,7 +122,10 @@ function applyStaticText() {
   );
   els.exportButton.textContent = t("optionsExportButton", "Export rules");
   els.importButton.textContent = t("optionsImportButton", "Import rules");
-  els.clearAllButton.textContent = t("optionsClearAllButton", "Clear all rules");
+  els.clearAllButton.textContent = t(
+    "optionsClearAllButton",
+    "Clear all rules",
+  );
   els.dataHint.textContent = t(
     "optionsDataHint",
     "Rules sync with your Chrome profile. Importing merges a rules file into your existing rules.",
@@ -338,9 +341,7 @@ async function importRules(event) {
     const importedCount =
       Object.keys(incoming.sites).length + Object.keys(incoming.pages).length;
     if (importedCount === 0) {
-      showToast(
-        t("optionsImportEmptyToast", "No rules found in that file."),
-      );
+      showToast(t("optionsImportEmptyToast", "No rules found in that file."));
       return;
     }
 
@@ -383,13 +384,13 @@ function render() {
 
   const query = state.search;
   const matches = (value) =>
-    !query || String(value || "").toLowerCase().includes(query);
-  const siteEntries = siteEntriesAll.filter((entry) =>
-    matches(entry.domain),
-  );
+    !query ||
+    String(value || "")
+      .toLowerCase()
+      .includes(query);
+  const siteEntries = siteEntriesAll.filter((entry) => matches(entry.domain));
   const pageEntries = pageEntriesAll.filter(
-    (entry) =>
-      matches(entry.label) || matches(entry.key) || matches(entry.url),
+    (entry) => matches(entry.label) || matches(entry.key) || matches(entry.url),
   );
 
   const hasAnyRules = siteEntriesAll.length + pageEntriesAll.length > 0;
@@ -468,13 +469,7 @@ function createSwitch(checked, ariaLabel, onChange) {
   return label;
 }
 
-function createRuleRow({
-  kind,
-  key,
-  name,
-  meta,
-  enabled,
-}) {
+function createRuleRow({ kind, key, name, meta, enabled }) {
   const row = document.createElement("div");
   row.className = `rule-row${enabled ? "" : " is-paused"}`;
 
