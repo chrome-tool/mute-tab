@@ -36,7 +36,7 @@
     "message": "自动静音此页面"
   },
   "manageRulesLabel": {
-    "message": "管理规则与设置"
+    "message": "管理规则与快捷键"
   },
   "popupCurrentTabLabel": {
     "message": "当前标签页"
@@ -54,10 +54,10 @@
     "message": "专注模式已开启——只有此标签页可以发声"
   },
   "popupMutedByPageRule": {
-    "message": "已按页面规则静音"
+    "message": "已按单页规则静音"
   },
   "popupMutedBySiteRule": {
-    "message": "已按网站规则静音：$1"
+    "message": "已按整站规则静音：$1"
   },
   "popupMutedByAlwaysMute": {
     "message": "已按“始终静音”静音"
@@ -141,25 +141,25 @@
     "message": "由于你的手动操作，始终静音已关闭"
   },
   "popupSiteRuleAddedToast": {
-    "message": "已添加规则：$1"
+    "message": "已添加整站规则：$1"
   },
   "popupSiteRuleOffToast": {
-    "message": "已停用规则：$1"
+    "message": "已停用整站规则：$1"
   },
   "popupPageRuleAddedToast": {
-    "message": "已添加页面规则：$1"
+    "message": "已添加单页规则：$1"
   },
   "popupPageRuleOffToast": {
-    "message": "已停用页面规则：$1"
+    "message": "已停用单页规则：$1"
   },
   "optionsEyebrow": {
-    "message": "设置"
+    "message": "自动静音"
   },
   "optionsTitle": {
-    "message": "规则与设置"
+    "message": "自动静音规则"
   },
   "optionsSubtitle": {
-    "message": "规则会在匹配的网站或页面加载时自动静音。"
+    "message": "让选定的网站或页面每次加载时自动静音。可以在这里添加规则，也可以在浏览时通过弹窗一键开启。"
   },
   "optionsActiveRulesLabel": {
     "message": "条生效规则"
@@ -168,40 +168,64 @@
     "message": "条已暂停"
   },
   "optionsAddRuleTitle": {
-    "message": "添加网站规则"
+    "message": "添加自动静音规则"
   },
   "optionsAddRuleDesc": {
-    "message": "输入域名，该网站及其子域名下的所有页面都会自动静音。"
+    "message": "选择要静音整个网站还是单个页面，然后输入域名或页面地址。"
+  },
+  "optionsScopeAria": {
+    "message": "规则范围"
+  },
+  "optionsScopeSite": {
+    "message": "整站"
+  },
+  "optionsScopePage": {
+    "message": "单页"
+  },
+  "optionsScopeSiteDesc": {
+    "message": "静音该域名及其所有子域名下的页面——适合只想浏览、不想被自动播放打扰的网站。例如 youtube.com 也会覆盖 music.youtube.com。"
+  },
+  "optionsScopePageDesc": {
+    "message": "只静音这一个页面或视频。YouTube / Bilibili 的视频链接会按视频 ID 匹配，不受播放列表或时间参数影响。"
   },
   "optionsDomainPlaceholder": {
     "message": "youtube.com"
   },
-  "addWebsiteButton": {
-    "message": "添加网站"
+  "optionsPagePlaceholder": {
+    "message": "https://www.youtube.com/watch?v=..."
+  },
+  "addSiteRuleButton": {
+    "message": "添加整站规则"
+  },
+  "addPageRuleButton": {
+    "message": "添加单页规则"
   },
   "quickPresetsLabel": {
-    "message": "快速预设"
+    "message": "适合整站静音的网站"
+  },
+  "presetsDesc": {
+    "message": "这些信息流网站经常会自动播放视频。点一下即可整站静音，操作后可以立即撤销。"
   },
   "optionsSavedRulesTitle": {
     "message": "已保存的规则"
   },
   "optionsSavedRulesDesc": {
-    "message": "网站规则会静音整个域名下的所有页面；页面规则只针对某个具体页面或视频。"
+    "message": "整站规则会静音整个域名及其子域名下的页面；单页规则只针对某一个页面或视频。暂停的规则会保留，但不再自动静音。"
   },
   "optionsSearchPlaceholder": {
     "message": "搜索规则"
   },
   "optionsSiteRulesTitle": {
-    "message": "网站规则"
+    "message": "整站规则"
   },
   "optionsPageRulesTitle": {
-    "message": "页面规则"
+    "message": "单页规则"
   },
   "optionsSiteEmpty": {
-    "message": "还没有网站规则。在上方添加域名，或点选一个快速预设。"
+    "message": "还没有整站规则。在上方添加域名，或在想静音的网站打开弹窗，开启“自动静音此网站”。"
   },
   "optionsPageEmpty": {
-    "message": "还没有页面规则。在视频或文章页打开弹窗，开启“自动静音此页面”即可创建。"
+    "message": "还没有单页规则。在上方切换到“单页”添加网址，或在视频、文章页打开弹窗，开启“自动静音此页面”。"
   },
   "optionsSearchEmpty": {
     "message": "没有匹配的规则。"
@@ -228,7 +252,10 @@
     "message": "撤销"
   },
   "optionsInvalidDomain": {
-    "message": "请输入有效的网站域名，例如 youtube.com。"
+    "message": "请输入有效的域名，例如 youtube.com。"
+  },
+  "optionsInvalidPage": {
+    "message": "请输入有效的页面网址，例如 https://www.youtube.com/watch?v=…"
   },
   "optionsRuleAlreadyToast": {
     "message": "规则已存在：$1"
@@ -249,7 +276,7 @@
     "message": "已清空所有规则"
   },
   "optionsClearConfirm": {
-    "message": "确定删除所有网站规则和页面规则吗？删除后可以立即撤销。"
+    "message": "确定删除所有整站规则和单页规则吗？删除后可以立即撤销。"
   },
   "optionsPresetAdded": {
     "message": "已添加"
@@ -270,7 +297,25 @@
     "message": "删除 $1 的规则"
   },
   "optionsSiteRuleMeta": {
-    "message": "网站规则 · 包含子域名"
+    "message": "整站规则 · 含所有子域名"
+  },
+  "optionsSitePreview": {
+    "message": "将静音 $1 及其所有子域名下的所有页面。"
+  },
+  "optionsPagePreview": {
+    "message": "只静音此页面：$1"
+  },
+  "optionsSiteUrlWarning": {
+    "message": "这个地址指向单个页面。作为整站规则，它会静音整个 $1。"
+  },
+  "optionsUsePageInstead": {
+    "message": "改为添加单页规则"
+  },
+  "optionsRuleNoteLoad": {
+    "message": "规则会在页面加载或跳转时自动静音。手动取消静音后，该标签页会保持有声，直到刷新或再次跳转。"
+  },
+  "optionsRuleNoteImmediate": {
+    "message": "添加或启用规则后，已打开的匹配标签页会立即静音。暂停规则会保留规则但不再生效。"
   },
   "optionsExportSuccessToast": {
     "message": "规则已导出"

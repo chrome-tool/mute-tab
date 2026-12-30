@@ -123,15 +123,15 @@ function applyStaticText() {
   els.rulesTitle.textContent = t("popupRulesTitle", "Auto-mute rules");
   els.rememberSiteLabel.textContent = t(
     "rememberSiteMute",
-    "Remember this site",
+    "Auto-mute this site",
   );
   els.rememberPageLabel.textContent = t(
     "rememberPageMute",
-    "Remember this page",
+    "Auto-mute this page",
   );
   els.manageRulesLabel.textContent = t(
     "manageRulesLabel",
-    "Manage rules & settings",
+    "Manage rules & shortcuts",
   );
   els.toastUndo.textContent = t("popupUndo", "Undo");
 }
@@ -384,7 +384,9 @@ async function refresh() {
       reason = t("popupMutedByPageRule", "Muted by page rule");
       reasonClass = "is-rule";
     } else if (match.type === "site") {
-      reason = t("popupMutedBySiteRule", "Muted by site rule: $1", [match.key]);
+      reason = t("popupMutedBySiteRule", "Muted by whole-site rule: $1", [
+        match.key,
+      ]);
       reasonClass = "is-rule";
     } else if (settings.alwaysMute) {
       reason = t("popupMutedByAlwaysMute", "Muted by Always mute");
@@ -432,9 +434,11 @@ async function refresh() {
   els.siteRuleHint.textContent = supported
     ? (match.type === "site" ? match.key : keys.siteKey) || "—"
     : "—";
+  els.siteRuleHint.title = els.siteRuleHint.textContent;
   els.pageRuleHint.textContent = supported
     ? MuteRules.getPageLabel(activeTab.url) || "—"
     : "—";
+  els.pageRuleHint.title = els.pageRuleHint.textContent;
 
   renderAudibleTabs(allTabs, activeTab);
 }
@@ -576,8 +580,10 @@ async function updateRememberRule(type, enabled) {
     const label = keys.siteKey;
     showToast(
       enabled
-        ? t("popupSiteRuleAddedToast", "Rule added: $1", [label])
-        : t("popupSiteRuleOffToast", "Rule turned off: $1", [label]),
+        ? t("popupSiteRuleAddedToast", "Whole-site rule added: $1", [label])
+        : t("popupSiteRuleOffToast", "Whole-site rule turned off: $1", [
+            label,
+          ]),
       undoAction,
     );
   } else {

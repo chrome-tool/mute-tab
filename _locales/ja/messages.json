@@ -30,13 +30,13 @@
     "message": "今すぐすべてのタブをミュートし、新しく読み込まれるタブも自動でミュートします。"
   },
   "rememberSiteMute": {
-    "message": "このサイトを常にミュート"
+    "message": "このサイトを自動ミュート"
   },
   "rememberPageMute": {
-    "message": "このページを常にミュート"
+    "message": "このページを自動ミュート"
   },
   "manageRulesLabel": {
-    "message": "ルールと設定を管理"
+    "message": "ルールとショートカットを管理"
   },
   "popupCurrentTabLabel": {
     "message": "現在のタブ"
@@ -57,7 +57,7 @@
     "message": "ページルールでミュート"
   },
   "popupMutedBySiteRule": {
-    "message": "サイトルールでミュート: $1"
+    "message": "サイト全体ルールでミュート: $1"
   },
   "popupMutedByAlwaysMute": {
     "message": "「常にミュート」でミュート"
@@ -141,10 +141,10 @@
     "message": "手動操作のため、常時ミュートをオフにしました"
   },
   "popupSiteRuleAddedToast": {
-    "message": "ルールを追加しました: $1"
+    "message": "サイト全体ルールを追加しました: $1"
   },
   "popupSiteRuleOffToast": {
-    "message": "ルールを無効にしました: $1"
+    "message": "サイト全体ルールを無効にしました: $1"
   },
   "popupPageRuleAddedToast": {
     "message": "ページルールを追加しました: $1"
@@ -153,13 +153,13 @@
     "message": "ページルールを無効にしました: $1"
   },
   "optionsEyebrow": {
-    "message": "設定"
+    "message": "自動ミュート"
   },
   "optionsTitle": {
-    "message": "ルールと設定"
+    "message": "自動ミュートルール"
   },
   "optionsSubtitle": {
-    "message": "ルールは一致するサイトやページを読み込み時に自動でミュートします。"
+    "message": "選んだサイトやページを読み込むたびに自動でミュートします。ここでルールを追加するか、閲覧中にポップアップからオンにできます。"
   },
   "optionsActiveRulesLabel": {
     "message": "件の有効なルール"
@@ -168,40 +168,64 @@
     "message": "件は一時停止中"
   },
   "optionsAddRuleTitle": {
-    "message": "サイトルールを追加"
+    "message": "自動ミュートルールを追加"
   },
   "optionsAddRuleDesc": {
-    "message": "ドメインを入力すると、サブドメインを含むそのサイトのすべてのページがミュートになります。"
+    "message": "サイト全体と単一ページのどちらをミュートするか選び、ドメインかページの URL を入力します。"
+  },
+  "optionsScopeAria": {
+    "message": "ルールの範囲"
+  },
+  "optionsScopeSite": {
+    "message": "サイト全体"
+  },
+  "optionsScopePage": {
+    "message": "単一ページ"
+  },
+  "optionsScopeSiteDesc": {
+    "message": "ドメインとすべてのサブドメインのページをミュートします。閲覧だけしたいサイトに便利です。例: youtube.com は music.youtube.com も対象になります。"
+  },
+  "optionsScopePageDesc": {
+    "message": "このページまたは動画だけをミュートします。YouTube と Bilibili の動画リンクは動画 ID で照合されるため、プレイリストや再生位置のパラメーターは影響しません。"
   },
   "optionsDomainPlaceholder": {
     "message": "youtube.com"
   },
-  "addWebsiteButton": {
-    "message": "サイトを追加"
+  "optionsPagePlaceholder": {
+    "message": "https://www.youtube.com/watch?v=..."
+  },
+  "addSiteRuleButton": {
+    "message": "サイト全体ルールを追加"
+  },
+  "addPageRuleButton": {
+    "message": "ページルールを追加"
   },
   "quickPresetsLabel": {
-    "message": "クイックプリセット"
+    "message": "サイト全体ミュートにおすすめのサイト"
+  },
+  "presetsDesc": {
+    "message": "動画が自動再生されやすいフィード系サイトです。クリックするとサイト全体をミュートでき、直後に元に戻せます。"
   },
   "optionsSavedRulesTitle": {
     "message": "保存されたルール"
   },
   "optionsSavedRulesDesc": {
-    "message": "サイトルールはドメイン全体を、ページルールは特定のページや動画だけをミュートします。"
+    "message": "サイト全体ルールはドメインとサブドメインを、ページルールは 1 つのページや動画だけをミュートします。一時停止したルールは保存されたまま無効になります。"
   },
   "optionsSearchPlaceholder": {
     "message": "ルールを検索"
   },
   "optionsSiteRulesTitle": {
-    "message": "サイト"
+    "message": "サイト全体ルール"
   },
   "optionsPageRulesTitle": {
-    "message": "ページ"
+    "message": "ページルール"
   },
   "optionsSiteEmpty": {
-    "message": "サイトルールはまだありません。上でドメインを追加するか、プリセットを選んでください。"
+    "message": "サイト全体ルールはまだありません。上でドメインを追加するか、静かにしたいサイトでポップアップを開いて「このサイトを自動ミュート」をオンにしてください。"
   },
   "optionsPageEmpty": {
-    "message": "ページルールはまだありません。動画や記事のページでポップアップを開き、「このページを常にミュート」をオンにしてください。"
+    "message": "ページルールはまだありません。上で「単一ページ」に切り替えて URL を追加するか、動画や記事のページでポップアップを開いて「このページを自動ミュート」をオンにしてください。"
   },
   "optionsSearchEmpty": {
     "message": "検索に一致するルールはありません。"
@@ -230,6 +254,9 @@
   "optionsInvalidDomain": {
     "message": "youtube.com のような有効なドメインを入力してください。"
   },
+  "optionsInvalidPage": {
+    "message": "https://www.youtube.com/watch?v=… のような有効なページ URL を入力してください。"
+  },
   "optionsRuleAlreadyToast": {
     "message": "ルールは既に存在します: $1"
   },
@@ -249,7 +276,7 @@
     "message": "すべてのルールを削除しました"
   },
   "optionsClearConfirm": {
-    "message": "すべてのサイトルールとページルールを削除しますか？直後に元に戻せます。"
+    "message": "すべてのサイト全体ルールとページルールを削除しますか？直後に元に戻せます。"
   },
   "optionsPresetAdded": {
     "message": "追加済み"
@@ -270,7 +297,25 @@
     "message": "$1 のルールを削除"
   },
   "optionsSiteRuleMeta": {
-    "message": "サイトルール · サブドメインを含む"
+    "message": "サイト全体ルール · サブドメインを含む"
+  },
+  "optionsSitePreview": {
+    "message": "$1 とすべてのサブドメインのページをミュートします。"
+  },
+  "optionsPagePreview": {
+    "message": "このページだけをミュートします: $1"
+  },
+  "optionsSiteUrlWarning": {
+    "message": "この URL は 1 つのページを指しています。サイト全体ルールにすると $1 全体がミュートされます。"
+  },
+  "optionsUsePageInstead": {
+    "message": "代わりにページルールとして追加"
+  },
+  "optionsRuleNoteLoad": {
+    "message": "ルールはページの読み込みや移動時にタブをミュートします。手動でミュート解除した場合は、再読み込みや移動をするまで解除されたままになります。"
+  },
+  "optionsRuleNoteImmediate": {
+    "message": "ルールを追加・有効にすると、すでに開いている一致するタブもすぐにミュートされます。一時停止してもルールは保存されたまま無効になります。"
   },
   "optionsExportSuccessToast": {
     "message": "ルールをエクスポートしました"

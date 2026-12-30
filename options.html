@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mute Tabs Settings</title>
+    <title>Mute Tabs — Auto-mute rules</title>
     <link rel="stylesheet" href="./assets/css/options.css" />
     <script src="./assets/js/rules.js"></script>
     <script src="./assets/js/options.js"></script>
@@ -13,11 +13,11 @@
       <header class="hero">
         <div class="hero-main">
           <div class="hero-text">
-            <p class="eyebrow" id="optionsEyebrow">Settings</p>
-            <h1 id="optionsTitle">Mute Tabs</h1>
+            <p class="eyebrow" id="optionsEyebrow">Auto-mute</p>
+            <h1 id="optionsTitle">Auto-mute rules</h1>
             <p class="subtitle" id="optionsSubtitle">
-              Rules mute matching sites and pages automatically whenever they
-              load.
+              Keep chosen sites and pages silent whenever they load. Add rules
+              here, or switch one on in the popup while you browse.
             </p>
           </div>
           <img
@@ -41,31 +41,87 @@
       </header>
 
       <section class="panel" aria-labelledby="addRuleTitle">
-        <h2 class="panel-title" id="addRuleTitle">Add a website rule</h2>
+        <h2 class="panel-title" id="addRuleTitle">Add an auto-mute rule</h2>
         <p class="panel-desc" id="addRuleDesc">
-          Enter a domain and every page on it, including subdomains, will
-          start muted.
+          Choose whether to mute a whole site or a single page, then enter a
+          domain or page address.
         </p>
-        <form class="form-row" id="addSiteForm" novalidate>
+
+        <div
+          class="scope-switch"
+          id="scopeSwitch"
+          role="radiogroup"
+          aria-label="Rule scope"
+        >
+          <label class="scope-option">
+            <input
+              type="radio"
+              name="ruleScope"
+              id="scopeSite"
+              value="site"
+              checked
+            />
+            <span id="scopeSiteLabel">Whole site</span>
+          </label>
+          <label class="scope-option">
+            <input type="radio" name="ruleScope" id="scopePage" value="page" />
+            <span id="scopePageLabel">Single page</span>
+          </label>
+        </div>
+        <p class="scope-desc" id="scopeDesc">
+          Mutes every page on the domain and all its subdomains — handy for
+          sites you only read or browse. Example: youtube.com also covers
+          music.youtube.com.
+        </p>
+
+        <form class="form-row" id="addRuleForm" novalidate>
           <input
             class="domain-input"
-            id="domainInput"
+            id="ruleInput"
             type="text"
             placeholder="youtube.com"
             autocomplete="off"
             spellcheck="false"
-            aria-describedby="domainError"
+            aria-describedby="scopeDesc rulePreview ruleError"
           />
-          <button class="btn btn-primary" id="addDomainButton" type="submit">
-            Add website
+          <button class="btn btn-primary" id="addRuleButton" type="submit">
+            Add whole-site rule
           </button>
         </form>
-        <p class="field-error" id="domainError" role="alert" hidden></p>
+        <p class="rule-preview" id="rulePreview" hidden></p>
+        <p class="scope-warning" id="scopeWarning" hidden>
+          <span id="scopeWarningText"></span>
+          <button
+            class="inline-action"
+            id="usePageInsteadButton"
+            type="button"
+          >
+            Add as a page rule instead
+          </button>
+        </p>
+        <p class="field-error" id="ruleError" role="alert" hidden></p>
 
-        <div class="subsection-label" id="quickPresetsLabel">
-          Quick presets
+        <div class="rule-notes">
+          <p class="rule-note" id="ruleNoteLoad">
+            Rules mute a tab when the page loads or navigates. If you unmute it
+            by hand, it stays unmuted until you reload or navigate again.
+          </p>
+          <p class="rule-note" id="ruleNoteImmediate">
+            Adding or enabling a rule mutes matching tabs that are already open
+            right away. Pausing keeps the rule saved but inactive.
+          </p>
         </div>
-        <div class="preset-list" id="presetList"></div>
+
+        <div class="presets-block">
+          <div class="subsection-label" id="quickPresetsLabel">
+            Social feeds worth muting
+          </div>
+          <p class="presets-desc" id="presetsDesc">
+            Feeds that tend to autoplay videos. Click one to mute the whole
+            site — undo is available right after.
+          </p>
+          <div class="preset-list" id="presetList"></div>
+        </div>
       </section>
 
       <section class="panel" aria-labelledby="savedRulesTitle">
@@ -73,8 +129,9 @@
           <div class="panel-head-text">
             <h2 class="panel-title" id="savedRulesTitle">Saved rules</h2>
             <p class="panel-desc" id="savedRulesDesc">
-              Website rules mute every page on a domain. Page rules target one
-              specific page or video.
+              Whole-site rules mute a domain and its subdomains. Page rules
+              mute one exact page or video. Paused rules stay saved but stop
+              muting.
             </p>
           </div>
           <input
@@ -90,23 +147,24 @@
 
         <div class="rule-group">
           <h3 class="group-title">
-            <span id="siteRulesTitle">Websites</span>
+            <span id="siteRulesTitle">Whole-site rules</span>
             <span class="count-badge" id="siteRuleCount">0</span>
           </h3>
           <p class="empty-state" id="siteEmpty">
-            No website rules yet. Add a domain above or pick a preset.
+            No whole-site rules yet. Add a domain above, or turn on “Auto-mute
+            this site” in the popup on the site you want quiet.
           </p>
           <div class="rule-list" id="siteRuleList"></div>
         </div>
 
         <div class="rule-group">
           <h3 class="group-title">
-            <span id="pageRulesTitle">Pages</span>
+            <span id="pageRulesTitle">Page rules</span>
             <span class="count-badge" id="pageRuleCount">0</span>
           </h3>
           <p class="empty-state" id="pageEmpty">
-            No page rules yet. Open the popup on a video or article and switch
-            on “Remember this page”.
+            No page rules yet. Switch to “Single page” above to add a URL, or
+            turn on “Auto-mute this page” in the popup on a video or article.
           </p>
           <div class="rule-list" id="pageRuleList"></div>
         </div>

@@ -1,6 +1,7 @@
 const els = {};
 const state = {
   rules: { pages: {}, sites: {} },
+  scope: "site",
   search: "",
   undoAction: null,
   toastTimer: null,
@@ -42,11 +43,24 @@ function collectElements() {
     "pausedRulesLabel",
     "addRuleTitle",
     "addRuleDesc",
-    "addSiteForm",
-    "domainInput",
-    "addDomainButton",
-    "domainError",
+    "addRuleForm",
+    "ruleInput",
+    "addRuleButton",
+    "ruleError",
+    "rulePreview",
+    "scopeSwitch",
+    "scopeSite",
+    "scopePage",
+    "scopeSiteLabel",
+    "scopePageLabel",
+    "scopeDesc",
+    "scopeWarning",
+    "scopeWarningText",
+    "usePageInsteadButton",
+    "ruleNoteLoad",
+    "ruleNoteImmediate",
     "quickPresetsLabel",
+    "presetsDesc",
     "presetList",
     "savedRulesTitle",
     "savedRulesDesc",
@@ -78,43 +92,69 @@ function collectElements() {
 
 function applyStaticText() {
   const name = t("extensionName", "Mute Tabs");
-  document.title = `${name} — ${t("optionsEyebrow", "Settings")}`;
-  els.optionsEyebrow.textContent = t("optionsEyebrow", "Settings");
-  els.optionsTitle.textContent = t("optionsTitle", "Rules & settings");
+  document.title = `${name} — ${t("optionsEyebrow", "Auto-mute")}`;
+  els.optionsEyebrow.textContent = t("optionsEyebrow", "Auto-mute");
+  els.optionsTitle.textContent = t("optionsTitle", "Auto-mute rules");
   els.optionsSubtitle.textContent = t(
     "optionsSubtitle",
-    "Rules mute matching sites and pages automatically whenever they load.",
+    "Keep chosen sites and pages silent whenever they load. Add rules here, or switch one on in the popup while you browse.",
   );
   els.activeRulesLabel.textContent = t(
     "optionsActiveRulesLabel",
     "active rules",
   );
   els.pausedRulesLabel.textContent = t("optionsPausedRulesLabel", "paused");
-  els.addRuleTitle.textContent = t("optionsAddRuleTitle", "Add a website rule");
+  els.addRuleTitle.textContent = t(
+    "optionsAddRuleTitle",
+    "Add an auto-mute rule",
+  );
   els.addRuleDesc.textContent = t(
     "optionsAddRuleDesc",
-    "Enter a domain and every page on it, including subdomains, will start muted.",
+    "Choose whether to mute a whole site or a single page, then enter a domain or page address.",
   );
-  els.domainInput.placeholder = t("optionsDomainPlaceholder", "youtube.com");
-  els.addDomainButton.textContent = t("addWebsiteButton", "Add website");
-  els.quickPresetsLabel.textContent = t("quickPresetsLabel", "Quick presets");
+  els.scopeSwitch.setAttribute(
+    "aria-label",
+    t("optionsScopeAria", "Rule scope"),
+  );
+  els.scopeSiteLabel.textContent = t("optionsScopeSite", "Whole site");
+  els.scopePageLabel.textContent = t("optionsScopePage", "Single page");
+  els.quickPresetsLabel.textContent = t(
+    "quickPresetsLabel",
+    "Social feeds worth muting",
+  );
+  els.presetsDesc.textContent = t(
+    "presetsDesc",
+    "Feeds that tend to autoplay videos. Click one to mute the whole site — undo is available right after.",
+  );
+  els.ruleNoteLoad.textContent = t(
+    "optionsRuleNoteLoad",
+    "Rules mute a tab when the page loads or navigates. If you unmute it by hand, it stays unmuted until you reload or navigate again.",
+  );
+  els.ruleNoteImmediate.textContent = t(
+    "optionsRuleNoteImmediate",
+    "Adding or enabling a rule mutes matching tabs that are already open right away. Pausing keeps the rule saved but inactive.",
+  );
+  updateScopeUI();
   els.savedRulesTitle.textContent = t("optionsSavedRulesTitle", "Saved rules");
   els.savedRulesDesc.textContent = t(
     "optionsSavedRulesDesc",
-    "Website rules mute every page on a domain. Page rules target one specific page or video.",
+    "Whole-site rules mute a domain and its subdomains. Page rules mute one exact page or video. Paused rules stay saved but stop muting.",
   );
   const searchLabel = t("optionsSearchPlaceholder", "Search rules");
   els.ruleSearch.placeholder = searchLabel;
   els.ruleSearch.setAttribute("aria-label", searchLabel);
-  els.siteRulesTitle.textContent = t("optionsSiteRulesTitle", "Websites");
-  els.pageRulesTitle.textContent = t("optionsPageRulesTitle", "Pages");
+  els.siteRulesTitle.textContent = t(
+    "optionsSiteRulesTitle",
+    "Whole-site rules",
+  );
+  els.pageRulesTitle.textContent = t("optionsPageRulesTitle", "Page rules");
   els.siteEmpty.textContent = t(
     "optionsSiteEmpty",
-    "No website rules yet. Add a domain above or pick a preset.",
+    "No whole-site rules yet. Add a domain above, or turn on “Auto-mute this site” in the popup on the site you want quiet.",
   );
   els.pageEmpty.textContent = t(
     "optionsPageEmpty",
-    "No page rules yet. Open the popup on a video or article and switch on “Remember this page”.",
+    "No page rules yet. Switch to “Single page” above to add a URL, or turn on “Auto-mute this page” in the popup on a video or article.",
   );
   els.searchEmpty.textContent = t(
     "optionsSearchEmpty",
@@ -145,12 +185,27 @@ function applyStaticText() {
 }
 
 function attachEvents() {
-  els.addSiteForm.addEventListener("submit", async (event) => {
+  els.addRuleForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    await addSite(els.domainInput.value);
+    if (state.scope === "page") await addPage(els.ruleInput.value);
+    else await addSite(els.ruleInput.value);
   });
 
-  els.domainInput.addEventListener("input", clearDomainError);
+  els.ruleInput.addEventListener("input", () => {
+    clearRuleError();
+    updateRulePreview();
+  });
+
+  for (const radio of [els.scopeSite, els.scopePage]) {
+    radio.addEventListener("change", () => {
+      if (radio.checked) setScope(radio.value);
+    });
+  }
+
+  els.usePageInsteadButton.addEventListener("click", async () => {
+    setScope("page");
+    await addPage(els.ruleInput.value);
+  });
 
   els.ruleSearch.addEventListener("input", () => {
     state.search = els.ruleSearch.value.trim().toLowerCase();
@@ -212,34 +267,103 @@ async function commitRules(nextRules, { toast = "", undoable = true } = {}) {
   showToast(toast, undoAction);
 }
 
-function showDomainError(message) {
-  els.domainError.textContent = message;
-  els.domainError.hidden = false;
-  els.domainInput.setAttribute("aria-invalid", "true");
-  els.domainInput.focus();
+function showRuleError(message) {
+  els.ruleError.textContent = message;
+  els.ruleError.hidden = false;
+  els.ruleInput.setAttribute("aria-invalid", "true");
+  els.ruleInput.focus();
 }
 
-function clearDomainError() {
-  els.domainError.hidden = true;
-  els.domainError.textContent = "";
-  els.domainInput.removeAttribute("aria-invalid");
+function clearRuleError() {
+  els.ruleError.hidden = true;
+  els.ruleError.textContent = "";
+  els.ruleInput.removeAttribute("aria-invalid");
+}
+
+function setScope(scope) {
+  state.scope = scope === "page" ? "page" : "site";
+  els.scopeSite.checked = state.scope === "site";
+  els.scopePage.checked = state.scope === "page";
+  clearRuleError();
+  updateScopeUI();
+}
+
+function updateScopeUI() {
+  const isPage = state.scope === "page";
+  els.scopeDesc.textContent = isPage
+    ? t(
+        "optionsScopePageDesc",
+        "Mutes only this one exact page or video. YouTube and Bilibili video links are matched by video ID, so playlist or timestamp parameters don't matter.",
+      )
+    : t(
+        "optionsScopeSiteDesc",
+        "Mutes every page on the domain and all its subdomains — handy for sites you only read or browse. Example: youtube.com also covers music.youtube.com.",
+      );
+  els.ruleInput.placeholder = isPage
+    ? t("optionsPagePlaceholder", "https://www.youtube.com/watch?v=...")
+    : t("optionsDomainPlaceholder", "youtube.com");
+  els.addRuleButton.textContent = isPage
+    ? t("addPageRuleButton", "Add page rule")
+    : t("addSiteRuleButton", "Add whole-site rule");
+  els.usePageInsteadButton.textContent = t(
+    "optionsUsePageInstead",
+    "Add as a page rule instead",
+  );
+  updateRulePreview();
+}
+
+function updateRulePreview() {
+  const value = els.ruleInput.value.trim();
+  els.rulePreview.hidden = true;
+  els.rulePreview.textContent = "";
+  els.scopeWarning.hidden = true;
+  els.scopeWarningText.textContent = "";
+  if (!value) return;
+
+  if (state.scope === "page") {
+    const url = MuteRules.normalizePageUrl(value);
+    const keys = url ? MuteRules.buildRuleKeys(url) : { pageKey: "" };
+    if (!keys.pageKey) return;
+    els.rulePreview.textContent = t(
+      "optionsPagePreview",
+      "Will mute only this page: $1",
+      [MuteRules.formatPageKey(keys.pageKey)],
+    );
+    els.rulePreview.hidden = false;
+    return;
+  }
+
+  const domain = MuteRules.normalizeDomain(value);
+  if (!domain) return;
+  els.rulePreview.textContent = t(
+    "optionsSitePreview",
+    "Will mute every page on $1 and its subdomains.",
+    [domain],
+  );
+  els.rulePreview.hidden = false;
+
+  if (MuteRules.looksLikePageUrl(value)) {
+    els.scopeWarningText.textContent = t(
+      "optionsSiteUrlWarning",
+      "This address points to a single page. As a whole-site rule it would mute all of $1.",
+      [domain],
+    );
+    els.scopeWarning.hidden = false;
+  }
 }
 
 async function addSite(value) {
   const normalized = MuteRules.normalizeDomain(value);
   if (!normalized) {
-    showDomainError(
-      t(
-        "optionsInvalidDomain",
-        "Enter a valid website domain, like youtube.com.",
-      ),
+    showRuleError(
+      t("optionsInvalidDomain", "Enter a valid domain, like youtube.com."),
     );
     return { ok: false };
   }
 
   const existing = state.rules.sites[normalized];
   if (existing === true) {
-    clearDomainError();
+    clearRuleError();
     showToast(
       t("optionsRuleAlreadyToast", "Rule already exists: $1", [normalized]),
     );
@@ -248,14 +372,50 @@ async function addSite(value) {
 
   const next = MuteRules.sanitizeRules(state.rules);
   next.sites[normalized] = true;
-  clearDomainError();
+  clearRuleError();
   await commitRules(next, {
     toast:
       existing === false
         ? t("optionsRuleEnabledToast", "Enabled rule: $1", [normalized])
         : t("optionsRuleAddedToast", "Added rule: $1", [normalized]),
   });
-  els.domainInput.value = "";
+  els.ruleInput.value = "";
+  updateRulePreview();
+  return { ok: true };
+}
+
+async function addPage(value) {
+  const url = MuteRules.normalizePageUrl(value);
+  const keys = url ? MuteRules.buildRuleKeys(url) : { pageKey: "" };
+  if (!keys.pageKey) {
+    showRuleError(
+      t(
+        "optionsInvalidPage",
+        "Enter a valid page URL, like https://www.youtube.com/watch?v=…",
+      ),
+    );
+    return { ok: false };
+  }
+
+  const label = MuteRules.formatPageKey(keys.pageKey);
+  const existing = state.rules.pages[keys.pageKey];
+  if (existing === true) {
+    clearRuleError();
+    showToast(t("optionsRuleAlreadyToast", "Rule already exists: $1", [label]));
+    return { ok: true };
+  }
+
+  const next = MuteRules.sanitizeRules(state.rules);
+  next.pages[keys.pageKey] = true;
+  clearRuleError();
+  await commitRules(next, {
+    toast:
+      existing === false
+        ? t("optionsRuleEnabledToast", "Enabled rule: $1", [label])
+        : t("optionsRuleAddedToast", "Added rule: $1", [label]),
+  });
+  els.ruleInput.value = "";
+  updateRulePreview();
   return { ok: true };
 }
 
@@ -291,7 +451,7 @@ async function clearAllRules() {
   const confirmed = window.confirm(
     t(
       "optionsClearConfirm",
-      "Remove all website and page rules? You can undo this right after.",
+      "Remove all whole-site and page rules? You can undo this right after.",
     ),
   );
   if (!confirmed) return;
@@ -523,7 +683,7 @@ function createSiteRow(entry) {
     kind: "site",
     key: entry.domain,
     name: entry.domain,
-    meta: t("optionsSiteRuleMeta", "Website rule · includes subdomains"),
+    meta: t("optionsSiteRuleMeta", "Whole-site rule · includes subdomains"),
     enabled: entry.enabled,
   });
 }

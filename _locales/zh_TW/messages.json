@@ -36,7 +36,7 @@
     "message": "自動靜音此頁面"
   },
   "manageRulesLabel": {
-    "message": "管理規則與設定"
+    "message": "管理規則與快速鍵"
   },
   "popupCurrentTabLabel": {
     "message": "目前分頁"
@@ -54,10 +54,10 @@
     "message": "專注模式已開啟——只有此分頁可以發出聲音"
   },
   "popupMutedByPageRule": {
-    "message": "已依頁面規則靜音"
+    "message": "已依單頁規則靜音"
   },
   "popupMutedBySiteRule": {
-    "message": "已依網站規則靜音：$1"
+    "message": "已依整站規則靜音：$1"
   },
   "popupMutedByAlwaysMute": {
     "message": "已依「一律靜音」靜音"
@@ -141,25 +141,25 @@
     "message": "由於你的手動操作，一律靜音已關閉"
   },
   "popupSiteRuleAddedToast": {
-    "message": "已新增規則：$1"
+    "message": "已新增整站規則：$1"
   },
   "popupSiteRuleOffToast": {
-    "message": "已停用規則：$1"
+    "message": "已停用整站規則：$1"
   },
   "popupPageRuleAddedToast": {
-    "message": "已新增頁面規則：$1"
+    "message": "已新增單頁規則：$1"
   },
   "popupPageRuleOffToast": {
-    "message": "已停用頁面規則：$1"
+    "message": "已停用單頁規則：$1"
   },
   "optionsEyebrow": {
-    "message": "設定"
+    "message": "自動靜音"
   },
   "optionsTitle": {
-    "message": "規則與設定"
+    "message": "自動靜音規則"
   },
   "optionsSubtitle": {
-    "message": "規則會在符合的網站或頁面載入時自動靜音。"
+    "message": "讓選定的網站或頁面每次載入時自動靜音。可以在這裡新增規則，也可以在瀏覽時透過彈出視窗一鍵開啟。"
   },
   "optionsActiveRulesLabel": {
     "message": "條生效規則"
@@ -168,40 +168,64 @@
     "message": "條已暫停"
   },
   "optionsAddRuleTitle": {
-    "message": "新增網站規則"
+    "message": "新增自動靜音規則"
   },
   "optionsAddRuleDesc": {
-    "message": "輸入網域，該網站及其子網域下的所有頁面都會自動靜音。"
+    "message": "選擇要靜音整個網站還是單一頁面，然後輸入網域或頁面網址。"
+  },
+  "optionsScopeAria": {
+    "message": "規則範圍"
+  },
+  "optionsScopeSite": {
+    "message": "整站"
+  },
+  "optionsScopePage": {
+    "message": "單頁"
+  },
+  "optionsScopeSiteDesc": {
+    "message": "靜音該網域及其所有子網域下的頁面——適合只想瀏覽、不想被自動播放打擾的網站。例如 youtube.com 也會涵蓋 music.youtube.com。"
+  },
+  "optionsScopePageDesc": {
+    "message": "只靜音這一個頁面或影片。YouTube / Bilibili 的影片連結會依影片 ID 比對，不受播放清單或時間參數影響。"
   },
   "optionsDomainPlaceholder": {
     "message": "youtube.com"
   },
-  "addWebsiteButton": {
-    "message": "新增網站"
+  "optionsPagePlaceholder": {
+    "message": "https://www.youtube.com/watch?v=..."
+  },
+  "addSiteRuleButton": {
+    "message": "新增整站規則"
+  },
+  "addPageRuleButton": {
+    "message": "新增單頁規則"
   },
   "quickPresetsLabel": {
-    "message": "快速預設"
+    "message": "適合整站靜音的網站"
+  },
+  "presetsDesc": {
+    "message": "這些資訊流網站經常會自動播放影片。點一下即可整站靜音，操作後可以立即復原。"
   },
   "optionsSavedRulesTitle": {
     "message": "已儲存的規則"
   },
   "optionsSavedRulesDesc": {
-    "message": "網站規則會靜音整個網域下的所有頁面；頁面規則只針對某個特定頁面或影片。"
+    "message": "整站規則會靜音整個網域及其子網域下的頁面；單頁規則只針對某一個頁面或影片。暫停的規則會保留，但不再自動靜音。"
   },
   "optionsSearchPlaceholder": {
     "message": "搜尋規則"
   },
   "optionsSiteRulesTitle": {
-    "message": "網站規則"
+    "message": "整站規則"
   },
   "optionsPageRulesTitle": {
-    "message": "頁面規則"
+    "message": "單頁規則"
   },
   "optionsSiteEmpty": {
-    "message": "還沒有網站規則。在上方新增網域，或點選一個快速預設。"
+    "message": "還沒有整站規則。在上方新增網域，或在想靜音的網站開啟彈出視窗，開啟「自動靜音此網站」。"
   },
   "optionsPageEmpty": {
-    "message": "還沒有頁面規則。在影片或文章頁開啟彈出視窗，開啟「自動靜音此頁面」即可建立。"
+    "message": "還沒有單頁規則。在上方切換到「單頁」新增網址，或在影片、文章頁開啟彈出視窗，開啟「自動靜音此頁面」。"
   },
   "optionsSearchEmpty": {
     "message": "沒有符合的規則。"
@@ -228,7 +252,10 @@
     "message": "復原"
   },
   "optionsInvalidDomain": {
-    "message": "請輸入有效的網站網域，例如 youtube.com。"
+    "message": "請輸入有效的網域，例如 youtube.com。"
+  },
+  "optionsInvalidPage": {
+    "message": "請輸入有效的頁面網址，例如 https://www.youtube.com/watch?v=…"
   },
   "optionsRuleAlreadyToast": {
     "message": "規則已存在：$1"
@@ -249,7 +276,7 @@
     "message": "已清除所有規則"
   },
   "optionsClearConfirm": {
-    "message": "確定刪除所有網站規則和頁面規則嗎？刪除後可以立即復原。"
+    "message": "確定刪除所有整站規則和單頁規則嗎？刪除後可以立即復原。"
   },
   "optionsPresetAdded": {
     "message": "已新增"
@@ -270,7 +297,25 @@
     "message": "刪除 $1 的規則"
   },
   "optionsSiteRuleMeta": {
-    "message": "網站規則 · 包含子網域"
+    "message": "整站規則 · 含所有子網域"
+  },
+  "optionsSitePreview": {
+    "message": "將靜音 $1 及其所有子網域下的所有頁面。"
+  },
+  "optionsPagePreview": {
+    "message": "只靜音此頁面：$1"
+  },
+  "optionsSiteUrlWarning": {
+    "message": "這個網址指向單一頁面。作為整站規則，它會靜音整個 $1。"
+  },
+  "optionsUsePageInstead": {
+    "message": "改為新增單頁規則"
+  },
+  "optionsRuleNoteLoad": {
+    "message": "規則會在頁面載入或跳轉時自動靜音。手動取消靜音後，該分頁會保持有聲，直到重新整理或再次跳轉。"
+  },
+  "optionsRuleNoteImmediate": {
+    "message": "新增或啟用規則後，已開啟的相符分頁會立即靜音。暫停規則會保留規則但不再生效。"
   },
   "optionsExportSuccessToast": {
     "message": "規則已匯出"

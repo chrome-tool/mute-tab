@@ -4,7 +4,7 @@ One-click quiet for noisy Chrome tabs: **Focus mode**, **mute all sound**, and a
 
 Mute Tabs is a lightweight Manifest V3 extension (only `storage` and `tabs` permissions). It has no account and no analytics; the extension itself makes no network requests, and your rules live in Chrome's synced storage. (As in earlier releases, install/update opens the hosted welcome or changelog page on `chrome-tool.github.io`, and uninstall opens the hosted uninstall page.)
 
-> **中文简介**：Mute Tabs 是一款让 Chrome 标签页“该响才响”的静音扩展。支持专注模式（只让当前活动标签页发声）、一键静音所有正在发声的标签页、始终静音，以及按网站 / 按页面自动静音规则；提供可搜索的规则管理页、导入导出、快捷键和 5 种完整界面语言。无账号、无统计、扩展本身不联网。
+> **中文简介**：Mute Tabs 是一款让 Chrome 标签页“该响才响”的静音扩展。支持专注模式（只让当前活动标签页发声）、一键静音所有正在发声的标签页、始终静音，以及按整站 / 单页自动静音规则（在弹窗或规则页都可添加）；提供带实时预览与防误操作提示的规则管理页、导入导出、快捷键和 5 种完整界面语言。无账号、无统计、扩展本身不联网。
 
 ## Why Mute Tabs?
 
@@ -13,25 +13,38 @@ Chrome can mute one tab at a time. Mute Tabs adds the layer Chrome is missing:
 - **See what is making noise** — the toolbar badge shows how many tabs are audible right now, and every tab gets a muted / unmuted icon and tooltip.
 - **Silence everything at once** — the popup lists every audible tab in every window, with per-tab mute buttons and a single **Mute all sound** action (with undo).
 - **Stay focused** — **Focus mode** keeps only the active tab in your focused window audible as you switch tabs, windows, and open new tabs.
-- **Decide once** — auto-mute rules silence a whole site (including subdomains) or one specific page every time it loads. Presets cover YouTube, Bilibili, Twitch, Netflix, Spotify, TikTok, X, Facebook, Instagram, Reddit, Prime Video, and Disney+.
-- **Know what happened** — the current-tab card explains _why_ a tab is muted (site rule, page rule, Always mute, Focus mode, or manual) with a one-click way to undo it.
+- **Decide once** — auto-mute rules silence a whole site (including subdomains) or one specific page every time it loads. The rules page lets you add either kind with a live preview; social-feed presets cover Facebook, Instagram, X, Reddit, and TikTok, while video and music sites work better as single-page rules.
+- **Know what happened** — the current-tab card explains _why_ a tab is muted (whole-site rule, page rule, Always mute, Focus mode, or manual) with a one-click way to undo it.
 
 ## Features
 
 | Feature                      | What it does                                                                                                                                                                                             |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mute / unmute current tab    | Click the main button in the popup or press `Alt+M`                                                                                                                                                      |
+| Mute / unmute current tab    | Click the main button in the popup or press `Alt+Shift+M`                                                                                                                                               |
 | Audible tabs list            | Every tab currently making sound across all windows, each with its own mute / unmute button                                                                                                              |
 | Mute all sound               | Mutes every audible unmuted tab in one click; Undo restores them (and Focus mode if it was on)                                                                                                           |
-| Focus mode                   | Only the focused window's active tab stays unmuted; switching tabs or windows follows you, and tabs opened in the background start muted. `Alt+Shift+M`                                                  |
-| Always mute                  | Mutes every tab immediately and any new tab as it loads. `Alt+M` / `Alt+U` still unmute manually                                                                                                         |
-| All tabs in this window      | One-time mute / unmute of the tabs in the current window                                                                                                                                                 |
-| Auto-mute this site          | Rule for a domain and all of its subdomains (e.g. `youtube.com`)                                                                                                                                         |
-| Auto-mute this page          | Rule for one exact URL; YouTube videos and Bilibili videos are normalized so the rule follows the video                                                                                                  |
-| Rules manager (options page) | Active / paused counters, domain input with validation, 12 quick presets, searchable site & page rule lists, per-rule pause switches, delete, Export / Import JSON, Clear all with confirmation and undo |
+| Focus mode                   | Only the focused window's active tab stays unmuted; switching tabs or windows follows you, and tabs opened in the background start muted. `Alt+Shift+F`                                                |
+| Always mute                  | Mutes every tab immediately and any new tab as it loads; unmute individual tabs manually until they reload                                                                                                |
+| All tabs in this window      | One-time mute / unmute of the tabs in the current window. `Alt+Shift+A`                                                                                                                                  |
+| Auto-mute this site          | Whole-site rule for a domain and all of its subdomains (e.g. `youtube.com`); add it from the popup or the rules page                                                                                     |
+| Auto-mute this page          | Page rule for one exact URL; YouTube videos and Bilibili videos are normalized so the rule follows the video; add it from the popup or the rules page                                                    |
+| Rules manager (options page) | Auto-mute rules page: active / paused counters, whole-site & single-page add form with live preview, URL-paste warning, validation, 5 feed-site presets, search, per-rule switches, delete, Export / Import JSON, Clear all + Undo, shortcuts panel and version footer |
 | Keyboard shortcuts           | Customizable in Chrome; a shortcuts panel with a direct link lives in the options page                                                                                                                   |
 | Onboarding                   | Unchanged from earlier releases: install opens the hosted welcome page (`chrome-tool.github.io/welcome/`), feature updates open its changelog page, and the uninstall URL is the hosted uninstall page   |
 | Localization                 | Fully translated UI in English, 简体中文, 繁體中文, 日本語, 한국어; all other Chrome locales automatically display English                                                                               |
+
+## Whole-site rules vs. page rules
+
+Auto-mute rules come in two scopes:
+
+| Scope           | What it matches                                                                                   | When to use it                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Whole site**  | Every page on a domain and all of its subdomains (`youtube.com` also covers `music.youtube.com`)  | Sites you only read or browse, where autoplaying videos get in the way (social feeds, news sites).            |
+| **Single page** | One exact page URL; YouTube `watch?v=` and Bilibili `/video/BV…` links match by video ID          | A specific video or article you want silent — a YouTube playlist, a Netflix episode link, one loud article.   |
+
+- Add rules while browsing from the popup (**Auto-mute this site** / **Auto-mute this page**), or from the top of the rules page.
+- Pasting a full page URL into the **Whole site** form shows a warning and offers to add it as a **Single page** rule instead, so a long URL never silently mutes an entire domain.
+- Rules apply when a page loads or navigates, so a manual unmute lasts until the next reload or navigation. Adding or enabling a rule mutes matching open tabs right away; pausing keeps the rule saved but inactive.
 
 ## How modes and rules interact
 
@@ -39,7 +52,7 @@ Mute Tabs resolves every tab in this priority order:
 
 1. **Focus mode** — the active tab in the focused window is kept unmuted; every other tab is muted. A tab opened in the background starts muted; a new foreground tab becomes the active tab and may make sound.
 2. **Always mute** — every tab is muted, including new ones.
-3. **Auto-mute rules** — a matching **page rule** wins over a **site rule**; among site rules the most specific domain wins. Only enabled (`true`) rules apply — paused rules stay saved but are ignored.
+3. **Auto-mute rules** — a matching **page rule** wins over a **whole-site rule**; among whole-site rules the most specific domain wins. Only enabled (`true`) rules apply — paused rules stay saved but are ignored.
 4. **Manual state** — otherwise the tab keeps whatever mute state you set.
 
 Good to know:
@@ -55,7 +68,7 @@ Good to know:
 
 ### From the Chrome Web Store
 
-The public listing still serves an older release; v2.1.0 lives in this repository. Ready-to-paste store copy and a release checklist are in [`docs/store-listing.md`](docs/store-listing.md).
+The public listing still serves an older release; v2.1.1 lives in this repository. Ready-to-paste store copy and a release checklist are in [`docs/store-listing.md`](docs/store-listing.md).
 
 ### Load unpacked (developer / latest version)
 
@@ -69,9 +82,9 @@ The public listing still serves an older release; v2.1.0 lives in this repositor
 
 | Shortcut      | Action                                                                                              |
 | ------------- | --------------------------------------------------------------------------------------------------- |
-| `Shift+Alt+M`       | Mute / unmute the current tab                                                                       |
-| `Shift+Alt+A`       | Mute / unmute all tabs in the focused window (unmuting while Focus mode is on turns Focus mode off) |
-| `Shift+Alt+F` | Toggle Focus mode                                                                                   |
+| `Alt+Shift+M` | Mute / unmute the current tab                                                                       |
+| `Alt+Shift+A` | Mute / unmute all tabs in the focused window (unmuting while Focus mode is on turns Focus mode off) |
+| `Alt+Shift+F` | Toggle Focus mode                                                                                   |
 
 Shortcuts can be changed at any time from the options page (**Change shortcuts**) or `chrome://extensions/shortcuts`.
 
@@ -98,25 +111,25 @@ The interface is fully maintained in five locales:
 | `ja`    | 日本語            |
 | `ko`    | 한국어            |
 
-Only those five locale folders ship with 2.1.0. Older releases carried 49 partial legacy locale folders (47 untranslated copies plus stale French and Russian files) that mixed v1 copy with new keys; they were removed so every other Chrome locale cleanly falls back to English instead of showing half-updated, mismatched strings.
+Only those five locale folders ship with 2.1.1. Older releases carried 49 partial legacy locale folders (47 untranslated copies plus stale French and Russian files) that mixed v1 copy with new keys; they were removed so every other Chrome locale cleanly falls back to English instead of showing half-updated, mismatched strings.
 
 Translations can be added by copying `_locales/en/messages.json` into `_locales/<chrome_locale>/messages.json` and translating every value (keep the `$1` / `$2` placeholders).
 
 ## Project structure
 
 ```
-manifest.json            Manifest V3 definition (v2.1.0)
+manifest.json            Manifest V3 definition (v2.1.1)
 popup.html               Toolbar popup UI
-options.html             Rules manager & settings page
+options.html             Auto-mute rules & shortcuts page
 assets/
   css/                   popup.css, options.css
   js/
     rules.js             Shared rule engine: keys, matching, sanitization, merge, settings
     background.js        Service worker: tab state, modes, rules, badge, icons, messages, hosted install/update/uninstall links
     popup.js             Popup controller
-    options.js           Rules manager controller
+    options.js           Auto-mute rules controller
 icons/                   Toolbar/action icons (16/32/48/128) + muted/unmuted tab icons (16/32/48/128)
-_locales/                96 UI messages each: en, zh_CN, zh_TW, ja, ko
+_locales/                111 UI messages each: en, zh_CN, zh_TW, ja, ko
 docs/store-listing.md    Store listing copy, permission justifications, screenshot plan
 ```
 
@@ -141,10 +154,23 @@ Manual smoke test checklist:
 1. Load unpacked → the original hosted welcome page opens (`chrome-tool.github.io/welcome/?utm_source=extension&utm_medium=mute-tabs&utm_campaign=install&lang=…`), same as before 2.1.0.
 2. Open two tabs playing audio → toolbar badge shows `2`; popup lists both under **Making sound**; mute them individually and with **Mute all sound** + Undo.
 3. Turn on **Focus mode** → only the active tab stays audible; switch tabs; open a new tab; turn Focus mode off → previous states return and rules re-apply.
-4. In the popup enable **Auto-mute this site** (and **this page** on a video page) → reload the page; open the options page and test search, pause switch, export, import, and Clear all + Undo.
-5. Check `Alt+M`, `Alt+U`, `Alt+Shift+M`.
+4. In the popup enable **Auto-mute this site** (and **this page** on a video page) → reload the page; open the options page and test adding a whole-site rule and a single-page rule (paste a full page URL in Whole-site mode and check the warning + **Add as a page rule instead**), search, pause switch, export, import, and Clear all + Undo.
+5. Check `Alt+Shift+M`, `Alt+Shift+A`, `Alt+Shift+F`.
 
 ## Changelog
+
+### 2.1.1
+
+- **Whole-site vs. single-page rules, made explicit**: every surface (popup switches, rules page, status messages, toasts) now uses the same terms — **whole site** / **single page** in English, 整站 / 单页 in Chinese. The popup switches are labelled **Auto-mute this site** / **Auto-mute this page**.
+- **Rules page rebuilt around adding rules**: a Whole site / Single page scope selector, one input with a live preview of exactly what will be muted (`Will mute every page on youtube.com and its subdomains` vs. `Will mute only this page: YouTube video …`), and inline validation.
+- **No more accidental whole-domain rules**: pasting a page URL (path or query, e.g. a YouTube watch link) into Whole-site mode shows a warning and a one-click **Add as a page rule instead** button instead of silently stripping the path and muting the entire domain.
+- **Page rules can be added from the rules page** — previously only the popup could create them even though the page listed them.
+- **Behavior spelled out in the UI**: rules apply when a page loads or navigates; a manual unmute lasts until the next reload/navigation; adding or enabling a rule mutes matching open tabs immediately; pausing keeps the rule saved but inactive.
+- **Presets curated**: 5 social-feed presets (Facebook, Instagram, X / Twitter, Reddit, TikTok) with a short explanation; video and music sites (YouTube, Bilibili, Twitch, Netflix, Spotify, Prime Video, Disney+) were removed from presets because they are usually better as single-page rules.
+- **Clearer page identity**: the options page is now **Auto-mute rules** (eyebrow **Auto-mute**) and the popup footer link reads **Manage rules & shortcuts**, matching the shortcuts panel on the page.
+- **Shared URL parsing hardened**: `parseHttpUrl`, `normalizePageUrl`, and `looksLikePageUrl` added to the rule engine; non-http(s) schemes such as `mailto:` or `javascript:` are rejected instead of being coerced into a domain.
+- **i18n**: all five locales (`en`, `zh_CN`, `zh_TW`, `ja`, `ko`) updated together, 111 keys each.
+- **Manifest**: version 2.1.1. Permissions, storage schema, and message protocol are unchanged.
 
 ### 2.1.0
 

@@ -4,18 +4,11 @@
   const SETTINGS_KEY = "muteSettings";
   const DEFAULT_SETTINGS = { alwaysMute: false, focusMode: false };
   const SITE_PRESETS = [
-    { label: "YouTube", domain: "youtube.com" },
-    { label: "Bilibili", domain: "bilibili.com" },
-    { label: "Twitch", domain: "twitch.tv" },
-    { label: "Netflix", domain: "netflix.com" },
-    { label: "Spotify", domain: "spotify.com" },
-    { label: "TikTok", domain: "tiktok.com" },
-    { label: "Twitter / X", domain: "x.com" },
     { label: "Facebook", domain: "facebook.com" },
     { label: "Instagram", domain: "instagram.com" },
+    { label: "X / Twitter", domain: "x.com" },
     { label: "Reddit", domain: "reddit.com" },
-    { label: "Amazon Prime", domain: "primevideo.com" },
-    { label: "Disney+", domain: "disneyplus.com" },
+    { label: "TikTok", domain: "tiktok.com" },
   ];
   const HOST_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 
@@ -34,22 +27,51 @@
     return tld.length >= 2 && !/^\d+$/.test(tld);
   }
 
-  function normalizeDomain(value) {
-    let input = String(value || "")
-      .trim()
-      .toLowerCase();
-    if (!input) return "";
-    if (!/^[a-z][a-z0-9+.-]*:\/\//.test(input)) {
+  function parseHttpUrl(value) {
+    let input = String(value || "").trim();
+    if (!input) return null;
+    if (/^https?:\/\//i.test(input)) {
+      // Already has an http(s) scheme.
+    } else if (
+      /^[a-z][a-z0-9+.-]*:/i.test(input) &&
+      !/^[^/?#]+:\d+(?:[/?#]|$)/.test(input)
+    ) {
+      // Reject other schemes such as mailto:, javascript:, or chrome:
+      // instead of turning them into a bogus "https://..." host.
+      return null;
+    } else {
       input = `https://${input}`;
     }
     try {
       const parsed = new URL(input);
-      if (!/^https?:$/.test(parsed.protocol)) return "";
-      const hostname = normalizeHostname(parsed.hostname);
-      return isValidHostname(hostname) ? hostname : "";
+      if (!/^https?:$/.test(parsed.protocol)) return null;
+      return parsed;
     } catch {
-      return "";
+      return null;
     }
+  }
+
+  function normalizeDomain(value) {
+    const parsed = parseHttpUrl(value);
+    if (!parsed) return "";
+    const hostname = normalizeHostname(parsed.hostname);
+    return isValidHostname(hostname) ? hostname : "";
+  }
+
+  function normalizePageUrl(value) {
+    const parsed = parseHttpUrl(value);
+    if (!parsed) return "";
+    const hostname = normalizeHostname(parsed.hostname);
+    if (!isValidHostname(hostname)) return "";
+    return parsed.href;
+  }
+
+  function looksLikePageUrl(value) {
+    const parsed = parseHttpUrl(value);
+    if (!parsed) return false;
+    const hostname = normalizeHostname(parsed.hostname);
+    if (!isValidHostname(hostname)) return false;
+    return parsed.pathname !== "/" || Boolean(parsed.search);
   }
 
   function cloneDefaultRules() {
@@ -317,6 +339,8 @@
     mergeRules,
     normalizeHostname,
     normalizeDomain,
+    normalizePageUrl,
+    looksLikePageUrl,
     isValidHostname,
     isSupportedUrl,
     buildRuleKeys,

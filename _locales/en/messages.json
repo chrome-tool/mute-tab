@@ -30,13 +30,13 @@
     "message": "Mute every tab now and every new tab as it loads."
   },
   "rememberSiteMute": {
-    "message": "Remember this site"
+    "message": "Auto-mute this site"
   },
   "rememberPageMute": {
-    "message": "Remember this page"
+    "message": "Auto-mute this page"
   },
   "manageRulesLabel": {
-    "message": "Manage rules & settings"
+    "message": "Manage rules & shortcuts"
   },
   "popupCurrentTabLabel": {
     "message": "Current tab"
@@ -57,7 +57,7 @@
     "message": "Muted by page rule"
   },
   "popupMutedBySiteRule": {
-    "message": "Muted by site rule: $1"
+    "message": "Muted by whole-site rule: $1"
   },
   "popupMutedByAlwaysMute": {
     "message": "Muted by Always mute"
@@ -141,10 +141,10 @@
     "message": "Always mute was turned off by your manual change"
   },
   "popupSiteRuleAddedToast": {
-    "message": "Rule added: $1"
+    "message": "Whole-site rule added: $1"
   },
   "popupSiteRuleOffToast": {
-    "message": "Rule turned off: $1"
+    "message": "Whole-site rule turned off: $1"
   },
   "popupPageRuleAddedToast": {
     "message": "Page rule added: $1"
@@ -153,13 +153,13 @@
     "message": "Page rule turned off: $1"
   },
   "optionsEyebrow": {
-    "message": "Settings"
+    "message": "Auto-mute"
   },
   "optionsTitle": {
-    "message": "Rules & settings"
+    "message": "Auto-mute rules"
   },
   "optionsSubtitle": {
-    "message": "Rules mute matching sites and pages automatically whenever they load."
+    "message": "Keep chosen sites and pages silent whenever they load. Add rules here, or switch one on in the popup while you browse."
   },
   "optionsActiveRulesLabel": {
     "message": "active rules"
@@ -168,40 +168,64 @@
     "message": "paused"
   },
   "optionsAddRuleTitle": {
-    "message": "Add a website rule"
+    "message": "Add an auto-mute rule"
   },
   "optionsAddRuleDesc": {
-    "message": "Enter a domain and every page on it, including subdomains, will start muted."
+    "message": "Choose whether to mute a whole site or a single page, then enter a domain or page address."
+  },
+  "optionsScopeAria": {
+    "message": "Rule scope"
+  },
+  "optionsScopeSite": {
+    "message": "Whole site"
+  },
+  "optionsScopePage": {
+    "message": "Single page"
+  },
+  "optionsScopeSiteDesc": {
+    "message": "Mutes every page on the domain and all its subdomains — handy for sites you only read or browse. Example: youtube.com also covers music.youtube.com."
+  },
+  "optionsScopePageDesc": {
+    "message": "Mutes only this one exact page or video. YouTube and Bilibili video links are matched by video ID, so playlist or timestamp parameters don't matter."
   },
   "optionsDomainPlaceholder": {
     "message": "youtube.com"
   },
-  "addWebsiteButton": {
-    "message": "Add website"
+  "optionsPagePlaceholder": {
+    "message": "https://www.youtube.com/watch?v=..."
+  },
+  "addSiteRuleButton": {
+    "message": "Add whole-site rule"
+  },
+  "addPageRuleButton": {
+    "message": "Add page rule"
   },
   "quickPresetsLabel": {
-    "message": "Quick presets"
+    "message": "Social feeds worth muting"
+  },
+  "presetsDesc": {
+    "message": "Feeds that tend to autoplay videos. Click one to mute the whole site — undo is available right after."
   },
   "optionsSavedRulesTitle": {
     "message": "Saved rules"
   },
   "optionsSavedRulesDesc": {
-    "message": "Website rules mute every page on a domain. Page rules target one specific page or video."
+    "message": "Whole-site rules mute a domain and its subdomains. Page rules mute one exact page or video. Paused rules stay saved but stop muting."
   },
   "optionsSearchPlaceholder": {
     "message": "Search rules"
   },
   "optionsSiteRulesTitle": {
-    "message": "Websites"
+    "message": "Whole-site rules"
   },
   "optionsPageRulesTitle": {
-    "message": "Pages"
+    "message": "Page rules"
   },
   "optionsSiteEmpty": {
-    "message": "No website rules yet. Add a domain above or pick a preset."
+    "message": "No whole-site rules yet. Add a domain above, or turn on “Auto-mute this site” in the popup on the site you want quiet."
   },
   "optionsPageEmpty": {
-    "message": "No page rules yet. Open the popup on a video or article and switch on “Remember this page”."
+    "message": "No page rules yet. Switch to “Single page” above to add a URL, or turn on “Auto-mute this page” in the popup on a video or article."
   },
   "optionsSearchEmpty": {
     "message": "No rules match your search."
@@ -228,7 +252,10 @@
     "message": "Undo"
   },
   "optionsInvalidDomain": {
-    "message": "Enter a valid website domain, like youtube.com."
+    "message": "Enter a valid domain, like youtube.com."
+  },
+  "optionsInvalidPage": {
+    "message": "Enter a valid page URL, like https://www.youtube.com/watch?v=…"
   },
   "optionsRuleAlreadyToast": {
     "message": "Rule already exists: $1"
@@ -249,7 +276,7 @@
     "message": "All rules cleared"
   },
   "optionsClearConfirm": {
-    "message": "Remove all website and page rules? You can undo this right after."
+    "message": "Remove all whole-site and page rules? You can undo this right after."
   },
   "optionsPresetAdded": {
     "message": "Added"
@@ -270,7 +297,25 @@
     "message": "Remove rule for $1"
   },
   "optionsSiteRuleMeta": {
-    "message": "Website rule · includes subdomains"
+    "message": "Whole-site rule · includes subdomains"
+  },
+  "optionsSitePreview": {
+    "message": "Will mute every page on $1 and its subdomains."
+  },
+  "optionsPagePreview": {
+    "message": "Will mute only this page: $1"
+  },
+  "optionsSiteUrlWarning": {
+    "message": "This address points to a single page. As a whole-site rule it would mute all of $1."
+  },
+  "optionsUsePageInstead": {
+    "message": "Add as a page rule instead"
+  },
+  "optionsRuleNoteLoad": {
+    "message": "Rules mute a tab when the page loads or navigates. If you unmute it by hand, it stays unmuted until you reload or navigate again."
+  },
+  "optionsRuleNoteImmediate": {
+    "message": "Adding or enabling a rule mutes matching tabs that are already open right away. Pausing keeps the rule saved but inactive."
   },
   "optionsExportSuccessToast": {
     "message": "Rules exported"

@@ -36,7 +36,7 @@
     "message": "이 페이지 자동 음소거"
   },
   "manageRulesLabel": {
-    "message": "규칙 및 설정 관리"
+    "message": "규칙 및 단축키 관리"
   },
   "popupCurrentTabLabel": {
     "message": "현재 탭"
@@ -57,7 +57,7 @@
     "message": "페이지 규칙으로 음소거됨"
   },
   "popupMutedBySiteRule": {
-    "message": "사이트 규칙으로 음소거됨: $1"
+    "message": "사이트 전체 규칙으로 음소거됨: $1"
   },
   "popupMutedByAlwaysMute": {
     "message": "항상 음소거로 음소거됨"
@@ -141,10 +141,10 @@
     "message": "수동 변경으로 인해 항상 음소거가 꺼졌습니다"
   },
   "popupSiteRuleAddedToast": {
-    "message": "규칙 추가됨: $1"
+    "message": "사이트 전체 규칙 추가됨: $1"
   },
   "popupSiteRuleOffToast": {
-    "message": "규칙 꺼짐: $1"
+    "message": "사이트 전체 규칙 꺼짐: $1"
   },
   "popupPageRuleAddedToast": {
     "message": "페이지 규칙 추가됨: $1"
@@ -153,13 +153,13 @@
     "message": "페이지 규칙 꺼짐: $1"
   },
   "optionsEyebrow": {
-    "message": "설정"
+    "message": "자동 음소거"
   },
   "optionsTitle": {
-    "message": "규칙 및 설정"
+    "message": "자동 음소거 규칙"
   },
   "optionsSubtitle": {
-    "message": "규칙은 일치하는 사이트나 페이지가 로드될 때 자동으로 음소거합니다."
+    "message": "선택한 사이트나 페이지가 로드될 때마다 자동으로 음소거합니다. 여기에서 규칙을 추가하거나, 웹을 보다가 팝업에서 바로 켤 수 있습니다."
   },
   "optionsActiveRulesLabel": {
     "message": "개 활성 규칙"
@@ -168,40 +168,64 @@
     "message": "개 일시중지됨"
   },
   "optionsAddRuleTitle": {
-    "message": "사이트 규칙 추가"
+    "message": "자동 음소거 규칙 추가"
   },
   "optionsAddRuleDesc": {
-    "message": "도메인을 입력하면 하위 도메인을 포함한 해당 사이트의 모든 페이지가 음소거됩니다."
+    "message": "사이트 전체를 음소거할지 단일 페이지를 음소거할지 선택한 뒤 도메인이나 페이지 주소를 입력하세요."
+  },
+  "optionsScopeAria": {
+    "message": "규칙 범위"
+  },
+  "optionsScopeSite": {
+    "message": "사이트 전체"
+  },
+  "optionsScopePage": {
+    "message": "단일 페이지"
+  },
+  "optionsScopeSiteDesc": {
+    "message": "도메인과 모든 하위 도메인의 페이지를 음소거합니다. 읽거나 둘러보기만 하는 사이트에 좋습니다. 예: youtube.com은 music.youtube.com도 포함합니다."
+  },
+  "optionsScopePageDesc": {
+    "message": "이 페이지 또는 동영상 하나만 음소거합니다. YouTube와 Bilibili 동영상 링크는 동영상 ID로 일치 여부를 판단하므로 재생목록이나 시간 파라미터의 영향을 받지 않습니다."
   },
   "optionsDomainPlaceholder": {
     "message": "youtube.com"
   },
-  "addWebsiteButton": {
-    "message": "사이트 추가"
+  "optionsPagePlaceholder": {
+    "message": "https://www.youtube.com/watch?v=..."
+  },
+  "addSiteRuleButton": {
+    "message": "사이트 전체 규칙 추가"
+  },
+  "addPageRuleButton": {
+    "message": "페이지 규칙 추가"
   },
   "quickPresetsLabel": {
-    "message": "빠른 프리셋"
+    "message": "사이트 전체 음소거에 좋은 사이트"
+  },
+  "presetsDesc": {
+    "message": "동영상이 자동 재생되기 쉬운 피드 사이트입니다. 클릭하면 사이트 전체를 음소거하고 바로 실행 취소할 수 있습니다."
   },
   "optionsSavedRulesTitle": {
     "message": "저장된 규칙"
   },
   "optionsSavedRulesDesc": {
-    "message": "사이트 규칙은 도메인의 모든 페이지를, 페이지 규칙은 특정 페이지나 동영상만 음소거합니다."
+    "message": "사이트 전체 규칙은 도메인과 하위 도메인을, 페이지 규칙은 특정 페이지나 동영상 하나만 음소거합니다. 일시중지한 규칙은 저장된 채로 적용되지 않습니다."
   },
   "optionsSearchPlaceholder": {
     "message": "규칙 검색"
   },
   "optionsSiteRulesTitle": {
-    "message": "사이트"
+    "message": "사이트 전체 규칙"
   },
   "optionsPageRulesTitle": {
-    "message": "페이지"
+    "message": "페이지 규칙"
   },
   "optionsSiteEmpty": {
-    "message": "아직 사이트 규칙이 없습니다. 위에서 도메인을 추가하거나 프리셋을 선택하세요."
+    "message": "아직 사이트 전체 규칙이 없습니다. 위에서 도메인을 추가하거나, 조용히 하고 싶은 사이트에서 팝업을 열어 “이 사이트 자동 음소거”를 켜세요."
   },
   "optionsPageEmpty": {
-    "message": "아직 페이지 규칙이 없습니다. 동영상이나 글 페이지에서 팝업을 열고 “이 페이지 자동 음소거”를 켜세요."
+    "message": "아직 페이지 규칙이 없습니다. 위에서 “단일 페이지”로 전환해 URL을 추가하거나, 동영상이나 글 페이지에서 팝업을 열어 “이 페이지 자동 음소거”를 켜세요."
   },
   "optionsSearchEmpty": {
     "message": "검색과 일치하는 규칙이 없습니다."
@@ -230,6 +254,9 @@
   "optionsInvalidDomain": {
     "message": "youtube.com과 같은 올바른 도메인을 입력하세요."
   },
+  "optionsInvalidPage": {
+    "message": "https://www.youtube.com/watch?v=…와 같은 올바른 페이지 URL을 입력하세요."
+  },
   "optionsRuleAlreadyToast": {
     "message": "규칙이 이미 있습니다: $1"
   },
@@ -249,7 +276,7 @@
     "message": "모든 규칙을 지웠습니다"
   },
   "optionsClearConfirm": {
-    "message": "모든 사이트 및 페이지 규칙을 삭제할까요? 직후에 실행 취소할 수 있습니다."
+    "message": "모든 사이트 전체 규칙과 페이지 규칙을 삭제할까요? 직후에 실행 취소할 수 있습니다."
   },
   "optionsPresetAdded": {
     "message": "추가됨"
@@ -270,7 +297,25 @@
     "message": "$1 규칙 삭제"
   },
   "optionsSiteRuleMeta": {
-    "message": "사이트 규칙 · 하위 도메인 포함"
+    "message": "사이트 전체 규칙 · 하위 도메인 포함"
+  },
+  "optionsSitePreview": {
+    "message": "$1 및 모든 하위 도메인의 페이지를 음소거합니다."
+  },
+  "optionsPagePreview": {
+    "message": "이 페이지만 음소거합니다: $1"
+  },
+  "optionsSiteUrlWarning": {
+    "message": "이 주소는 단일 페이지를 가리킵니다. 사이트 전체 규칙으로 추가하면 $1 전체가 음소거됩니다."
+  },
+  "optionsUsePageInstead": {
+    "message": "대신 페이지 규칙으로 추가"
+  },
+  "optionsRuleNoteLoad": {
+    "message": "규칙은 페이지가 로드되거나 이동할 때 탭을 음소거합니다. 수동으로 음소거를 해제하면 새로고침하거나 다시 이동할 때까지 유지됩니다."
+  },
+  "optionsRuleNoteImmediate": {
+    "message": "규칙을 추가하거나 사용하면 이미 열려 있는 일치하는 탭도 바로 음소거됩니다. 일시중지해도 규칙은 저장된 채로 적용되지 않습니다."
   },
   "optionsExportSuccessToast": {
     "message": "규칙을 내보냈습니다"
